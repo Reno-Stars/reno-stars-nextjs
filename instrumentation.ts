@@ -1,4 +1,4 @@
-import { logEvent, localeFromPath } from '@/lib/log';
+import { logEvent, localeFromPath, renderErrorLogLine, type ReqInfo, type ReqContext } from '@/lib/log';
 
 /**
  * Runs once per server process, before the first request is handled.
@@ -44,10 +44,15 @@ type ReqErr = Error & { digest?: string };
 
 export async function onRequestError(
   error: unknown,
-  request: { path?: string; method?: string },
-  context: { routePath?: string; routeType?: string; renderSource?: string },
+  request: ReqInfo,
+  context: ReqContext,
 ): Promise<void> {
   const e = error as ReqErr;
+  try {
+    console.error(renderErrorLogLine(error, request, context));
+  } catch {
+    /* diagnostics must never break error handling */
+  }
   const path = request?.path ?? null;
   await logEvent({
     level: 'error',
