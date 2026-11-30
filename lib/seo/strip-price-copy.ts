@@ -26,6 +26,7 @@
  */
 import { PRICE_SOURCE } from '@/lib/projects/strip-prices';
 import { attributiveJoin, joinAroundCut, salvageRangeNotes, rewriteNotedAmounts } from '@/lib/seo/price-cut-joins';
+import { createStringMemo } from '@/lib/string-memo';
 
 /** Insurance wording in all 14 site languages. An amount near one is NOT a price. */
 const INSURANCE = new RegExp(
@@ -829,11 +830,24 @@ export function stripPriceValue(value: string | null | undefined): string | unde
 const VALUE_KEYS = /^(budget_range|budgetRange|totalBudget|total_budget|price|priceRange)$/;
 const TITLE_KEYS = /^(title|name|meta_title|metaTitle|heading|label)$/;
 
+/**
+ * Per-process memos of stripPriceDeep's string leaves (task 185). Every
+ * non-test-A page deep-strips the SAME multi-locale DB rows (all services, all
+ * service areas, the project pool) and the same client message catalog on
+ * every request; profiling a production build showed these regexes were about
+ * half of the server's busy CPU. Each leaf transform is a pure function of its
+ * input string, so the memo returns byte-identical output (see string-memo.ts).
+ */
+const MEMO_MAX_CHARS = 8_000_000;
+const stripValueLeaf = createStringMemo((s: string) => (hasPriceCopy(s) ? undefined : s), MEMO_MAX_CHARS);
+const stripTitleLeaf = createStringMemo(stripPriceTitle, MEMO_MAX_CHARS);
+const stripCopyLeaf = createStringMemo(stripPriceCopy, MEMO_MAX_CHARS);
+
 export function stripPriceDeep<T>(value: T, key = ''): T {
   if (typeof value === 'string') {
-    if (VALUE_KEYS.test(key)) return (hasPriceCopy(value) ? undefined : value) as T;
-    if (TITLE_KEYS.test(key)) return stripPriceTitle(value) as T;
-    return stripPriceCopy(value) as T;
+    if (VALUE_KEYS.test(key)) return stripValueLeaf(value) as T;
+    if (TITLE_KEYS.test(key)) return stripTitleLeaf(value) as T;
+    return stripCopyLeaf(value) as T;
   }
   if (Array.isArray(value)) {
     let changed = false;
