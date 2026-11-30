@@ -33,6 +33,35 @@ export interface LogInput {
   meta?: unknown;
 }
 
+/** At most one "insert failed" line per this many ms per process — no flood, no loop. */
+export const LOG_FAILURE_THROTTLE_MS = 60_000;
+let lastLogFailureAt = Number.NEGATIVE_INFINITY;
+
+/** Test hook: forget the throttle window. */
+export function resetLogFailureThrottle(): void {
+  lastLogFailureAt = Number.NEGATIVE_INFINITY;
+}
+
+/**
+ * One line naming WHY the insert failed (DI-46: a missing `app_log` table was silently eating
+ * every render error). Only the error's name / SQLSTATE code / message — never the row that was
+ * being inserted. A message that carries the query text ("Failed query: …params…") is dropped.
+ */
+function reportLogFailure(err: unknown): void {
+  const now = Date.now();
+  if (now - lastLogFailureAt < LOG_FAILURE_THROTTLE_MS) return;
+  lastLogFailureAt = now;
+  try {
+    const e = err as { name?: unknown; code?: unknown; message?: unknown } | null;
+    const raw = typeof e?.message === 'string' ? e.message : String(err);
+    const message = /failed query|params:|insert into/i.test(raw) ? '(message omitted: contains query text)' : raw.slice(0, 300);
+    const code = typeof e?.code === 'string' ? ` [${e.code}]` : '';
+    console.error(`[app_log] insert failed: ${String(e?.name ?? 'Error')}${code}: ${message}`);
+  } catch {
+    /* never let reporting throw */
+  }
+}
+
 /** Best-effort insert into `app_log`. Never throws. */
 export async function logEvent(input: LogInput): Promise<void> {
   try {
@@ -51,8 +80,9 @@ export async function logEvent(input: LogInput): Promise<void> {
         ${input.meta != null ? JSON.stringify(input.meta) : null}::jsonb
       )
     `);
-  } catch {
-    /* logging is best-effort — never break the caller */
+  } catch (err) {
+    /* logging is best-effort — never break the caller; say why once a minute at most */
+    reportLogFailure(err);
   }
 }
 
@@ -61,4 +91,31 @@ export function localeFromPath(path?: string | null): string | null {
   if (!path) return null;
   const seg = path.split('/').filter(Boolean)[0];
   return seg || null;
+}
+
+export type ReqInfo = { path?: string; method?: string };
+export type ReqContext = { routePath?: string; routeType?: string; renderSource?: string };
+
+/**
+ * One structured stderr line per render error (DI-46). Next prints a render error's stack as
+ * `at ignore-listed frames` and the request path nowhere, and `app_log` is not guaranteed to
+ * exist — so this line, in the container log, is what names the route and the real frames.
+ * Deliberately NOT logged: headers, cookies, the query string, the request body. The caller wraps
+ * it in try/catch (JSON.stringify can throw on an exotic error object).
+ */
+export function renderErrorLogLine(error: unknown, request: ReqInfo, context: ReqContext): string {
+  const e = error as (Error & { digest?: string }) | null;
+  const rawPath = request?.path ?? null;
+  return JSON.stringify({
+    event: 'render_error',
+    path: rawPath ? rawPath.split(/[?#]/)[0] : null,
+    method: request?.method ?? null,
+    routePath: context?.routePath ?? null,
+    routeType: context?.routeType ?? null,
+    renderSource: context?.renderSource ?? null,
+    digest: e?.digest ?? null,
+    name: e?.name ?? null,
+    message: e?.message ?? String(error),
+    stack: e?.stack ?? null,
+  });
 }
