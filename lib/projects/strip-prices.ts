@@ -27,6 +27,7 @@
  * and service × city pages — test A included — must render byte-identically.
  */
 import type { Block, FaqBlock } from '@/lib/blocks/types';
+import { createStringMemo } from '@/lib/string-memo';
 
 interface SentenceRule {
   lang: string;
@@ -230,8 +231,15 @@ function tidy(s: string): string {
  * Remove price amounts and price clauses from one string. Text without an
  * amount is returned unchanged (same reference), so non-price copy is never
  * re-formatted.
+ *
+ * Memoized per process (task 185): project pages re-filter the same project
+ * rows on every request, and the result depends only on the text.
  */
 export function stripPrices(text: string): string {
+  return stripPricesMemo(text);
+}
+
+function stripPricesUncached(text: string): string {
   if (!text || !containsPrice(text)) return text;
   let out = text;
   for (const { re, dst } of compiled) out = out.replace(re, dst);
@@ -242,6 +250,7 @@ export function stripPrices(text: string): string {
   const parts = out.split(SENTENCE_SPLIT).filter((s) => !containsPrice(s));
   return tidy(parts.join(' ').replace(/\s+(?=[\u3000-\u9fff])|(?<=[。！？])\s+/g, ''));
 }
+const stripPricesMemo = createStringMemo(stripPricesUncached, 8_000_000);
 
 /** Apply `stripPrices` to every string value of a Localized<string>-like object (or a plain string). */
 export function stripLocalized<T>(value: T): T {

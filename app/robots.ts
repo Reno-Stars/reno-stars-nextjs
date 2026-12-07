@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/revalidate',
           '/api/indexnow',
+          '/api/health/',
           '/admin/',
           '*/contact/thank-you/',
           '*/invoice/',
@@ -44,6 +45,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/revalidate',
           '/api/indexnow',
+          '/api/health/',
           '/admin/',
           '*/invoice/',
           '*/contact/thank-you/',
