@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -47,10 +48,46 @@ describe('TEST A pages keep the old facts', () => {
     expect(c.projectsCompleted).toBe('900+');
   });
 
-  it('proxy stamps the pathname header for the layout', () => {
-    const proxy = readFileSync(join(ROOT, 'proxy.ts'), 'utf8');
-    expect(proxy).toContain('request.headers.set(PATHNAME_HEADER, pathname);');
+});
+
+// Review S8: request-level check of the chain the TEST A freeze depends on —
+// proxy() → header Next forwards to the app → isTestAPath() in the layout.
+// The real proxy and the real next-intl middleware run in a child `tsx` process
+// (tests/fixtures/proxy-forwarded-headers.mts); see that file for why.
+describe('proxy forwards the real pathname to the app (review S8)', () => {
+  type Forwarded = { path: string; forged: string | null; status: number; override: string[]; forwarded: string | null };
+  const TA = '/en/services/kitchen/richmond/';
+  const OTHER = '/en/services/kitchen/vancouver/';
+  let rows: Forwarded[] = [];
+
+  beforeAll(() => {
+    const cases = [{ path: TA }, { path: TA, forged: '/en/services/kitchen/vancouver/' }, { path: OTHER, forged: TA }, { path: OTHER }];
+    const out = execFileSync('npx', ['tsx', 'tests/fixtures/proxy-forwarded-headers.mts', JSON.stringify(cases)], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+    rows = JSON.parse(out) as Forwarded[];
+  }, 120_000);
+
+  it('(a) forwards x-reno-pathname = the request path, via the override-headers list', () => {
+    const r = rows[0];
     expect(PATHNAME_HEADER).toBe('x-reno-pathname');
+    expect(r.status).toBe(200);
+    expect(r.override).toContain(PATHNAME_HEADER);
+    expect(r.forwarded).toBe(TA);
+    expect(isTestAPath(r.forwarded)).toBe(true); // layout → frozen 700+ / 2020
+  });
+
+  it('(b) a client-sent x-reno-pathname is overwritten with the real path', () => {
+    expect(rows[1].forwarded).toBe(TA); // forged non-TEST-A value replaced
+    expect(isTestAPath(rows[1].forwarded)).toBe(true);
+    expect(rows[2].forwarded).toBe(OTHER); // forged TEST A value cannot freeze a normal page
+    expect(isTestAPath(rows[2].forwarded)).toBe(false);
+  });
+
+  it('(c) a non-TEST-A path forwards itself and is not frozen', () => {
+    expect(rows[3].forwarded).toBe(OTHER);
+    expect(isTestAPath(rows[3].forwarded)).toBe(false);
   });
 });
 
