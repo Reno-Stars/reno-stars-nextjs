@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import { locales, type Locale, isRtl } from '@/i18n/config';
 import { SHELL_NAMESPACES } from '@/i18n/clientNamespaces';
 import { pickMessages } from '@/i18n/pickMessages';
@@ -23,6 +24,8 @@ import { getGoogleReviews } from '@/lib/google-reviews';
 import { ASSET_ORIGIN } from '@/lib/storage';
 import { NAVY } from '@/lib/theme';
 import { minimalLocalized } from '@/lib/utils';
+import { isTestAPath, TEST_A_FROZEN_FACTS } from '@/lib/seo/test-a';
+import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
 
 
 // SSR for the entire site (2026-06-08). `force-dynamic` cascades to every route
@@ -54,7 +57,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const [messages, t, company, socialLinks, services, areas, googleReviews] = await Promise.all([
+  const [messages, t, navCompany, socialLinks, services, areas, googleReviews, requestHeaders] = await Promise.all([
     getMessages(),
     getTranslations({ locale, namespace: 'metadata' }),
     getCompanyForNav(),
@@ -62,7 +65,16 @@ export default async function LocaleLayout({
     getServicesForNav(),
     getServiceAreasForNav(),
     getGoogleReviews(),
+    headers(),
   ]);
+  // SEO TEST A (lib/seo/test-a.ts): the 14 test pages keep the company facts they
+  // had when the test started — footer "700+" and JSON-LD foundingDate 2020 —
+  // while every other page shows the 2026-12-08 values. Only the two changed
+  // fields are swapped, in place, so the serialized props keep their key order.
+  const testA = isTestAPath(requestHeaders.get(PATHNAME_HEADER));
+  const company = testA
+    ? { ...navCompany, foundingYear: TEST_A_FROZEN_FACTS.companyFoundingYear, projectsCompleted: TEST_A_FROZEN_FACTS.projectsCompleted }
+    : navCompany;
   const localBusinessDescription = t('localBusinessDescription');
 
   // Strip the rich, all-locale Service/ServiceArea objects down to the minimal
@@ -149,6 +161,7 @@ export default async function LocaleLayout({
             googleRating={googleReviews.rating}
             googleReviewCount={googleReviews.userRatingCount}
             description={localBusinessDescription}
+            {...(testA ? { foundingYear: TEST_A_FROZEN_FACTS.companyFoundingYear } : {})}
           />
           <a
             href="#main-content"

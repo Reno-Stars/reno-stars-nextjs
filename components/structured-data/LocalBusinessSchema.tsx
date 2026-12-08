@@ -25,9 +25,12 @@ interface LocalBusinessSchemaProps {
    *  i18n messages. When omitted we fall back to an EN string so the
    *  schema remains valid even on pages that haven't wired this up. */
   description?: string;
+  /** schema.org foundingDate year; defaults to COMPANY_STATS.companyFoundingYear.
+   *  The layout passes the frozen value on SEO TEST A pages (lib/seo/test-a.ts). */
+  foundingYear?: number;
 }
 
-export default function LocalBusinessSchema({ company, socialLinks, areas, googleRating, googleReviewCount, description }: LocalBusinessSchemaProps): React.ReactElement {
+export default function LocalBusinessSchema({ company, socialLinks, areas, googleRating, googleReviewCount, description, foundingYear = COMPANY_STATS.companyFoundingYear }: LocalBusinessSchemaProps): React.ReactElement {
   const addressParts = parseAddress(company.address);
 
   // aggregateRating is emitted ONLY here — never on Service / Project /
@@ -110,7 +113,7 @@ export default function LocalBusinessSchema({ company, socialLinks, areas, googl
     // team experience. The "20+ years" stat on the marketing site reflects
     // team-level renovation experience (foundingYear in company-config.ts);
     // schema must use the corporate incorporation year for entity honesty.
-    foundingDate: String(COMPANY_STATS.companyFoundingYear),
+    foundingDate: String(foundingYear),
     numberOfEmployees: company.teamSize,
     slogan: company.tagline,
     // knowsAbout: topical-expertise signal for AI search engines (Perplexity,

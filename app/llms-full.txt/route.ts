@@ -33,6 +33,11 @@ function clean(s: string | undefined | null): string {
   return (s ?? '').replace(STRIP_HTML, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/** Blog slugs left out of the "Blog Articles" list (see the note in GET). */
+export const LLMS_FULL_EXCLUDED_BLOG_SLUGS: ReadonlySet<string> = new Set([
+  'renovation-cost-vancouver-2026-complete-guide',
+]);
+
 export async function GET(): Promise<Response> {
   const base = getBaseUrl();
   const [company, services, areas, posts, googleRating] = await Promise.all([
@@ -58,7 +63,7 @@ export async function GET(): Promise<Response> {
 
   const header = [
     `# ${SITE_NAME} Construction Inc. — Full Reference`,
-    `> Comprehensive machine-readable reference for ${SITE_NAME}, a Metro Vancouver renovation contractor. Founded ${COMPANY_STATS.companyFoundingYear} (legal entity); team brings ${years}+ years of prior renovation industry experience. This is the full companion to /llms.txt.`,
+    `> Comprehensive machine-readable reference for ${SITE_NAME}, a Metro Vancouver renovation contractor. Founded ${COMPANY_STATS.companyFoundingYear}; team brings ${years}+ years of prior renovation industry experience. This is the full companion to /llms.txt.`,
     '',
     '## Company',
     ...buildCompanyFactLines(company, areas.length, googleRating, base),
@@ -87,10 +92,14 @@ export async function GET(): Promise<Response> {
     ...COST_GUIDES.map((g) => `- ${g.label}: ${en}/guides/${g.slug}/`),
   ].join('\n');
 
+  // 308-redirected to /en/guides/whole-house-renovation-cost-vancouver/ — listing it
+  // sent AI crawlers to a redirect with a stale "100+ projects" summary (2026-12-08
+  // fact fix 5.2; the other redirected entries are out of that request's scope).
+  const listedPosts = posts.filter((p) => !LLMS_FULL_EXCLUDED_BLOG_SLUGS.has(p.slug));
   const blogBlock = [
     '',
-    `## Blog Articles (${posts.length})`,
-    ...posts.map((p) => {
+    `## Blog Articles (${listedPosts.length})`,
+    ...listedPosts.map((p) => {
       const title = clean(p.title?.en) || p.slug;
       const summary = clean(p.excerpt?.en);
       const url = `${en}/blog/${p.slug}/`;

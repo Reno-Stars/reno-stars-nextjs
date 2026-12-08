@@ -60,7 +60,7 @@ function getEnAreaOverrides(): Record<string, { title: string; description: stri
   // — DB-checked across 6 bathroom + 3 kitchen Burnaby completions) instead
   // of generic copy.
   // 2026-05-27 SEO trim: desc was 159 (truncates ~155); drops "Capitol Hill"
-  // + trailing "5★ rated" (lives in title), keeps the 700+ project count +
+  // + trailing "5★ rated" (lives in title), keeps the project count (900+ since 2026-12-08) +
   // verified budgets + Metrotown/Heights neighborhoods.
   // 2026-06-04 SEO retune: "basement renovations burnaby" pos 8 / 237 imp.
   // Added "Basement" to title to capture the basement query cluster.
@@ -68,7 +68,7 @@ function getEnAreaOverrides(): Record<string, { title: string; description: stri
   burnaby: {
     title: 'Burnaby Renovation Contractor — Basement & Kitchen | Reno Stars',
     description:
-      'Burnaby renovation contractor: kitchen $30K–$40K, bathroom $20K–$32K, basement $40K–$90K. 700+ projects, $5M insured. Metrotown, Brentwood, Heights.',
+      'Burnaby renovation contractor: kitchen $30K–$40K, bathroom $20K–$32K, basement $40K–$90K. 900+ projects, $5M insured. Metrotown, Brentwood, Heights.',
   },
   // 2026-05-01 GSC retitle: 1,658 imp pos 32 with 0% CTR. Hub framing.
   // 2026-05-15: also picking up "general contractor maple ridge" (29 imp
@@ -219,14 +219,14 @@ function getEnAreaOverrides(): Record<string, { title: string; description: stri
  */
 const enAreaIntros: Record<string, string> = {
   coquitlam:
-    'Reno Stars is a full-service renovation contractor in Coquitlam, BC — serving homes from Burke Mountain and Westwood Plateau down through Maillardville, Austin Heights, Eagle Ridge and Ranch Park. With 20+ years and 700+ completed projects, we handle kitchens, bathrooms, basements and whole-house renovations end-to-end with $5M CGL coverage and up to a 3-year warranty. Use the service tiles below for Coquitlam-specific kitchen, bathroom and whole-house pricing.',
+    'Reno Stars is a full-service renovation contractor in Coquitlam, BC — serving homes from Burke Mountain and Westwood Plateau down through Maillardville, Austin Heights, Eagle Ridge and Ranch Park. With 20+ years and 900+ completed projects, we handle kitchens, bathrooms, basements and whole-house renovations end-to-end with $5M CGL coverage and up to a 3-year warranty. Use the service tiles below for Coquitlam-specific kitchen, bathroom and whole-house pricing.',
   // 2026-06-02 GSC retune: "basement renovations burnaby" pos 16.3 / 55 imp
   // and "basement remodeling burnaby" pos 19.4 / 31 imp — 86 imp combined
   // at striking distance. Lead with basement renovation (was buried 3rd in
   // the prior "kitchens, bathrooms, basements" framing) so the on-page
   // intro reinforces the searched keyword.
   burnaby:
-    'Reno Stars is a renovation contractor in Burnaby, BC, with deep specialization in basement renovations across The Heights, Capitol Hill, Metrotown, Brentwood and South Burnaby. Burnaby basement work spans legal-suite conversions (suite legalization for laneway-house income or family inlaw suites), waterproofing for the older Capitol Hill split-level housing stock built on slope grades, and full-cosmetic basement finishing for newer Metrotown townhouse builds. Kitchens, bathrooms and whole-house renovations on the same crew — 700+ completed Lower Mainland projects, $5M CGL coverage, up to 3-year warranty. Strata-compliant for condos and townhouses, permit-ready for SFH. Use the service tiles below for Burnaby-specific basement, kitchen, bathroom and whole-house pricing.',
+    'Reno Stars is a renovation contractor in Burnaby, BC, with deep specialization in basement renovations across The Heights, Capitol Hill, Metrotown, Brentwood and South Burnaby. Burnaby basement work spans legal-suite conversions (suite legalization for laneway-house income or family inlaw suites), waterproofing for the older Capitol Hill split-level housing stock built on slope grades, and full-cosmetic basement finishing for newer Metrotown townhouse builds. Kitchens, bathrooms and whole-house renovations on the same crew — 900+ completed Lower Mainland projects, $5M CGL coverage, up to 3-year warranty. Strata-compliant for condos and townhouses, permit-ready for SFH. Use the service tiles below for Burnaby-specific basement, kitchen, bathroom and whole-house pricing.',
   'maple-ridge':
     'Reno Stars is a renovation contractor in Maple Ridge — serving Albion, Cottonwood, Hammond, Haney and West Maple Ridge. We work with both newer suburban builds and older split-level and rancher homes across the community, handling kitchens, bathrooms, basements and whole-house remodels with permits managed end-to-end and up to a 3-year warranty. Use the service tiles below for Maple-Ridge-specific kitchen, bathroom and whole-house pricing.',
   'port-coquitlam':
@@ -244,7 +244,7 @@ const enAreaIntros: Record<string, string> = {
   // north-vancouver. Each leads with the top GSC query for its page so the
   // first paragraph below the H1 reinforces the title's keyword.
   'white-rock':
-    'Reno Stars handles home renovations across White Rock and South Surrey — South Slope, East Beach, Hillside and the uphill character homes off Marine Drive. Kitchens, bathrooms, basements and whole-house remodels with permits managed end-to-end, $5M CGL coverage and up to a 3-year warranty. We coordinate strata-compliant condo work along Marine Drive and oceanfront SFH renovations with the same crew that handles the rest of the Lower Mainland — 700+ completed projects across Metro Vancouver.',
+    'Reno Stars handles home renovations across White Rock and South Surrey — South Slope, East Beach, Hillside and the uphill character homes off Marine Drive. Kitchens, bathrooms, basements and whole-house remodels with permits managed end-to-end, $5M CGL coverage and up to a 3-year warranty. We coordinate strata-compliant condo work along Marine Drive and oceanfront SFH renovations with the same crew that handles the rest of the Lower Mainland — 900+ completed projects across Metro Vancouver.',
   'west-vancouver':
     'Reno Stars is a renovation contractor in West Vancouver — Ambleside, Dundarave, Caulfeild, Cypress Park and up into the British Properties. The West Vancouver bathroom renovation we completed most recently ran $57,000–$60,000 (1 verified West Vancouver bathroom in our portfolio), and the kitchen we completed alongside ran $29,000–$33,000. Most West Vancouver projects involve view-corridor framing, ocean-air-resistant fixture selection and strata coordination for the Marine Drive condo bands. $5M CGL coverage, up to 3-year warranty.',
   surrey:
@@ -268,7 +268,7 @@ export function getAreaIntroOverride(slug: string, locale: Locale): string | und
  * them in lock-step.
  */
 const enAreaH1Overrides: Record<string, string> = {
-  burnaby: 'Burnaby Renovation Contractor — 700+ Projects Across Metro Vancouver',
+  burnaby: 'Burnaby Renovation Contractor — 900+ Projects Across Metro Vancouver',
   coquitlam: 'Coquitlam Renovation Contractor — Burke Mountain & Westwood',
   'maple-ridge': 'Maple Ridge Renovation Contractor — Albion, Cottonwood & Hammond',
   'port-coquitlam': 'Port Coquitlam Renovation Contractor — Citadel Heights & Riverwood',

@@ -55,7 +55,9 @@ describe('opening hours SSOT', () => {
 
 describe('company stats', () => {
   it('keeps the owner-confirmed facts', () => {
-    expect(COMPANY_STATS.companyFoundingYear).toBe(2020);
+    // 2021 per the owner-approved fact corrections of 2026-12-08 (was 2020;
+    // the 14 SEO TEST A pages still show 2020 — lib/seo/test-a.ts).
+    expect(COMPANY_STATS.companyFoundingYear).toBe(2021);
     expect(COMPANY_STATS.warrantyYears).toBe(3);
     expect(WECHAT_ID).toBe('RenoStars');
   });
