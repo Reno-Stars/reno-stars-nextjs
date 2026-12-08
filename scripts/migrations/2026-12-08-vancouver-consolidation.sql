@@ -13,7 +13,7 @@
 -- content_zh and localizations are NOT touched (Q2: links change on EN only).
 -- updated_at is NOT touched: the /areas/vancouver/ sitemap <lastmod> of all three
 -- locales comes from this row's time, and only /zh/ and /en/ content changes here.
--- (No trigger on service_areas as of this writing — re-check: the guard below aborts
+-- (Trigger on service_areas: 未确认 — re-check: the guard below aborts
 --  if updated_at moved.)
 --
 -- BEFORE running — archive the row (deploy step, not done by the PR author, who has
