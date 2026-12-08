@@ -21,9 +21,11 @@ type PhoneLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
  *
  * Navigation is never delayed or prevented — a `tel:` link does not unload the
  * page, and the event uses the beacon transport (lib/analytics.ts). gtag.js
- * stays deferred to first interaction (lib/analytics-loader.ts); the tap that
- * reaches this handler is itself that interaction, so `window.gtag` exists and
- * the event is queued until gtag.js finishes loading.
+ * stays deferred to first interaction (lib/analytics-loader.ts); usually the tap
+ * that reaches this handler is itself that interaction, and if it is not (a tap
+ * replayed during hydration, an assistive-technology click) trackPhoneClick
+ * starts the loader on the spot. Either way the event is queued in
+ * `window.dataLayer` until gtag.js finishes loading.
  */
 export default function PhoneLink({ phone, trackingLocation, onClick, children, ...anchorProps }: PhoneLinkProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {

@@ -16,6 +16,8 @@
 
 // Type declarations in types/gtag.d.ts
 
+import { loadAnalyticsNow } from '@/lib/analytics-loader';
+
 /**
  * Check if analytics should be enabled.
  * Disabled in development/localhost to avoid polluting production data.
@@ -23,10 +25,13 @@
 function isAnalyticsEnabled(): boolean {
   if (typeof window === 'undefined') return false;
   if (!window.gtag) return false;
-  // Skip tracking on localhost and development
+  return !isLocalHost();
+}
+
+/** Skip tracking on localhost and development. */
+function isLocalHost(): boolean {
   const hostname = window.location.hostname;
-  if (hostname === 'localhost' || hostname === '127.0.0.1') return false;
-  return true;
+  return hostname === 'localhost' || hostname === '127.0.0.1';
 }
 
 /**
@@ -77,8 +82,15 @@ export function trackFormSubmission(
  * `phone_number` parameter is unchanged for existing reports.
  * Render tel: links with components/PhoneLink.tsx rather than calling this
  * directly, so no click-to-call button goes untracked.
+ *
+ * First tap: gtag.js is deferred to the first interaction
+ * (lib/analytics-loader.ts). If this click arrives before that loader has run,
+ * loadAnalyticsNow() installs the `window.gtag` queue stub synchronously, so the
+ * event lands in `window.dataLayer` and is sent when gtag.js loads — never
+ * dropped, never delayed, the dial is never prevented.
  */
 export function trackPhoneClick(phoneNumber: string, location?: string): void {
+  if (typeof window !== 'undefined' && !window.gtag && !isLocalHost()) loadAnalyticsNow();
   trackEvent('phone_click', {
     phone_number: phoneNumber,
     ...(location ? { link_location: location } : {}),

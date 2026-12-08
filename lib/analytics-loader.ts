@@ -41,29 +41,7 @@ export function initDeferredAnalytics(gaId: string, awId?: string): () => void {
     if (started) return;
     started = true;
     cleanup();
-
-    const script = document.createElement('script');
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-    script.async = true;
-    document.head.appendChild(script);
-
-    window.dataLayer = window.dataLayer || [];
-    // Canonical gtag shim: gtag.js requires the ARGUMENTS OBJECT to be pushed
-    // ('function gtag(){dataLayer.push(arguments);}') — a plain rest-args
-    // array is not reliably processed for js/config commands. Hence a real
-    // function statement, not an arrow pushing `[...args]`.
-    function gtag(..._args: unknown[]) {
-      // eslint-disable-next-line prefer-rest-params -- gtag.js requires the Arguments object, not an array
-      window.dataLayer!.push(arguments);
-    }
-    // Expose globally: lib/analytics.ts gates every event on window.gtag
-    // (isAnalyticsEnabled() returns false when it is undefined), so without
-    // this assignment ALL GA4 events and Google Ads conversions silently no-op.
-    window.gtag = gtag;
-
-    gtag('js', new Date());
-    gtag('config', gaId, { page_path: window.location.pathname });
-    if (awId) gtag('config', awId);
+    loadGtag(gaId, awId);
   }
 
   function onHidden() {
@@ -74,4 +52,49 @@ export function initDeferredAnalytics(gaId: string, awId?: string): () => void {
   document.addEventListener('visibilitychange', onHidden);
 
   return cleanup;
+}
+
+/**
+ * Appends gtag.js and installs the canonical `window.gtag` queue stub, then
+ * queues `js` + `config`. Idempotent: a no-op once `window.gtag` exists, so the
+ * deferred listeners and loadAnalyticsNow() can both call it.
+ */
+export function loadGtag(gaId: string, awId?: string): void {
+  if (typeof window === 'undefined' || window.gtag) return;
+  const script = document.createElement('script');
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+  script.async = true;
+  document.head.appendChild(script);
+
+  window.dataLayer = window.dataLayer || [];
+  // Canonical gtag shim: gtag.js requires the ARGUMENTS OBJECT to be pushed
+  // ('function gtag(){dataLayer.push(arguments);}') — a plain rest-args
+  // array is not reliably processed for js/config commands. Hence a real
+  // function statement, not an arrow pushing `[...args]`.
+  function gtag(..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params -- gtag.js requires the Arguments object, not an array
+    window.dataLayer!.push(arguments);
+  }
+  // Expose globally: lib/analytics.ts gates every event on window.gtag
+  // (isAnalyticsEnabled() returns false when it is undefined), so without
+  // this assignment ALL GA4 events and Google Ads conversions silently no-op.
+  window.gtag = gtag;
+
+  gtag('js', new Date());
+  gtag('config', gaId, { page_path: window.location.pathname });
+  if (awId) gtag('config', awId);
+}
+
+/**
+ * Starts the same bootstrap immediately, for a conversion click that arrives
+ * before the deferred loader has run (a tap React replays during hydration,
+ * or an assistive-technology click with no preceding pointer/key event).
+ * `js` + `config` are queued first, so an event queued right after it sits in
+ * `window.dataLayer` behind them and is sent once gtag.js loads. Synchronous:
+ * it never delays or blocks the click it is called from.
+ */
+export function loadAnalyticsNow(): void {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  if (!gaId) return;
+  loadGtag(gaId, process.env.NEXT_PUBLIC_AW_CONVERSION_ID);
 }
