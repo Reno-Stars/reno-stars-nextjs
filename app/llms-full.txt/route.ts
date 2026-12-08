@@ -9,6 +9,7 @@ import { COMPANY_STATS, getYearsExperience } from '@/lib/company-config';
 import { buildCompanyFactLines } from '@/lib/seo/llms-shared';
 import { getGoogleReviews } from '@/lib/google-reviews';
 import { COST_GUIDES } from '@/lib/seo/cost-guides';
+import { BLOG_SLUGS_REDIRECTED_TO_GUIDES } from '@/lib/seo/blog-guide-redirects';
 
 /**
  * /llms-full.txt — the comprehensive companion to the curated /llms.txt.
@@ -33,10 +34,10 @@ function clean(s: string | undefined | null): string {
   return (s ?? '').replace(STRIP_HTML, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Blog slugs left out of the "Blog Articles" list (see the note in GET). */
-export const LLMS_FULL_EXCLUDED_BLOG_SLUGS: ReadonlySet<string> = new Set([
-  'renovation-cost-vancouver-2026-complete-guide',
-]);
+/** Blog slugs left out of the "Blog Articles" list (see the note in GET): every
+ *  blog post that 308-redirects to a cost guide (lib/seo/blog-guide-redirects.ts),
+ *  the same set the sitemap already leaves out. */
+export const LLMS_FULL_EXCLUDED_BLOG_SLUGS: ReadonlySet<string> = BLOG_SLUGS_REDIRECTED_TO_GUIDES;
 
 export async function GET(): Promise<Response> {
   const base = getBaseUrl();
@@ -92,9 +93,10 @@ export async function GET(): Promise<Response> {
     ...COST_GUIDES.map((g) => `- ${g.label}: ${en}/guides/${g.slug}/`),
   ].join('\n');
 
-  // 308-redirected to /en/guides/whole-house-renovation-cost-vancouver/ — listing it
-  // sent AI crawlers to a redirect with a stale "100+ projects" summary (2026-12-08
-  // fact fix 5.2; the other redirected entries are out of that request's scope).
+  // Posts that 308-redirect to a cost guide are not listed: each entry sent AI
+  // crawlers to a redirect, and the complete-guide one carried a stale "100+
+  // projects" summary (2026-12-08 fact fix 5.2, extended to all 7 in review S7).
+  // The count in the heading follows the filtered list.
   const listedPosts = posts.filter((p) => !LLMS_FULL_EXCLUDED_BLOG_SLUGS.has(p.slug));
   const blogBlock = [
     '',

@@ -7,6 +7,7 @@ import { COMPANY_STATS } from '@/lib/company-config';
 import { TEST_A_KEYS, isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts } from '@/lib/seo/test-a';
 import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
 import { LLMS_FULL_EXCLUDED_BLOG_SLUGS } from '@/app/llms-full.txt/route';
+import { BLOG_SLUGS_REDIRECTED_TO_GUIDES } from '@/lib/seo/blog-guide-redirects';
 import type { Company, ServiceArea, SocialLink } from '@/lib/types';
 
 // Site-wide fact corrections, batch 2 (request final_v4, 2026-12-08).
@@ -69,8 +70,10 @@ describe('LocalBusinessSchema foundingDate', () => {
 });
 
 describe('llms-full (5.2)', () => {
-  it('drops only the 308-redirected complete-guide entry', () => {
-    expect([...LLMS_FULL_EXCLUDED_BLOG_SLUGS]).toEqual(['renovation-cost-vancouver-2026-complete-guide']);
+  it('drops every blog post that 308-redirects to a cost guide (5.2 + review S7)', () => {
+    expect([...LLMS_FULL_EXCLUDED_BLOG_SLUGS].sort()).toEqual([...BLOG_SLUGS_REDIRECTED_TO_GUIDES].sort());
+    expect(LLMS_FULL_EXCLUDED_BLOG_SLUGS.size).toBe(7);
+    expect(LLMS_FULL_EXCLUDED_BLOG_SLUGS.has('renovation-cost-vancouver-2026-complete-guide')).toBe(true);
   });
 });
 
