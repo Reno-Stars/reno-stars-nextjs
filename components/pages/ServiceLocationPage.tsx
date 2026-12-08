@@ -66,6 +66,9 @@ interface ServiceLocationPageProps {
   /** `url` is the page canonical, derived server-side via buildAlternates so it
    *  cannot drift from the canonical the page declares. */
   share: ShareContext;
+  /** Per-page H1 (lib/seo/vancouver-consolidation.ts). Absent ⇒ the shared
+   *  `areas.serviceInArea` template, unchanged. Image alt keeps the template. */
+  h1Override?: string;
 }
 
 // 2026-06-25: City-specific blog post lookup for service+city pages.
@@ -173,7 +176,7 @@ const SERVICE_CITY_BLOG: Partial<Record<string, Record<string, string>>> = {
 
 export default function ServiceLocationPage({
   locale, serviceSlug, citySlug, company, service, area,
-  services = [], areas = [], faqs = [], areaProjects = [], relatedProjects = [], relation = 'none', generalCostSummary = null, share,
+  services = [], areas = [], faqs = [], areaProjects = [], relatedProjects = [], relation = 'none', generalCostSummary = null, share, h1Override,
 }: ServiceLocationPageProps) {
   const t = useTranslations();
   const zhLoc = locale === 'zh' || locale === 'zh-Hant';
@@ -346,7 +349,7 @@ export default function ServiceLocationPage({
             <span className="text-sm font-medium" style={{ color: GOLD_ON_DARK }}>{localizedArea.name}</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            {title}
+            {h1Override ?? title}
           </h1>
           <p className="text-lg text-white/70 max-w-2xl">
             {comboHeroSubtitle(localizedService.title, localizedArea.name, hasLocalWork, locale)}

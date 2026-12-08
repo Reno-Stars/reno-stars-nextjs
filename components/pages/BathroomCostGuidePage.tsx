@@ -542,7 +542,9 @@ export default function BathroomCostGuidePage({ locale, projects, phone, share }
                 // topic cluster hub→service authority for "bathroom renovation
                 // vancouver" query (currently at pos 13.69 on cost guide, gsc-9ade0eb00cfd).
                 // Passes link equity from high-impression cost guide to service page.
-                href: '/services/bathroom/',
+                // 2026-12-08 Vancouver consolidation: EN card points at the main
+                // page for "bathroom renovation vancouver"; zh / zh-Hant unchanged.
+                href: locale === 'en' ? '/services/bathroom/vancouver/' : '/services/bathroom/',
                 title: locale === 'zh' ? '浴室翻新服务 Vancouver' : 'Bathroom Renovation Vancouver',
                 desc: locale === 'zh' ? '查看案例、保修政策，获取免费报价' : 'Portfolio, warranty & free quote',
               },
