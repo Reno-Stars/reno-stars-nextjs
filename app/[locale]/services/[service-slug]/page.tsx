@@ -8,6 +8,7 @@ import { getCompanyFromDb, getServicesFromDb, getServiceAreasFromDb, getReviewsB
 import { getGoogleReviews } from '@/lib/google-reviews';
 import ServiceDetailPage from '@/components/pages/ServiceDetailPage';
 import { stripPriceDeep, stripPriceProse, filterPriceFaqs } from '@/lib/seo/strip-price-copy';
+import { getServiceTitleOverride } from '@/lib/seo/vancouver-consolidation';
 import { getLocalizedProject } from '@/lib/data/projects';
 import { stripProjectPrices } from '@/lib/projects/strip-prices';
 import { omitBudget } from '@/lib/projects/omit-budget';
@@ -84,13 +85,16 @@ const enServiceH1Overrides: Partial<Record<string, string>> = {
   // geo signal. Meta titles correctly read "Kitchen/Bathroom Renovation
   // Vancouver". H1/title consistency improves relevance signals.
   kitchen: 'Kitchen Renovation Vancouver — Custom Cabinetry, Countertops & Full Remodels',
-  bathroom: 'Bathroom Renovation Vancouver — Custom Tile, Waterproofing & Full Bath Remodels',
+  // 2026-12-08 Vancouver consolidation: hub = Metro Vancouver overview;
+  // /services/bathroom/vancouver/ is the page for "bathroom renovation vancouver".
+  bathroom: 'Metro Vancouver Bathroom Renovations — Custom Tile, Waterproofing & Full Bath Remodels',
   // 2026-06-24: Whole-house + commercial H1s flagged by on-page scanner
   // (on-page-7646195cb828, on-page-739a04eac24c) — same weak-H1 geo-gap pattern
   // as kitchen/bathroom above. Meta titles read "Whole House Renovation Vancouver
   // — 3-Yr Warranty" and "Commercial Renovation Vancouver — 3-Yr Warranty", so
   // H1s must carry "Vancouver" to align local relevance signals.
-  'whole-house': 'Whole-House Renovation Vancouver — Kitchens, Bathrooms & Full Home Remodels',
+  // 2026-12-08 Vancouver consolidation: same, /services/whole-house/vancouver/ owns the query.
+  'whole-house': 'Metro Vancouver Whole-House Renovations — Kitchens, Bathrooms & Full Home Remodels',
   commercial: 'Commercial Renovation Vancouver — Offices, Retail & Restaurant Build-Outs',
   // Cabinet refacing H1 "Cabinet Refacing" is bare — add geo + differentiator.
   cabinet: 'Cabinet Refacing Vancouver — Refinishing, Resurfacing & Hardware Upgrades',
@@ -247,6 +251,10 @@ const NO_WARRANTY_TITLE_SERVICES = new Set(['cabinet', 'commercial']);
  * ko gets Korean geo + warranty suffix; ja gets Japanese; EN template for all others.
  */
 function buildServiceTitle(serviceTitle: string, locale: Locale, serviceSlug: string): string {
+  // Vancouver consolidation (2026-12-08): bathroom / whole-house hubs become the
+  // Metro Vancouver overview; the city page owns "… renovation vancouver".
+  const pageTitle = getServiceTitleOverride(locale, serviceSlug);
+  if (pageTitle) return pageTitle;
   const noWarranty = NO_WARRANTY_TITLE_SERVICES.has(serviceSlug);
   const upTo = PLUMBING_ELECTRICAL_SERVICES.has(serviceSlug);
   const zhSuffix = upTo ? '最长3年保修' : '3年保修';

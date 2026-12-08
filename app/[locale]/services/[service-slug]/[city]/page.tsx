@@ -21,6 +21,7 @@ interface PageProps {
 // notes. Same Next 16 prerender-shell regression; same workaround.
 import { serviceCityOverrides } from '@/lib/data/seo-overrides';
 import { isTestA } from '@/lib/seo/test-a';
+import { getComboTitleOverride, getComboH1Override } from '@/lib/seo/vancouver-consolidation';
 import { stripPriceDeep, stripPriceTitle, stripPriceProse, filterPriceFaqs, firstPriceFree } from '@/lib/seo/strip-price-copy';
 import ClientMessages from '@/components/ClientMessages';
 
@@ -71,6 +72,10 @@ function buildComboMeta(args: {
     title = zhOverrides[overrideKey].title;
     description = zhOverrides[overrideKey].description;
   }
+  // Vancouver consolidation (2026-12-08): exact per-page title, all three
+  // Chinese/English locales incl. zh-Hant. Never a TEST A page.
+  const pageTitle = getComboTitleOverride(locale, serviceSlug, city);
+  if (pageTitle) title = pageTitle;
 
   // DI-15: no prices in the SERP/OG title or description of a non-test-A
   // combo. TEST A (lib/seo/test-a.ts) keeps its original copy byte-for-byte;
@@ -252,6 +257,7 @@ export default async function Page({ params }: PageProps) {
 
   const tAreas = await getTranslations({ locale, namespace: 'areas' });
   const serviceTitle = tAreas('serviceInArea', { service: localizedService.title, area: localizedArea.name });
+  const comboH1 = getComboH1Override(locale, serviceSlug, city);
 
   // Share URL is DERIVED from the canonical (same path string generateMetadata
   // passes to buildAlternates above) rather than rebuilt, so the two cannot
@@ -298,6 +304,9 @@ export default async function Page({ params }: PageProps) {
         locale={locale as Locale}
         serviceSlug={serviceSlug as ServiceType}
         citySlug={city}
+        // Only present on override pages: an `h1Override: undefined` key would
+        // still serialise ("$undefined") into every other page's flight payload.
+        {...(comboH1 ? { h1Override: comboH1 } : {})}
         company={company}
         service={service}
         area={area}
