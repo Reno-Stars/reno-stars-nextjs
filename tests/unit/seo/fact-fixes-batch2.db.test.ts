@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { Client } from 'pg';
 
 /**
@@ -71,4 +73,24 @@ describe.skipIf(!URL)('fact-fix scripts on a throwaway copy', () => {
     for (const p of PARTS) await expect(run(file(p, true), true)).rejects.toThrow(/not found|exactly once|pre-image/);
     expect(await hash()).toBe(before);
   }, 900_000);
+});
+
+// Review M1: `pnpm db:query` must echo RAISE NOTICE lines, or a --dry-run of the
+// fact-fix scripts shows none of the per-hit context the deploy steps rely on.
+describe.skipIf(!URL)('db-query prints NOTICE lines (review M1)', () => {
+  it('echoes RAISE NOTICE from a DO block on --dry-run, and the dry-run changes nothing', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ff-m1-'));
+    try {
+      const f = join(dir, 'notice.sql');
+      writeFileSync(f, "DO $$ BEGIN RAISE NOTICE 'm1-notice-check % %', 'hit', 42; END $$;\n");
+      const out = execFileSync('npx', ['tsx', 'scripts/db-query.ts', '-f', f, '--dry-run'], {
+        env: { ...process.env, DATABASE_URL: URL },
+        encoding: 'utf8',
+      });
+      expect(out).toContain('NOTICE m1-notice-check hit 42');
+      expect(out).toMatch(/DRY RUN .* rolled back/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 120_000);
 });

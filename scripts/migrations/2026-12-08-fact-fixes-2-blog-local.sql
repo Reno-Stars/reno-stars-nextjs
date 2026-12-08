@@ -1,5 +1,5 @@
 -- Site-wide fact corrections, batch 2 (request final_v4, 2026-12-08) — DATA half, part 2.
---   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-2-blog-local.sql --dry-run   # prints every hit with context, rolls back
+--   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-2-blog-local.sql --dry-run   # rolls back; prints every hit with context (NOTICE lines)
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-2-blog-local.sql
 -- Rollback: scripts/migrations/2026-12-08-fact-fixes-2-blog-local-rollback.sql
 --
@@ -26,8 +26,10 @@
 --     TO 'fact_fixes_2_pre_2026-12-08.csv' CSV HEADER
 -- AFTER running — refresh the cache per blog slug (existing revalidate flow).
 --
--- db-query prints "0 row(s) changed" for a DO block; the block's own NOTICE lines
--- report what changed.
+-- db-query prints "0 row(s) changed" for a DO block (a DO block returns no row count);
+-- what changed is in the NOTICE lines, which db-query echoes as "NOTICE …" (listener added
+-- 2026-12-08, review M1 — before that a dry-run showed none of them). Same output without
+-- db-query: psql -v ON_ERROR_STOP=1, then  BEGIN; \i <this file>; ROLLBACK;
 
 DO $$
 DECLARE
