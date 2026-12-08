@@ -5,6 +5,10 @@
 -- updated_at untouched. Afterwards: POST /api/revalidate {"type":"area","slug":"vancouver"}.
 
 
+-- Note: db-query prints "0 row(s) changed" for a DO block (its UPDATE count is not
+-- surfaced); the block itself aborts unless exactly 1 row changed. Verify with:
+--   SELECT meta_title_zh, md5(content_en), updated_at FROM service_areas WHERE slug='vancouver';
+
 DO $$
 DECLARE
   old_link CONSTANT text := '[Kitchen Renovation Vancouver](/en/services/kitchen/vancouver/)';
