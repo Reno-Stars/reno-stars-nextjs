@@ -173,13 +173,14 @@ const MIG = join(ROOT, 'scripts', 'migrations');
 const forward = readdirSync(MIG).filter((f) => f.startsWith('2026-12-08-fact-fixes-') && !f.includes('rollback'));
 
 describe('DB scripts', () => {
-  it('ship as 6 forward + 6 rollback files', () => {
+  it('ship as 7 forward + 7 rollback files (parts 1-6 plus 6b)', () => {
     const all = readdirSync(MIG).filter((f) => f.startsWith('2026-12-08-fact-fixes-'));
-    expect(forward).toHaveLength(6);
-    expect(all).toHaveLength(12);
+    expect(forward).toHaveLength(7);
+    expect(all).toHaveLength(14);
+    expect(forward).toContain('2026-12-08-fact-fixes-6b-blog-footnotes-unpublished.sql');
   });
 
-  it.each(forward.filter((f) => !f.includes('-1-') && !f.includes('-6-')))('%s: no new price, no new count', (f) => {
+  it.each(forward.filter((f) => !f.includes('-1-') && !f.includes('-6-') && !f.includes('-6b-')))('%s: no new price, no new count', (f) => {
     const edits = exactEdits(readFileSync(join(MIG, f), 'utf8'));
     expect(edits.length).toBeGreaterThan(0);
     for (const { tag, a, b } of edits) {

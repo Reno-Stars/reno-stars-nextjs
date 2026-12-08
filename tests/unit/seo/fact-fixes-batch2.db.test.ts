@@ -15,13 +15,13 @@ import { Client } from 'pg';
  * Skipped when the variable is absent (CI). NEVER point it at production:
  * the test applies and rolls back the scripts for real.
  *
- * Covers the parts whose rows exist in that snapshot (1, 2, 6). Parts 3-5
+ * Covers the parts whose rows exist in that snapshot (1, 2, 6, 6b). Parts 3-5
  * target posts published after 2026-08-12 and were exercised on synthetic rows
  * built from the request's sentences (see the PR description).
  */
 const URL = process.env.FACT_FIX_PG_URL;
 const MIG = join(process.cwd(), 'scripts', 'migrations');
-const PARTS = ['1-service-areas', '2-blog-local', '6-blog-footnotes'];
+const PARTS = ['1-service-areas', '2-blog-local', '6-blog-footnotes', '6b-blog-footnotes-unpublished'];
 const file = (p: string, rollback = false) =>
   readFileSync(join(MIG, `2026-12-08-fact-fixes-${p}${rollback ? '-rollback' : ''}.sql`), 'utf8');
 
