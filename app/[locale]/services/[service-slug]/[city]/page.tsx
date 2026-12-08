@@ -20,7 +20,7 @@ interface PageProps {
 // FULLY DYNAMIC — see /services/{svc}/page.tsx for full root-cause
 // notes. Same Next 16 prerender-shell regression; same workaround.
 import { serviceCityOverrides } from '@/lib/data/seo-overrides';
-import { isTestA } from '@/lib/seo/test-a';
+import { isTestA, withTestAFrozenFacts } from '@/lib/seo/test-a';
 import { getComboTitleOverride, getComboH1Override } from '@/lib/seo/vancouver-consolidation';
 import { stripPriceDeep, stripPriceTitle, stripPriceProse, filterPriceFaqs, firstPriceFree } from '@/lib/seo/strip-price-copy';
 import ClientMessages from '@/components/ClientMessages';
@@ -160,11 +160,14 @@ export default async function Page({ params }: PageProps) {
   const { locale, 'service-slug': serviceSlug, city } = await params;
   setRequestLocale(locale);
 
-  const [company, services, areas] = await Promise.all([
+  const [latestCompany, services, areas] = await Promise.all([
     getCompanyFromDb(),
     getServicesFromDb(),
     getServiceAreasFromDb(),
   ]);
+  // TEST A pages keep the company facts they started with (lib/seo/test-a.ts);
+  // `company` is serialized into this page's client props, so swap them here too.
+  const company = isTestA(locale, serviceSlug, city) ? withTestAFrozenFacts(latestCompany) : latestCompany;
   const rawService = services.find((s) => s.slug === serviceSlug);
   const rawArea = areas.find((a) => a.slug === city);
 

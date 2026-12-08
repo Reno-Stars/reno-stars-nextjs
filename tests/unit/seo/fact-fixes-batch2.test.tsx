@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import LocalBusinessSchema from '@/components/structured-data/LocalBusinessSchema';
 import { COMPANY_STATS } from '@/lib/company-config';
-import { TEST_A_KEYS, isTestAPath, TEST_A_FROZEN_FACTS } from '@/lib/seo/test-a';
+import { TEST_A_KEYS, isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts } from '@/lib/seo/test-a';
 import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
 import { LLMS_FULL_EXCLUDED_BLOG_SLUGS } from '@/app/llms-full.txt/route';
 import type { Company, ServiceArea, SocialLink } from '@/lib/types';
@@ -36,6 +36,14 @@ describe('TEST A pages keep the old facts', () => {
     '/en/', '/en/areas/burnaby/', '/en/services/kitchen/richmond/extra/', '', null, undefined,
   ])('%s is not a TEST A page', (p) => {
     expect(isTestAPath(p as string)).toBe(false);
+  });
+
+  it('swaps the two facts in place: same keys, same order, nothing else touched', () => {
+    const c = { name: 'Reno Stars', yearsExperience: '20', foundingYear: 2021, teamSize: 17, projectsCompleted: '900+', liabilityCoverage: '$5M' };
+    const f = withTestAFrozenFacts(c);
+    expect(Object.keys(f)).toEqual(Object.keys(c));
+    expect(JSON.stringify(f)).toBe(JSON.stringify({ ...c, foundingYear: 2020, projectsCompleted: '700+' }));
+    expect(c.projectsCompleted).toBe('900+');
   });
 
   it('proxy stamps the pathname header for the layout', () => {

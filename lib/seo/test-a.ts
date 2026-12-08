@@ -34,3 +34,17 @@ export const TEST_A_FROZEN_FACTS = {
   projectsCompleted: '700+',
   companyFoundingYear: 2020,
 } as const;
+
+/**
+ * The company object with the two frozen facts swapped back in place, so the
+ * serialized props of a TEST A page keep their old values AND key order. Used by
+ * the [locale] layout (Navbar/Footer) and the service×city page (its own client
+ * props) — both copies land in the page's flight payload.
+ */
+export function withTestAFrozenFacts<T extends { foundingYear: number; projectsCompleted: string }>(company: T): T {
+  return {
+    ...company,
+    foundingYear: TEST_A_FROZEN_FACTS.companyFoundingYear,
+    projectsCompleted: TEST_A_FROZEN_FACTS.projectsCompleted,
+  };
+}
