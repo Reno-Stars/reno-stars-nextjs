@@ -351,10 +351,10 @@ export const TEST_A_LEGACY_FALLBACK_COMBOS: ReadonlySet<string> = new Set([
 /**
  * Project selection for a service×city page.
  *
- * Unchanged where projects match the SERVICE: `exact` (this city) and
+ * Where projects match the SERVICE: `exact` (this city) is unchanged;
  * `same-service` (this service, other cities — labelled "Across Metro
- * Vancouver"). That also covers the commercial service page, whose service
- * type IS commercial.
+ * Vancouver") stays city-agnostic but excludes commercial projects except on
+ * the commercial service page, whose own service type IS commercial.
  *
  * Changed when nothing matches the service (the fallback): only projects in
  * THIS city that are residential. No commercial project, and never another
@@ -376,7 +376,15 @@ export function pickServiceCityProjects(
   const exact = pool.filter((p) => cityEq(p.location_city, cityName) && p.service_type === serviceSlug);
   if (exact.length > 0) return { projects: featuredFirst(exact).slice(0, limit), relation: 'exact' };
 
-  const sameService = pool.filter((p) => p.service_type === serviceSlug);
+  // Same service, any city — city-agnostic by design ("… Across Metro Vancouver"),
+  // but never a commercial project unless the page's own service is commercial
+  // (Captain 2026-12-08 22:33). With service_type as the only marker a commercial
+  // row can match here only on the commercial page, so today this is a guard
+  // against a future second marker, not a change in output.
+  const commercialPage = serviceSlug === COMMERCIAL_SERVICE_TYPE;
+  const sameService = pool.filter(
+    (p) => p.service_type === serviceSlug && (commercialPage || !isCommercialProject(p)),
+  );
   if (sameService.length > 0) return { projects: featuredFirst(sameService).slice(0, limit), relation: 'same-service' };
 
   const sameCityResidential = pool.filter((p) => cityEq(p.location_city, cityName) && !isCommercialProject(p));

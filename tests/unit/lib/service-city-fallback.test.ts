@@ -154,3 +154,26 @@ describe('Test A exemption (remove after Test A ends 2027-02-04)', () => {
     expect(pick('heat-pump-hvac', 'port-moody').relation).toBe('featured');
   });
 });
+
+describe('pickServiceCityProjects — same-service tier (Captain 2026-12-08 22:33)', () => {
+  it('non-commercial page: same-service tier stays city-agnostic and has no commercial project', () => {
+    for (const service of ['kitchen', 'bathroom', 'whole-house']) {
+      for (const city of ['surrey', 'coquitlam', 'port-moody', 'port-coquitlam']) {
+        const r = pick(service, city);
+        expect(r.relation, `${service}/${city}`).toBe('same-service');
+        expect(r.projects.some(isCommercialProject), `${service}/${city}`).toBe(false);
+        expect(r.projects.every((p) => p.service_type === service)).toBe(true);
+      }
+    }
+    // other cities' work is still allowed on this tier
+    expect(pick('kitchen', 'surrey').projects.some((p) => p.location_city !== 'Surrey')).toBe(true);
+  });
+
+  it('commercial page: same-service tier still shows commercial projects from other cities', () => {
+    const r = pick('commercial', 'surrey');
+    expect(r.relation).toBe('same-service');
+    expect(r.projects.length).toBe(3);
+    expect(r.projects.every(isCommercialProject)).toBe(true);
+    expect(r).toEqual(pickComboProjects(POOL, 'Surrey', 'commercial' as ServiceType));
+  });
+});
