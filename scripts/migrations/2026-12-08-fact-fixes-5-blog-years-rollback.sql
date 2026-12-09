@@ -25,8 +25,8 @@ DECLARE
 BEGIN
   FOR e IN SELECT * FROM (VALUES
     (1, 'G7', 'richmond-whole-house-renovation-cost-2026', '*', 'r', '((?:聚星装修|聚星裝修|Reno Stars)[^。
-]{0,30}自)2021(年)', '\12017\2', '((?:聚星装修|聚星裝修|Reno Stars)[^。
-]{0,30}自)2017(年)', '\12021\2', NULL::int, 1),
+]{0,30}自 ?)2021( ?年)', '\12017\2', '((?:聚星装修|聚星裝修|Reno Stars)[^。
+]{0,30}自 ?)2017( ?年)', '\12021\2', NULL::int, 1),
     (2, 'G4', 'kitchen-renovation-cost-richmond-bc-2026', '*', 'r', '((?:聚星装修|聚星裝修|Reno Stars)[^。
 ]{0,30}自)2021(年)', '\12020\2', '((?:聚星装修|聚星裝修|Reno Stars)[^。
 ]{0,30}自)2020(年)', '\12021\2', NULL::int, 2),
