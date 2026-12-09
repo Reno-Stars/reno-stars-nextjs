@@ -14,6 +14,10 @@
 -- undoes X4 first, then N21/N22. There is no part 4 file any more.
 -- X2 zh: production holds the sentence in traditional characters with a simplified 装
 -- (聚星装修自2018年以來…完成超過200個浴室翻新項目。); the edit now quotes it exactly.
+-- N23 (meta_description_en, varchar(155)): the v3 new text "from our completed Metro Vancouver
+-- projects." made the whole value 156 characters and the 2026-12-09 production dry-run aborted
+-- (value too long for type character varying(155)). Now "from 900+ Metro Vancouver projects."
+-- — whole value 147 characters; keeps the 900+ figure N21 puts in the same post.
 --
 -- Rows are located by SLUG (no row ids: the PR author has no production access).
 -- Guards — any failure aborts the whole file (db-query runs it as ONE transaction):
@@ -97,7 +101,7 @@ BEGIN
     (35, 'N20', 'tub-vs-walk-in-shower-renovation-vancouver-2026', '*', 'x', '聚星装修已在 Metro Vancouver 完成超过 58 个装修项目。', '聚星装修已在 Metro Vancouver 完成超过 900 个装修项目。', NULL, NULL, NULL::int, 1),
     (36, 'N21', 'vancouver-renovation-contractor-questions-2026', '*', 'x', 'Reno Stars has completed over 58 renovation projects across Vancouver, Richmond, Burnaby, Coquitlam, Surrey, and Delta', 'Reno Stars has completed 900+ renovation projects across Vancouver, Richmond, Burnaby, Coquitlam, Surrey, and Delta', NULL, NULL, NULL::int, 1),
     (37, 'N22', 'vancouver-renovation-contractor-questions-2026', '*', 'x', '聚星装修已完成超過58個項目，遍布溫哥華、列治文、本拿比、高貴林、素里及三角洲', '聚星装修已完成超過900個項目，遍布溫哥華、列治文、本拿比、高貴林、素里及三角洲', NULL, NULL, NULL::int, 1),
-    (38, 'N23', 'vancouver-renovation-contractor-questions-2026', '*', 'x', 'Real costs, timelines, and red flags from 58+ Metro Vancouver projects.', 'Real costs, timelines, and red flags from our completed Metro Vancouver projects.', NULL, NULL, NULL::int, 1),
+    (38, 'N23', 'vancouver-renovation-contractor-questions-2026', '*', 'x', 'Real costs, timelines, and red flags from 58+ Metro Vancouver projects.', 'Real costs, timelines, and red flags from 900+ Metro Vancouver projects.', NULL, NULL, NULL::int, 1),
     (39, 'N24', 'vancouver-renovation-contractor-questions-2026', '*', 'x', '來自大溫哥華58+個項目的真實費用、工期和危險信號。', '來自我們已完成的大溫哥華項目的真實費用、工期和危險信號。', NULL, NULL, NULL::int, 1),
     (40, 'N25', 'master-bathroom-renovation-cost-richmond-2026', '*', 'x', 'Reno Stars has completed 58 projects across Metro Vancouver including master bathroom renovations', 'Reno Stars has completed 900+ projects across Metro Vancouver including master bathroom renovations', NULL, NULL, NULL::int, 1),
     (41, 'N26', 'master-bathroom-renovation-cost-richmond-2026', '*', 'x', '聚星装修已在列治文、溫哥華及北溫完成 58 個項目，', '聚星装修已在列治文、溫哥華及北溫完成 900 多個項目，', NULL, NULL, NULL::int, 1),
