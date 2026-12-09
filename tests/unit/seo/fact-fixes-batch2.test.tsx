@@ -173,11 +173,27 @@ const MIG = join(ROOT, 'scripts', 'migrations');
 const forward = readdirSync(MIG).filter((f) => f.startsWith('2026-12-08-fact-fixes-') && !f.includes('rollback'));
 
 describe('DB scripts', () => {
-  it('ship as 7 forward + 7 rollback files (parts 1-6 plus 6b)', () => {
+  it('ship as 6 forward + 6 rollback files (parts 1, 2, 3, 5, 6, 6b — X4 lives in part 3 since v4)', () => {
     const all = readdirSync(MIG).filter((f) => f.startsWith('2026-12-08-fact-fixes-'));
-    expect(forward).toHaveLength(7);
-    expect(all).toHaveLength(14);
+    expect(forward).toHaveLength(6);
+    expect(all).toHaveLength(12);
     expect(forward).toContain('2026-12-08-fact-fixes-6b-blog-footnotes-unpublished.sql');
+    expect(forward.some((f) => f.includes('-4-'))).toBe(false);
+  });
+
+  it('X4 runs in the same transaction as, and after, the N21/N22 rewrite it is anchored on (v4)', () => {
+    const edits = exactEdits(readFileSync(join(MIG, '2026-12-08-fact-fixes-3-blog-counts.sql'), 'utf8'));
+    const tags = edits.map((e) => e.tag);
+    expect(tags.slice(-2)).toEqual(['X4', 'X4']);
+    const x4 = edits.filter((e) => e.tag === 'X4');
+    const n21 = edits.find((e) => e.tag === 'N21')!;
+    const n22 = edits.find((e) => e.tag === 'N22')!;
+    // each X4 anchor is text that only exists AFTER part 3's N21/N22 replacement
+    expect(n21.b).toContain(x4[0].b);
+    expect(n21.a).not.toContain(x4[0].b);
+    expect(n22.b).toContain(x4[1].b);
+    expect(n22.a).not.toContain(x4[1].b);
+    expect(tags.indexOf('X4')).toBeGreaterThan(tags.indexOf('N22'));
   });
 
   it.each(forward.filter((f) => !f.includes('-1-') && !f.includes('-6-') && !f.includes('-6b-')))('%s: no new price, no new count', (f) => {

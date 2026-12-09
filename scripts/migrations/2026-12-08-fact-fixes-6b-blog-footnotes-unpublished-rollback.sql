@@ -2,9 +2,9 @@
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6b-blog-footnotes-unpublished-rollback.sql --dry-run
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6b-blog-footnotes-unpublished-rollback.sql
 -- ON PRODUCTION: --dry-run FIRST, ALWAYS (review N3). Run this rollback with --dry-run, read the NOTICE
--- lines, and only then run it for real. The 144-field count is from the 2026-08-12 local
--- snapshot; Dev's 2026-12-07 CSV lists only 73 rows for these 12 posts, so production may
--- hold a different number of fields. Any mismatch makes a guard ABORT THE WHOLE FILE and
+-- lines, and only then run it for real. The 53 fields (5 posts) were checked against the
+-- 2026-12-08 production export: each holds exactly one HTML footnote. If production has changed
+-- since that export, the counts may differ. Any mismatch makes a guard ABORT THE WHOLE FILE and
 -- nothing is written. Do NOT loosen a guard to get past it: stop and report the NOTICE output.
 -- Exact because the forward script refuses to run when the new text already exists.
 -- The archive CSV from the forward header remains the source of truth.
@@ -29,150 +29,165 @@ DECLARE
   k int;
 BEGIN
   FOR e IN SELECT * FROM (VALUES
-    (1, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (2, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (3, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (4, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (5, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (6, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (7, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (8, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (9, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (10, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})۲۰۲۱', '\1۲۰۱۹', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})۲۰۱۹', '\1۲۰۲۱', 1, 1),
-    (11, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (12, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (13, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (14, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (15, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (16, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (17, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (18, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (19, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (20, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (21, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (22, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (23, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})۲۰۲۱', '\1۲۰۱۹', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})۲۰۱۹', '\1۲۰۲۱', 1, 1),
-    (24, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (25, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (26, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (27, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (28, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (29, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (30, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (31, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (32, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (33, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (34, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (35, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (36, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (37, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (38, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (39, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (40, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (41, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (42, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (43, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (44, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (45, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (46, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (47, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (48, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (49, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (50, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (51, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (52, 'G1b', 'basement-suite-renovation-cost-vancouver', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (53, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (54, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (55, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (56, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (57, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (58, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (59, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (60, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (61, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (62, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (63, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (64, 'G1b', 'port-moody-home-renovation-guide-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (65, 'G1b', 'port-moody-home-renovation-guide-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (66, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (67, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (68, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (69, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (70, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (71, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (72, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (73, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (74, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (75, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (76, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (77, 'G1b', 'bathroom-renovation-port-moody-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (78, 'G1b', 'bathroom-renovation-port-moody-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (79, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (80, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (81, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (82, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (83, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (84, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (85, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (86, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (87, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (88, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (89, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (90, 'G1b', 'condo-renovation-north-vancouver-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (91, 'G1b', 'condo-renovation-north-vancouver-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (92, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (93, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (94, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (95, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (96, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (97, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (98, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (99, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (100, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (101, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (102, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (103, 'G1b', 'delta-home-renovation-guide-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (104, 'G1b', 'delta-home-renovation-guide-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (105, 'G1b', 'renovation-cost-vancouver-2026-complete-guide', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (106, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (107, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (108, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (109, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (110, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (111, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (112, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (113, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (114, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (115, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (116, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (117, 'G1b', 'basement-renovation-cost-vancouver-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (118, 'G1b', 'basement-renovation-cost-vancouver-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (119, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (120, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (121, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (122, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (123, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (124, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (125, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (126, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (127, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (128, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})۲۰۲۱', '\1۲۰۱۹', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})۲۰۱۹', '\1۲۰۲۱', 1, 1),
-    (129, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (130, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (131, 'G1b', 'bathroom-renovation-cost-richmond-bc-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (132, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentZhHant', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (133, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentVi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (134, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentTl', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (135, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentRu', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (136, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentPa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (137, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentKo', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (138, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentJa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (139, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentHi', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (140, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentFr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (141, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentFa', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (142, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentEs', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (143, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'loc.contentAr', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1),
-    (144, 'G1b', 'north-vancouver-home-renovation-guide-2026', 'content_en', 'r', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2021', '\12019', '(\[[^]\n]*Reno Stars[^]\n]*\]\(/[a-zA-Z-]+/about/?\)[^[\n]{0,200})2019', '\12021', 1, 1)
+    (1, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentZhHant', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (2, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentVi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (3, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentTl', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (4, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentRu', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (5, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentPa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (6, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentKo', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (7, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentJa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (8, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentHi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (9, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentFr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (10, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentFa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})۲۰۲۱', '\1۲۰۱۹', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})۲۰۱۹', '\1۲۰۲۱', 1, 1),
+    (11, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentEs', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (12, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'loc.contentAr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (13, 'G1b', 'bathroom-renovation-cost-vancouver-by-size', 'content_en', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (14, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentZhHant', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (15, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentVi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (16, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentTl', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (17, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentRu', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (18, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentPa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (19, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentKo', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (20, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentJa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (21, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentHi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (22, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentFr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (23, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentFa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})۲۰۲۱', '\1۲۰۱۹', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})۲۰۱۹', '\1۲۰۲۱', 1, 1),
+    (24, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentEs', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (25, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'loc.contentAr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (26, 'G1b', 'bathroom-renovation-cost-vancouver-by-style', 'content_en', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (27, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentZhHant', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (28, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentVi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (29, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentTl', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (30, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentRu', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (31, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentPa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (32, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentKo', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (33, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentJa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (34, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentHi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (35, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentFr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (36, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentFa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (37, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentEs', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (38, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'loc.contentAr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (39, 'G1b', 'average-bathroom-renovation-cost-vancouver', 'content_en', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (40, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentZhHant', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (41, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentVi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (42, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentTl', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (43, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentRu', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (44, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentPa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (45, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentKo', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (46, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentJa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (47, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentHi', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (48, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentFr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (49, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentFa', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (50, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentEs', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (51, 'G1b', 'basement-suite-renovation-cost-vancouver', 'loc.contentAr', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (52, 'G1b', 'basement-suite-renovation-cost-vancouver', 'content_en', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1),
+    (53, 'G1b', 'renovation-cost-vancouver-2026-complete-guide', 'content_en', 'r', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2021', '\12019', '(<a [^>]*href="/[a-zA-Z-]+/about/?"[^>]*>[^<]*Reno Stars[^<]*</a>[^<
+]{0,200})2019', '\12021', 1, 1)
   ) AS v(i, tag, slug, fld, kind, a, b, c, d, expect, maxper) ORDER BY i
   LOOP
     IF (SELECT count(*) FROM blog_posts WHERE slug = e.slug) <> 1 THEN

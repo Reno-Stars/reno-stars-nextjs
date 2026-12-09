@@ -2,6 +2,9 @@
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-2-blog-local.sql --dry-run   # rolls back; prints every hit with context (NOTICE lines)
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-2-blog-local.sql
 -- Rollback: scripts/migrations/2026-12-08-fact-fixes-2-blog-local-rollback.sql
+-- v4 (2026-12-08, DI-78): edits #24, #26, #27 (C-kitchen-layout) and #31 (C-company-zh Ko) now end
+-- BEFORE the link that follows the sentence: production stores <a href=…> HTML there, not the
+-- markdown [text](url) the snapshot had. Same replacement (700/100 -> 900), unique in the row.
 --
 -- Blog rows that ARE in the 2026-08-12 local snapshot (company totals 4.2 / X3 / N1-N2, years G5 / G7):
 -- every old string below was taken from that snapshot, and its exact count is asserted.
@@ -74,14 +77,14 @@ BEGIN
     (21, 'C-building', 'building-across-bc-new-construction-vs-renovation-2026', '*', 'x', 'a Metro Vancouver. Trên hơn 700 dự án đã hoàn thành, Reno S', 'a Metro Vancouver. Trên hơn 900 dự án đã hoàn thành, Reno S', NULL, NULL, 1, 1),
     (22, 'C-building', 'building-across-bc-new-construction-vs-renovation-2026', '*', 'x', '城市地塊上已經矗立的、通常仍被佔用的住宅和商業空間。在 700 多個已完成的專案中，聚星裝修（Reno Stars） ', '城市地塊上已經矗立的、通常仍被佔用的住宅和商業空間。在 900 多個已完成的專案中，聚星裝修（Reno Stars） ', NULL, NULL, 1, 1),
     (23, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', 'nsultation. We''ve completed 700+ projects across Metro Vanc', 'nsultation. We''ve completed 900+ projects across Metro Vanc', NULL, NULL, 9, 1),
-    (24, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', '询。我们已经在 Metro Vancouver 完成了 700 多个项目，其中包括[上述 17 个厨房](/en/pr', '询。我们已经在 Metro Vancouver 完成了 900 多个项目，其中包括[上述 17 个厨房](/en/pr', NULL, NULL, 1, 1),
+    (24, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', '我们已经在 Metro Vancouver 完成了 700 多个项目，其中包括', '我们已经在 Metro Vancouver 完成了 900 多个项目，其中包括', NULL, NULL, 1, 1),
     (25, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', 'io. Hemos completado más de 700 proyectos en Metro Vancouve', 'io. Hemos completado más de 900 proyectos en Metro Vancouve', NULL, NULL, 1, 1),
-    (26, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', ')। हमने Metro Vancouver में 700+ परियोजनाएं पूरी की हैं, जि', ')। हमने Metro Vancouver में 900+ परियोजनाएं पूरी की हैं, जि', NULL, NULL, 1, 1),
-    (27, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', 'kitchen)을 포함하여 메트로 밴쿠버 전역에서 700개 이상의 프로젝트를 완료했습니다. 우리는 귀하의 ', 'kitchen)을 포함하여 메트로 밴쿠버 전역에서 900개 이상의 프로젝트를 완료했습니다. 우리는 귀하의 ', NULL, NULL, 1, 1),
+    (26, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', 'हमने Metro Vancouver में 700+ परियोजनाएं पूरी की हैं, जि', 'हमने Metro Vancouver में 900+ परियोजनाएं पूरी की हैं, जि', NULL, NULL, 1, 1),
+    (27, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', '을 포함하여 메트로 밴쿠버 전역에서 700개 이상의 프로젝트를 완료했습니다. 우리는 귀하의 ', '을 포함하여 메트로 밴쿠버 전역에서 900개 이상의 프로젝트를 완료했습니다. 우리는 귀하의 ', NULL, NULL, 1, 1),
     (28, 'C-kitchen-layout', 'kitchen-layout-planning-vancouver-2026', '*', 'x', 'Chúng tôi đã hoàn thành hơn 700 dự án trên khắp Metro Vanco', 'Chúng tôi đã hoàn thành hơn 900 dự án trên khắp Metro Vanco', NULL, NULL, 1, 1),
     (29, 'C-company-zh', 'how-to-choose-renovation-company-zh', '*', 'x', 'r workmanship warranty. Our 100+ completed projects across ', 'r workmanship warranty. Our 900+ completed projects across ', NULL, NULL, 9, 1),
     (30, 'C-company-zh', 'how-to-choose-renovation-company-zh', '*', 'x', ' de 3 años. Nuestros más de 100 proyectos completados en Me', ' de 3 años. Nuestros más de 900 proyectos completados en Me', NULL, NULL, 1, 1),
-    (31, 'C-company-zh', 'how-to-choose-renovation-company-zh', '*', 'x', '젝트를 지원합니다. 메트로 밴쿠버 전역에서 완료된 100개 이상의 프로젝트가 이를 대변합니다. [완료된 프', '젝트를 지원합니다. 메트로 밴쿠버 전역에서 완료된 900개 이상의 프로젝트가 이를 대변합니다. [완료된 프', NULL, NULL, 1, 1),
+    (31, 'C-company-zh', 'how-to-choose-renovation-company-zh', '*', 'x', '메트로 밴쿠버 전역에서 완료된 100개 이상의 프로젝트가 이를 대변합니다. ', '메트로 밴쿠버 전역에서 완료된 900개 이상의 프로젝트가 이를 대변합니다. ', NULL, NULL, 1, 1),
     (32, 'C-company-zh', 'how-to-choose-renovation-company-zh', '*', 'x', 'y sa pagkakagawa. Ang aming 100+ natapos na mga proyekto sa', 'y sa pagkakagawa. Ang aming 900+ natapos na mga proyekto sa', NULL, NULL, 1, 1),
     (33, 'C-company-zh', 'how-to-choose-renovation-company-zh', '*', 'x', 'hề 3 năm cho mọi dự án. Hơn 100 dự án đã hoàn thành của chú', 'hề 3 năm cho mọi dự án. Hơn 900 dự án đã hoàn thành của chú', NULL, NULL, 1, 1),
     (34, 'C-apartment', 'apartment-building-renovation-vancouver-2026', '*', 'x', 'We''ve completed over 100 residential projects across', 'We''ve completed 900+ residential projects across', NULL, NULL, 7, 1),

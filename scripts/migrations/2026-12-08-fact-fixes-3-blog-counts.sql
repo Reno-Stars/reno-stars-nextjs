@@ -6,6 +6,15 @@
 -- Blog rows NOT in the local snapshot — project counts (4.2 X1-X3 and company totals,
 -- 4.2.1 N3-N27, 4.2.2 N29-N49, 4.3). Strings are the request file's own quotes (en / zh / zh-Hant).
 --
+-- v4 (2026-12-08, DI-78): X4 (delete the unsourced "survey of over 200 clients / 67%" sentence,
+-- vancouver-renovation-contractor-questions-2026) is the LAST two edits of this file. It used to be
+-- part 4, but it is anchored on the sentence N21 / N22 rewrite in this file, so on its own it can
+-- never find its anchor (the 2026-12-08 production precheck failed it for exactly that reason).
+-- In this file it is checked in the SAME transaction, AFTER N21/N22 are applied. The rollback
+-- undoes X4 first, then N21/N22. There is no part 4 file any more.
+-- X2 zh: production holds the sentence in traditional characters with a simplified 装
+-- (聚星装修自2018年以來…完成超過200個浴室翻新項目。); the edit now quotes it exactly.
+--
 -- Rows are located by SLUG (no row ids: the PR author has no production access).
 -- Guards — any failure aborts the whole file (db-query runs it as ONE transaction):
 --   * the slug exists exactly once;
@@ -55,7 +64,7 @@ BEGIN
     (2, 'X1', 'kitchen-renovation-cost-guide-bc-2026', '*', 'x', '自2015年以来，聚星装修已在温哥华地区完成了超过200个厨房装修项目。', '自2021年以来，聚星装修已在温哥华地区完成了多个厨房装修项目。', NULL, NULL, NULL::int, 1),
     (3, 'X1', 'kitchen-renovation-cost-guide-bc-2026', '*', 'x', '自2015年以來，聚星裝修已在大溫哥華地區完成了超過200個廚房裝修項目。', '自2021年以來，聚星裝修已在大溫哥華地區完成了多個廚房裝修項目。', NULL, NULL, NULL::int, 1),
     (4, 'X2', 'bathtub-or-shower-vancouver-2026', '*', 'x', 'Reno Stars has completed over 200 bathroom renovations across Metro Vancouver since 2018.', 'Reno Stars has completed many bathroom renovations across Metro Vancouver since 2021.', NULL, NULL, NULL::int, 1),
-    (5, 'X2', 'bathtub-or-shower-vancouver-2026', '*', 'x', '聚星装修自2018年以来已在卑诗省大温地区完成超过200个浴室翻新项目。', '聚星装修自2021年以来已在卑诗省大温地区完成多个浴室翻新项目。', NULL, NULL, NULL::int, 1),
+    (5, 'X2', 'bathtub-or-shower-vancouver-2026', '*', 'x', '聚星装修自2018年以來已在卑詩省大溫地區完成超過200個浴室翻新項目。', '聚星装修自2021年以來已在卑詩省大溫地區完成多個浴室翻新項目。', NULL, NULL, NULL::int, 1),
     (6, 'X2', 'bathtub-or-shower-vancouver-2026', '*', 'x', '聚星裝修自2018年以來已在卑詩省大溫地區完成超過200個浴室翻新項目。', '聚星裝修自2021年以來已在卑詩省大溫地區完成多個浴室翻新項目。', NULL, NULL, NULL::int, 1),
     (7, 'X3', 'first-time-home-renovation-metro-vancouver-2026', '*', 'x', 'Reno Stars has completed over 200 renovations across Metro Vancouver.', 'Reno Stars has completed 900+ renovations across Metro Vancouver.', NULL, NULL, NULL::int, 1),
     (8, 'X3', 'vancouver-renovation-hidden-costs-2026', '*', 'x', 'Reno Stars has completed over 200 residential renovation projects across Metro Vancouver.', 'Reno Stars has completed 900+ residential renovation projects across Metro Vancouver.', NULL, NULL, NULL::int, 1),
@@ -115,7 +124,9 @@ BEGIN
     (62, 'P-h1-zh', 'vancouver-renovation-cost-2026', '*', 'x', '2026年温哥华装修费用：100+真实项目报价', '2026年温哥华装修费用：真实项目报价', NULL, NULL, NULL::int, 3),
     (63, 'P-meta-zh', 'vancouver-renovation-cost-2026', '*', 'x', '大温哥华地区聚星装修100+真实项目报价。', '大温哥华地区聚星装修真实项目报价。', NULL, NULL, NULL::int, 1),
     (64, 'P-body-zh', 'vancouver-renovation-cost-2026', '*', 'x', '年100多个真实项目数据的支持。', '年真实项目数据的支持。', NULL, NULL, NULL::int, 1),
-    (65, 'P-body-zh', 'vancouver-renovation-cost-2026', '*', 'x', '我们在大温哥华地区完成了100多个装修项目，', '我们在大温哥华地区完成了多个装修项目，', NULL, NULL, NULL::int, 1)
+    (65, 'P-body-zh', 'vancouver-renovation-cost-2026', '*', 'x', '我们在大温哥华地区完成了100多个装修项目，', '我们在大温哥华地区完成了多个装修项目，', NULL, NULL, NULL::int, 1),
+    (66, 'X4', 'vancouver-renovation-contractor-questions-2026', '*', 'x', 'A 2026 Reno Stars survey of over 200 Metro Vancouver renovation clients found that 67% of budget overruns stemmed from assumptions clients never verified before signing a contract. Reno Stars has completed 900+ renovation projects', 'Reno Stars has completed 900+ renovation projects', NULL, NULL, NULL::int, 1),
+    (67, 'X4', 'vancouver-renovation-contractor-questions-2026', '*', 'x', '2026年聚星装修對大溫哥華200多位裝修客戶的調查顯示，67%的預算超支來自簽約前從未驗證的假設。聚星装修已完成超過900個項目', '聚星装修已完成超過900個項目', NULL, NULL, NULL::int, 1)
   ) AS v(i, tag, slug, fld, kind, a, b, c, d, expect, maxper) ORDER BY i
   LOOP
     IF (SELECT count(*) FROM blog_posts WHERE slug = e.slug) <> 1 THEN
