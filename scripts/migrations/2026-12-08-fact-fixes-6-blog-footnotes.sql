@@ -2,6 +2,11 @@
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6-blog-footnotes.sql --dry-run   # rolls back; prints every hit with context (NOTICE lines)
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6-blog-footnotes.sql
 -- Rollback: scripts/migrations/2026-12-08-fact-fixes-6-blog-footnotes-rollback.sql
+-- ON PRODUCTION: --dry-run FIRST, ALWAYS (review N3). Run it with --dry-run, read the NOTICE
+-- lines, and only then run it for real. The per-field counts (2,315 fields) are from the
+-- 2026-08-12 local snapshot; production may differ (posts edited or translated since). Any
+-- mismatch makes a guard ABORT THE WHOLE FILE and nothing is written. Do NOT loosen a guard
+-- to get past it: stop and report the NOTICE output. (Same rule as part 6b.)
 --
 -- G1 — the "About Reno Stars … since 2019" footnote -> 2021, in English AND in every
 -- translation (13 languages; zh has none), 180 posts / 2,315 fields from the local snapshot.

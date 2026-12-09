@@ -2,6 +2,11 @@
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6b-blog-footnotes-unpublished.sql --dry-run   # rolls back; prints every hit with context (NOTICE lines)
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6b-blog-footnotes-unpublished.sql
 -- Rollback: scripts/migrations/2026-12-08-fact-fixes-6b-blog-footnotes-unpublished-rollback.sql
+-- ON PRODUCTION: --dry-run FIRST, ALWAYS (review N3). Run it with --dry-run, read the NOTICE
+-- lines, and only then run it for real. The 144-field count is from the 2026-08-12 local
+-- snapshot; Dev's 2026-12-07 CSV lists only 73 rows for these 12 posts, so production may
+-- hold a different number of fields. Any mismatch makes a guard ABORT THE WHOLE FILE and
+-- nothing is written. Do NOT loosen a guard to get past it: stop and report the NOTICE output.
 --
 -- G1 for the posts part 6 left out on purpose: the "About Reno Stars … since 2019"
 -- footnote -> 2021 in the 12 blog posts Dev's table marks page_not_live /

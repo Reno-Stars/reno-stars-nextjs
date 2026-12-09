@@ -1,6 +1,11 @@
 -- ROLLBACK of 2026-12-08-fact-fixes-6-blog-footnotes.sql: the same edits in reverse order, new -> old, same guards.
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6-blog-footnotes-rollback.sql --dry-run
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-6-blog-footnotes-rollback.sql
+-- ON PRODUCTION: --dry-run FIRST, ALWAYS (review N3). Run this rollback with --dry-run, read the NOTICE
+-- lines, and only then run it for real. The per-field counts (2,315 fields) are from the
+-- 2026-08-12 local snapshot; production may differ (posts edited or translated since). Any
+-- mismatch makes a guard ABORT THE WHOLE FILE and nothing is written. Do NOT loosen a guard
+-- to get past it: stop and report the NOTICE output. (Same rule as part 6b.)
 -- Exact because the forward script refuses to run when the new text already exists.
 -- The archive CSV from the forward header remains the source of truth.
 
