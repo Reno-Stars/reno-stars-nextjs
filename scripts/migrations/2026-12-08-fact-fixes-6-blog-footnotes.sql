@@ -9,7 +9,7 @@
 -- to get past it: stop and report the NOTICE output. (Same rule as part 6b.)
 --
 -- G1 — the "About Reno Stars … since 2019" footnote -> 2021, in English AND in every
--- translation (13 languages; zh has none), 180 posts / 2,315 fields from the local snapshot.
+-- translation (13 languages; zh has none), 179 posts / 2,315 fields from the local snapshot.
 -- Only the year inside the footnote sentence ([… Reno Stars …](/…/about/) … 2019) changes.
 --
 -- Rows are located by SLUG (no row ids: the PR author has no production access).

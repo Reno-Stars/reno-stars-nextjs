@@ -1,9 +1,9 @@
 -- READ-ONLY CHECK — fact corrections batch 2 (PR #421), review S9/S10.
 -- Run on production ONLY after Ryan approves, by whoever holds production access:
 --   psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f scripts/checks/2026-12-08-fact-fixes-check-triggers.sql
--- RUN IT WITH `psql -f` ONLY — NOT `pnpm db:query` (review N2): db:query opens its own
--- transaction first, so the BEGIN READ ONLY below would not take effect and the
--- read-only guarantee would rest on the SQL alone. ($DATABASE_URL = the target database's
+-- RUN IT WITH `psql -f` ONLY — NOT `pnpm db:query` (review N2): the trailing ROLLBACK in
+-- this file ends the transaction db:query opened, yet db:query still prints "APPLIED".
+-- (The nested BEGIN READ ONLY itself still holds there.) ($DATABASE_URL = the target database's
 -- connection string, supplied by whoever runs it; never paste a real one into this file.)
 -- Nothing here writes: SELECTs only, inside a READ ONLY transaction that is rolled back.
 -- Kept in scripts/checks/ (not scripts/migrations/) so no migration applier ever picks it up.
