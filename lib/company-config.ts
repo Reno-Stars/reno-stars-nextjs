@@ -14,10 +14,14 @@ export const COMPANY_STATS = {
   /** When the legal entity Reno Stars Construction Inc. was incorporated.
    *  Used for schema.org Organization.foundingDate (which means corporate
    *  founding, not aggregate team experience). Keeps schema honest while
-   *  the marketing "years experience" still reflects team-level expertise. */
-  companyFoundingYear: 2020,
+   *  the marketing "years experience" still reflects team-level expertise.
+   *  2021 per the 2026-12-08 fact corrections (was 2020). The 14 SEO TEST A
+   *  pages still show the old value — see TEST_A_FROZEN_FACTS in lib/seo/test-a.ts. */
+  companyFoundingYear: 2021,
   teamSize: 17,
-  projectsCompleted: "700+",
+  /** Company-wide completed-project count (900+ since 2026-12-08; was 700+ —
+   *  TEST A pages keep 700+, see lib/seo/test-a.ts). */
+  projectsCompleted: "900+",
   /** Up to N-year workmanship warranty ("up to 3 years workmanship warranty") */
   warrantyYears: 3,
   /** Dollar amount with "Up to" qualifier — full label comes from translations */

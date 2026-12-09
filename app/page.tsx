@@ -21,7 +21,7 @@ export function generateMetadata(): Metadata {
   return {
   title: `Vancouver Home Renovations — ${getYearsExperience()}+ Yrs, $5M Insured | Reno Stars`,
   description:
-    `Kitchen, bathroom & whole-house renovations across Metro Vancouver. ${getYearsExperience()}+ years of experience, $5M CGL insurance, WCB-covered crews & 3-year warranty. See 100+ completed projects or get your free quote today.`,
+    `Kitchen, bathroom & whole-house renovations across Metro Vancouver. ${getYearsExperience()}+ years of experience, $5M CGL insurance, WCB-covered crews & 3-year warranty. See 900+ completed projects or get your free quote today.`,
   alternates: {
     canonical: `${getBaseUrl()}/en/`,
     languages: {

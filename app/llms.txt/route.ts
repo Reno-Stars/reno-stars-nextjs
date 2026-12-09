@@ -87,7 +87,7 @@ export async function GET(): Promise<Response> {
     '## Key Pages (English)',
     `- [Homepage](${en}/)`,
     `- [Services](${en}/services/)`,
-    `- [Projects (100+)](${en}/projects/)`,
+    `- [Projects (${COMPANY_STATS.projectsCompleted})](${en}/projects/)`,
     `- [Cost Guides](${en}/guides/)`,
     `- [Contact / Free Quote](${en}/contact/)`,
     `- [Reviews](${en}/reviews/)`,

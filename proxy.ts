@@ -6,6 +6,7 @@ import { verifyToken } from './lib/admin/auth';
 import { ASSET_ORIGIN, PROD_ORIGIN } from './lib/storage';
 import { retiredBudgetRedirectPath } from './lib/projects/retired-budget-pages';
 import { deadLinkRedirectPath } from './lib/seo/dead-link-redirects';
+import { PATHNAME_HEADER } from './lib/seo/pathname-header';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -179,7 +180,12 @@ export default function proxy(request: NextRequest): NextResponse {
     return addSecurityHeaders(NextResponse.redirect(target, 308));
   }
 
-  // All other routes — next-intl locale middleware + security headers
+  // All other routes — next-intl locale middleware + security headers.
+  // Tell the [locale] layout which path it is rendering (it keeps the SEO TEST A
+  // pages on their frozen company facts — lib/seo/test-a.ts). next-intl forwards
+  // every request header to the app, so setting it here is enough; set() also
+  // overwrites any value a client sent.
+  request.headers.set(PATHNAME_HEADER, pathname);
   const response = addSecurityHeaders(intlMiddleware(request));
 
   // Set x-locale header for the root layout to read

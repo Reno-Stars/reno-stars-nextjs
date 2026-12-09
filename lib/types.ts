@@ -505,7 +505,7 @@ export interface Company {
   foundingYear: number;
   /** Number of team members */
   teamSize: number;
-  /** Projects completed count (e.g. "700+") */
+  /** Projects completed count (e.g. "900+") */
   projectsCompleted: string;
   /** Liability insurance coverage dollar amount (e.g. "$5M") */
   liabilityCoverage: string;

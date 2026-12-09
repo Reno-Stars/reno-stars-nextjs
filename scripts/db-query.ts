@@ -46,6 +46,10 @@ async function main(): Promise<void> {
   }
 
   const client = new Client({ connectionString });
+  // DO-block migrations report through RAISE NOTICE (the 2026-12-08 fact-fix
+  // scripts print every matched sentence there). pg drops notices unless a
+  // listener is attached, so without this a --dry-run showed none of it.
+  client.on('notice', (notice) => console.log(`NOTICE ${notice.message}`));
   await client.connect();
   let changed = 0;
 
