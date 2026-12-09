@@ -25,6 +25,7 @@ import { ASSET_ORIGIN } from '@/lib/storage';
 import { NAVY } from '@/lib/theme';
 import { minimalLocalized } from '@/lib/utils';
 import { isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts } from '@/lib/seo/test-a';
+import { CAREERS_OPEN } from '@/lib/careers';
 import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
 
 
@@ -173,7 +174,16 @@ export default async function LocaleLayout({
           <main id="main-content">
             {children}
           </main>
-          <Footer company={company} socialLinks={socialLinks} services={footerServices} areas={footerAreas} googleRating={googleReviews.rating} />
+          {/* Careers closed (lib/careers.ts): hide the footer link everywhere but
+              the TEST A pages, which get NO new prop so they stay byte-identical. */}
+          <Footer
+            company={company}
+            socialLinks={socialLinks}
+            services={footerServices}
+            areas={footerAreas}
+            googleRating={googleReviews.rating}
+            {...(CAREERS_OPEN || testA ? {} : { hideCareersLink: true })}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

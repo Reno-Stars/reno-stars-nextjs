@@ -25,6 +25,7 @@ vi.mock('@/i18n/config', () => ({
   INDEXABLE_SERVICE_CITY_LOCALES: ['en', 'zh', 'zh-Hant'],
 }));
 vi.mock('@/lib/awards', () => ({ HAS_AWARDS: false }));
+vi.mock('@/lib/careers', () => ({ CAREERS_OPEN: false }));
 vi.mock('@/lib/utils', () => ({
   getBaseUrl: () => 'https://www.reno-stars.com',
   LOCALE_TO_DB_SUFFIX: { ja: 'Ja', ko: 'Ko', es: 'Es', fr: 'Fr' },
@@ -225,9 +226,10 @@ describe('near-me cleanup (56 URLs out, /renovation-near-me/ stays)', () => {
   it('all 14 /renovation-near-me/ URLs are still listed', () => {
     for (const loc of LOCALES) expect(entry(`${loc}/renovation-near-me/`), loc).toBeDefined();
   });
-  it('pages section = 27 paths × 14 locales = 378 (was 31 × 14 = 434)', async () => {
+  // 2026-12-09: /careers/ left with the careers switch (lib/careers.ts) → 26 paths.
+  it('pages section = 26 paths × 14 locales = 364 (was 31 × 14 = 434; 27 before careers went offline)', async () => {
     const { buildSitemapFile } = await import('@/lib/sitemap/sections');
-    expect((await buildSitemapFile('pages-0'))!.length).toBe(378);
+    expect((await buildSitemapFile('pages-0'))!.length).toBe(364);
   });
 });
 
