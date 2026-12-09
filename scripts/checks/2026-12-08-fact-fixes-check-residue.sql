@@ -8,6 +8,8 @@
 --
 -- Output: one row per (table, column, kind) with hits > 0 — the count and up to ~400 chars
 -- of row keys (slug where the table has one, else id). Only counts and keys, no text.
+-- Matching is case-INSENSITIVE (~*, review N1): sentence-initial "Since 2019", "Over 100
+-- projects", "Founded in 2020" and all-caps "OVER 100 PROJECTS" are reported too.
 -- Numbers preceded by a digit, comma, dot or $ are skipped ("1,200+ CFM", "$100+"). Expect
 -- some noise still: "100+ years" lifespans, building-era years ("2000–2020 年代"), review counts and
 -- the §8 category counts (100+ strata, 100+ condo bathrooms, 25+ Burnaby …) also match.
@@ -57,7 +59,7 @@ scan AS (
   SELECT cols.table_name, cols.column_name, kinds.kind,
          query_to_xml(format(
            'SELECT count(*) AS hits, left(string_agg(%1$s::text, %2$L ORDER BY %1$s::text), 400) AS sample
-              FROM public.%3$I WHERE %4$I::text ~ %5$L',
+              FROM public.%3$I WHERE %4$I::text ~* %5$L',
            CASE WHEN cols.has_slug THEN 'slug' ELSE 'id' END, ', ',
            cols.table_name, cols.column_name, kinds.re), false, true, '') AS x
     FROM cols CROSS JOIN kinds
