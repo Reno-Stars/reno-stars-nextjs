@@ -16,7 +16,7 @@ import { Client } from 'pg';
  *
  *   FACT_FIX_PG_URL=postgresql://…/throwaway pnpm vitest run tests/unit/scripts/fact-fix-check-residue.db.test.ts
  *
- * Skipped without FACT_FIX_PG_URL (CI) . NEVER point it at production: it inserts and
+ * Skipped without FACT_FIX_PG_URL (CI). NEVER point it at production: it inserts and
  * then deletes its own fixture rows in `partners`.
  */
 const URL = process.env.FACT_FIX_PG_URL;
@@ -81,7 +81,7 @@ describe.skipIf(!URL)('residue scan is case-insensitive (review N1)', () => {
     expect((await db.query(HASH)).rows[0].h).toBe(before);
 
     const byKind = Object.fromEntries(hits.map((h) => [h.kind, h]));
-    console.log('N1 scan output (partners.name_en):', JSON.stringify(hits));
+    process.stdout.write(`N1 scan output (partners.name_en): ${JSON.stringify(hits)}\n`);
     expect(byKind.project_count?.hits).toBe(4);
     expect([...byKind.project_count.keys].sort()).toEqual(ids(3, 4, 5, 6).sort());
     expect(byKind.since_or_founded_year?.hits).toBe(3);
