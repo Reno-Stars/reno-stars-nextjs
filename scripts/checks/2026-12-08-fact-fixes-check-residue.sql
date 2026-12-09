@@ -2,7 +2,11 @@
 -- Run on production ONLY after Ryan approves, by whoever holds production access —
 -- once BEFORE the parts 1–6b dry-runs (to see every place an old claim lives) and once
 -- AFTER they are applied (what is left goes to Ryan: part 7 / further fixes):
---   psql -v ON_ERROR_STOP=1 -f scripts/checks/2026-12-08-fact-fixes-check-residue.sql
+--   psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f scripts/checks/2026-12-08-fact-fixes-check-residue.sql
+-- RUN IT WITH `psql -f` ONLY — NOT `pnpm db:query` (review N2): db:query opens its own
+-- transaction first, so the BEGIN READ ONLY below would not take effect and the
+-- read-only guarantee would rest on the SQL alone. ($DATABASE_URL = the target database's
+-- connection string, supplied by whoever runs it; never paste a real one into this file.)
 -- Nothing here writes: SELECTs only (dynamic SELECTs via query_to_xml), inside a READ ONLY
 -- transaction that is rolled back. Kept in scripts/checks/, never in scripts/migrations/.
 --
