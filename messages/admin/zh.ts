@@ -662,7 +662,7 @@ const zh: AdminMessages = {
     folderStructureHelp: '顶级文件夹 = 工地名称，子文件夹 = 项目。根目录图片将成为工地级别的图片对。照片按公司规则命名「年份-PO号 范围 序号A/B」会自动配对：A = 施工后，B = 施工前，例如 26-76 Kitchen 1A.jpg（施工后）和 26-76 Kitchen 1B.jpg（施工前）；只有 A 和 B 会配对，其他字母（如 26-76 Kitchen 1C.jpg）作为单张施工后照片上传；同一文件夹里不同范围（如 Kitchen 1A、Bathroom 1A）分开配对；照片名或文件夹名里的 PO 号不会出现在公开图片网址、标题或 AI 提示里。旧格式 before-1/after-1（横杠或空格）仍然可用。其他名称的图片成为单张展示图。hero.jpg 在任何层级都会成为主图。会根据项目类型自动生成默认服务范围。',
     folderStructureHelpStandalone: '每个顶级文件夹 = 一个独立项目。照片按公司规则命名「年份-PO号 范围 序号A/B」会自动配对：A = 施工后，B = 施工前，例如 26-76 Kitchen 1A.jpg（施工后）和 26-76 Kitchen 1B.jpg（施工前）；只有 A 和 B 会配对，其他字母（如 26-76 Kitchen 1C.jpg）作为单张施工后照片上传；照片名或文件夹名里的 PO 号不会出现在公开图片网址、标题或 AI 提示里。旧格式 before-1/after-1（横杠或空格）仍然可用。hero.jpg 成为主图。服务类型根据文件夹名称自动检测。',
     notesHelpTitle: 'notes.txt 应包含的内容：',
-    notesHelpBody: 'AI使用 notes.txt 生成标题、描述、SEO元数据和博客内容。提供的细节越多，输出效果越好。建议包含：地点/城市、预算范围、工期、使用材料、设计风格、遇到的挑战、特色亮点。支持中文或英文书写——AI会同时生成两种语言。',
+    notesHelpBody: 'AI使用 notes.txt 生成标题、描述、SEO元数据和博客内容。提供的细节越多，输出效果越好。建议包含：地点/城市、预算范围、工期、使用材料、设计风格、遇到的挑战、特色亮点。支持中文或英文书写——AI会同时生成两种语言。PO编号仅供内部使用：只保存在「PO 编号」字段，不会出现在公开网站上。',
     notesExample: '地点：列治文，BC\nPO编号：PO-8171\n客户类型：年轻家庭\n房屋类型：1990年代独立屋\n总预算：$85,000 - $120,000\n总工期：8-10周\n设计风格：现代简约\n材料：石英台面、瓷砖、工程硬木地板\n挑战：承重墙拆除、老旧电路改造\n亮点：带瀑布边的厨房岛台、卫生间地暖\n（下载示例ZIP查看完整模板）',
     productsHelpTitle: '外部产品链接 (products.txt)：',
     productsHelpBody: '每行一个产品：链接 | 英文标签 | 中文标签。以 # 开头的行为注释。示例：\nhttps://homedepot.com/tile | Porcelain Tile | 瓷砖\nhttps://ikea.com/vanity | Bathroom Vanity | 浴室柜',

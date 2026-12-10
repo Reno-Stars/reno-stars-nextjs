@@ -3,7 +3,7 @@ import { validateSession, isValidUUID } from '@/lib/admin/auth';
 import { db } from '@/lib/db';
 import { projectSites, siteImagePairs, siteExternalProducts } from '@/lib/db/schema';
 import { getServiceTypeMap } from '@/lib/db/queries';
-import { ensureUniqueSlug, formatSlug } from '@/lib/utils';
+import { ensureUniqueSlug } from '@/lib/utils';
 import { SPACE_TYPE_TO_ZH } from '@/lib/admin/constants';
 import {
   fallbackSiteData,
@@ -16,6 +16,13 @@ import {
 import type { SiteDescription, ProjectDescription } from '@/lib/ai/content-optimizer';
 import type { BatchError } from '@/lib/batch/types';
 import { publicFolderName } from '@/lib/batch/photo-naming';
+import {
+  buildPairAltTexts,
+  collectPoTokens,
+  resolvePoNumber,
+  sanitizeSiteDescription,
+  sanitizeSlug,
+} from '@/lib/batch/po-sanitize';
 
 export const maxDuration = 30;
 
@@ -73,11 +80,23 @@ export async function POST(
     const { site, projects, zipBaseName } = body as SaveSiteBody;
 
     const serviceTypeMap = await getServiceTypeMap();
-    const siteData = site.aiMetadata ?? fallbackSiteData(site.folderName);
+    // Defensive PO scrub before the DB write (AI metadata round-trips through
+    // the browser; the fallback title comes from the folder name).
+    const knownTokens = collectPoTokens({
+      names: [zipBaseName, site.folderName],
+      poNumbers: [site.aiMetadata?.poNumber],
+    });
+    const fallback = fallbackSiteData(site.folderName);
+    // A PO-only title ("26-76") → same-language fallback title before alts are built
+    const siteData = sanitizeSiteDescription(site.aiMetadata ?? fallback, {
+      knownTokens,
+      slugFallbacks: [publicFolderName(site.folderName), fallback.slug],
+      titleFallbacks: { en: fallback.titleEn, zh: fallback.titleZh },
+    });
 
     const existingSiteSlugs = await getExistingSlugs('sites');
     const siteSlug = ensureUniqueSlug(
-      formatSlug(siteData.slug || publicFolderName(site.folderName)) || 'site',
+      sanitizeSlug(siteData.slug, [publicFolderName(site.folderName), fallback.slug], { knownTokens }) || 'site',
       existingSiteSlugs
     );
 
@@ -108,7 +127,8 @@ export async function POST(
         durationZh: siteData.durationZh || null,
         spaceTypeEn: siteData.spaceTypeEn || null,
         spaceTypeZh: (siteData.spaceTypeEn && SPACE_TYPE_TO_ZH[siteData.spaceTypeEn]) || null,
-        poNumber: siteData.poNumber || null,
+        // Only the PO token ("26-76"), never a whole folder/ZIP name
+        poNumber: resolvePoNumber(siteData.poNumber, [zipBaseName, site.folderName]),
         showAsProject: true,
         featured: false,
         isPublished: false,
@@ -124,11 +144,8 @@ export async function POST(
         return {
           siteId: siteId!,
           beforeImageUrl: pair.beforeUrl,
-          beforeAltTextEn: pair.beforeUrl ? `${siteData.titleEn} - Before ${pairIdx + 1}` : null,
-          beforeAltTextZh: pair.beforeUrl ? `${siteData.titleZh} - 改造前 ${pairIdx + 1}` : null,
           afterImageUrl: pair.afterUrl,
-          afterAltTextEn: pair.afterUrl ? `${siteData.titleEn} - After ${pairIdx + 1}` : null,
-          afterAltTextZh: pair.afterUrl ? `${siteData.titleZh} - 改造后 ${pairIdx + 1}` : null,
+          ...buildPairAltTexts(siteData, pair, pairIdx, { knownTokens }),
           displayOrder: pairIdx,
         };
       })
