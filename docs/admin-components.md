@@ -60,6 +60,8 @@ API route validates auth, file metadata. Images: max 50 MB, JPEG/PNG/WebP/SVG/GI
 - Sites mode: nested (top folder = site, subfolders = projects), single-folder, or flat layout
 - Standalone mode: each top-level folder = project (subfolders flattened)
 - Before/after pairing: hyphens or spaces, case-insensitive
+- Company photo naming (since 2026-12-10, `lib/batch/photo-naming.ts`): `YY-PO <scope> <N><A|B>` — e.g. `26-76 Kitchen 1A.jpg` (A = after / 施工后) and `26-76 Kitchen 1B.jpg` (B = before / 施工前). Paired by **scope + N** (scope compared case-insensitively, runs of space/`_`/`-` collapsed), so `Kitchen 1A` and `Bathroom 1A` in one folder don't collide. Old `before-N`/`after-N` naming still works unchanged. Pair order: legacy pairs (index = N), then company pairs (scope first-seen, then N; sequential indices), then standalone images
+- **PO number kept out of public URLs:** S3 keys for company-format files are built from scope + `before`/`after` + N only (`{slug}-{scope}-{before|after}-{N}-{ts}{rand}-{seq}.{ext}`), never from the raw filename; a leading `YY-PO` token is also stripped from any other filename and from the folder-derived slug prefix (`buildKeyStem()`)
 - `hero.jpg` → hero image; `product-N.jpg` → matched to `products.txt`
 - Products files: `URL | Label EN | Label ZH` with `#` comments
 

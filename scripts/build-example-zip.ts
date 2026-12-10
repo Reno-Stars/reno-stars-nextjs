@@ -17,8 +17,10 @@
  *   - 4 residential service types auto-detected from folder names (kitchen, bathroom, basement, cabinet)
  *   - Multiple image formats (.jpg, .png, .webp)
  *   - Realistic filled-in content (not blank templates)
+ *   - Company photo naming "YY-PO Scope NA/B" (A = after, B = before),
+ *     two scopes in one folder, and an A-without-B after-only photo
  *
- * Run: npx tsx scripts/build-example-zip.ts
+ * Run: npx tsx scripts/build-example-zip.ts [--out <dir>]   (default dir: public/)
  */
 import { zipSync } from 'fflate';
 import * as fs from 'fs';
@@ -550,6 +552,30 @@ https://www.totousa.com/aquia-iv-wall-hung-toilet | TOTO Aquia IV Wall-Hung Toil
 https://www.build.com/moen-t2192/s1492062 | Moen Align Shower Trim Kit | Moen Align 淋浴饰件套装`
     ),
     ['Burnaby Bathroom Reno/product-1.jpg']: PLACEHOLDER_JPG,        // -> TOTO toilet
+
+    // ======================================================================
+    // SITE 3: Company photo naming — "YY-PO Scope NA/B"
+    //   A = after (施工后), B = before (施工前). Pairs by scope + N, so
+    //   Kitchen 1A and Bathroom 1A in the same folder do not collide.
+    //   The "26-76" PO prefix is dropped from the stored image URLs.
+    //   Keep the PO out of the FOLDER name — folder names feed titles/AI.
+    // ======================================================================
+    ['Coquitlam Kitchen Bath/26-76 Kitchen 1A.jpg']: PLACEHOLDER_JPG,   // Kitchen pair 1 (after)
+    ['Coquitlam Kitchen Bath/26-76 Kitchen 1B.jpg']: PLACEHOLDER_JPG,   // Kitchen pair 1 (before)
+    ['Coquitlam Kitchen Bath/26-76 Kitchen 2A.jpg']: PLACEHOLDER_JPG,   // Kitchen pair 2 (after)
+    ['Coquitlam Kitchen Bath/26-76 Kitchen 2B.jpg']: PLACEHOLDER_JPG,   // Kitchen pair 2 (before)
+    ['Coquitlam Kitchen Bath/26-76 Bathroom 1A.png']: PLACEHOLDER_PNG,  // Bathroom pair 1 (after)
+    ['Coquitlam Kitchen Bath/26-76 Bathroom 1B.png']: PLACEHOLDER_PNG,  // Bathroom pair 1 (before)
+    ['Coquitlam Kitchen Bath/26-76 Bathroom 2A.jpg']: PLACEHOLDER_JPG,  // A without B -> after-only pair
+    ['Coquitlam Kitchen Bath/notes.txt']: enc.encode(
+      locale === 'en'
+        ? `Location: Coquitlam, BC
+Scope: Kitchen refresh and main bathroom renovation.
+Photos use the company naming rule: "26-76 Kitchen 1A" = after, "26-76 Kitchen 1B" = before.`
+        : `地点: 高贵林, BC
+范围: 厨房翻新 + 主卫生间装修。
+照片按公司规则命名：「26-76 Kitchen 1A」= 施工后，「26-76 Kitchen 1B」= 施工前。`
+    ),
   };
 
   return zipSync(files, { level: 6 });
@@ -559,7 +585,13 @@ https://www.build.com/moen-t2192/s1492062 | Moen Align Shower Trim Kit | Moen Al
 // Generate both ZIPs
 // ---------------------------------------------------------------------------
 
-const outDir = path.join(process.cwd(), 'public');
+// Optional: --out <dir> (default: ./public) — lets the script be checked
+// without overwriting the committed example ZIPs.
+const outArgIdx = process.argv.indexOf('--out');
+const outDir = outArgIdx !== -1 && process.argv[outArgIdx + 1]
+  ? path.resolve(process.argv[outArgIdx + 1])
+  : path.join(process.cwd(), 'public');
+fs.mkdirSync(outDir, { recursive: true });
 
 const enZip = buildZip('en');
 fs.writeFileSync(path.join(outDir, 'example-batch-upload-en.zip'), enZip);
