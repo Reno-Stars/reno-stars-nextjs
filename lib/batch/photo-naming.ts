@@ -68,6 +68,17 @@ export function stripPoPrefix(name: string): string {
   return name.replace(PO_PREFIX_RE, '');
 }
 
+/**
+ * Folder name as it may appear in AI prompts, fallback titles and slugs:
+ * leading "YY-PO" removed and whitespace trimmed ("26-76 Kitchen" → "Kitchen").
+ * Returns '' when nothing is left ("26-76") — callers supply their own default.
+ * Raw folder names stay untouched everywhere else (notes/products lookup keys,
+ * service detection, admin error messages).
+ */
+export function publicFolderName(folderName: string): string {
+  return stripPoPrefix(folderName.trim()).trim();
+}
+
 /** ASCII slug fragment: lowercase, non-alphanumerics → single "-", trimmed. */
 function toKeyFragment(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
