@@ -42,7 +42,7 @@ const FILES = Object.keys(ENUM_FIELDS_BY_FILE) as File[];
  * add to it — a new entry means a regression.
  */
 const KNOWN_BROKEN: Partial<Record<File, readonly string[]>> = {
-  process: ['ja', 'ko', 'ar', 'ru', 'fr', 'hi'],
+  process: [],
 };
 
 type Json = Record<string, unknown>;
