@@ -87,9 +87,11 @@ export async function POST(
       poNumbers: [site.aiMetadata?.poNumber],
     });
     const fallback = fallbackSiteData(site.folderName);
+    // A PO-only title ("26-76") → same-language fallback title before alts are built
     const siteData = sanitizeSiteDescription(site.aiMetadata ?? fallback, {
       knownTokens,
       slugFallbacks: [publicFolderName(site.folderName), fallback.slug],
+      titleFallbacks: { en: fallback.titleEn, zh: fallback.titleZh },
     });
 
     const existingSiteSlugs = await getExistingSlugs('sites');

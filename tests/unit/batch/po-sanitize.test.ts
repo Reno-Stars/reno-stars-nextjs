@@ -198,14 +198,15 @@ describe('extractPoNumber / normalisePoNumber / resolvePoNumber — PO field', (
 });
 
 describe('collectPoTokens', () => {
-  it('collects ZIP/folder prefix, notes labels and AI poNumber', () => {
+  it('collects ZIP/folder prefix, notes labels and AI poNumber (#428 review: no bare notes numbers)', () => {
     const tokens = collectPoTokens({
       names: ['26-76 Bathroom', 'Kitchen', undefined],
       notes: 'PO编号：PO-8171\n26-11 Kitchen in Burnaby\n10-12 weeks',
       poNumbers: ['PO 12345'],
     });
-    expect(tokens).toEqual(expect.arrayContaining(['26-76', 'PO-8171', '8171', '26-11', 'PO 12345', '12345']));
-    expect(tokens).not.toContain('10-12');
+    expect(tokens).toEqual(expect.arrayContaining(['26-76', 'PO-8171', 'PO 12345']));
+    // unlabelled notes numbers and pure numbers not in the ZIP/folder are not tokens
+    for (const t of ['26-11', '10-12', '8171', '12345']) expect(tokens).not.toContain(t);
   });
 });
 

@@ -22,7 +22,12 @@ vi.mock('@/lib/db', () => ({
   },
 }));
 
-import { generateProjectMetadata, saveProjectFromUrls, type SaveProjectInput } from '@/lib/batch/batch-processor';
+import {
+  generateProjectMetadata,
+  generateSiteMetadata,
+  saveProjectFromUrls,
+  type SaveProjectInput,
+} from '@/lib/batch/batch-processor';
 import type { ProjectDescription } from '@/lib/ai/content-optimizer';
 import type { BatchError } from '@/lib/batch/types';
 
@@ -40,7 +45,10 @@ describe('generateProjectMetadata — ZIP name is no longer copyable reference t
     expect(prompt).not.toContain('26-76');
     expect(prompt).not.toMatch(/Reference\/PO number/i);
     expect(prompt).toContain('project: Bathroom.');
-    expect(options).toEqual({ knownPoTokens: ['26-76'] });
+    expect(options).toEqual({
+      knownPoTokens: ['26-76'],
+      titleFallbacks: { en: 'Bathroom Renovation', zh: expect.stringContaining('浴室') },
+    });
   });
 
   it('with notes: notes PO is passed as a known token, ZIP hint still absent', async () => {
@@ -55,7 +63,19 @@ describe('generateProjectMetadata — ZIP name is no longer copyable reference t
     await generateProjectMetadata('Bathroom', 'bathroom', null, serviceTypeMap, false, '2828-van');
     const [prompt, , , options] = optimizeProjectDescription.mock.calls[0];
     expect(prompt).not.toContain('2828-van');
-    expect(options).toEqual({ knownPoTokens: [] });
+    expect(options).toMatchObject({ knownPoTokens: [] });
+  });
+});
+
+describe('generateSiteMetadata — passes same-language fallback titles', () => {
+  it('PO-only folder "26-76" → whole-house fallback titles for the empty-title case', async () => {
+    optimizeSiteDescription.mockReset().mockResolvedValue({});
+    await generateSiteMetadata('26-76', null);
+    const [prompt, options] = optimizeSiteDescription.mock.calls[0];
+    expect(prompt).not.toContain('26-76');
+    expect(options.knownPoTokens).toEqual(['26-76']);
+    expect(options.titleFallbacks.en).toMatch(/Whole House/);
+    expect(options.titleFallbacks.zh).toMatch(/全屋/);
   });
 });
 
@@ -147,6 +167,21 @@ describe('saveProjectFromUrls — defensive scrub + PO field', () => {
     expect(row.slug).toBe('bathroom-renovation');
     expect(row.titleEn).toBe('Bathroom Renovation');
     expect(row.poNumber).toBe('26-76');
+  });
+
+  it.each([
+    ['en-only empty', '26-76', '浴室翻新项目 26-76'],
+    ['zh-only empty', 'Bathroom Renovation Project 26-76', 'PO-8171'],
+    ['both empty', 'PO-8171', '26-76'],
+  ])('PO-only title (%s) → same-language fallback title, alts never " - Before 1"', async (_n, titleEn, titleZh) => {
+    const { row, pairs } = await save({ ...leaked(), titleEn, titleZh });
+    expect(row.titleEn).toBe(titleEn.startsWith('Bathroom') ? 'Bathroom Renovation Project' : 'Bathroom Renovation');
+    expect(row.titleZh).toEqual(titleZh.startsWith('浴室') ? '浴室翻新项目' : expect.stringContaining('浴室'));
+    expect(String(row.titleEn).trim()).not.toBe('');
+    expect(String(row.titleZh).trim()).not.toBe('');
+    expect(pairs[0].beforeAltTextEn).toBe(`${row.titleEn} - Before 1`);
+    expect(pairs[0].beforeAltTextZh).toBe(`${row.titleZh} - 改造前 1`);
+    expect(JSON.stringify(pairs)).not.toMatch(/26-76|8171|"\s*-\s*(Before|After|改造)/);
   });
 
   it('cleaned slug collision gets a -2 suffix', async () => {

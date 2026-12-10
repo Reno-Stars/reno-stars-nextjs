@@ -56,8 +56,15 @@ const PO_LABEL = String.raw`(?:PO\s*(?:编号|号码|号)|采购(?:订)?单号|�
 /** Value after a label: optional inner "PO-", then something starting with a digit. */
 const PO_VALUE = String.raw`(?:P\.?O\.?\s*[#:：-]?\s*)?[A-Za-z]{0,3}-?\d[\dA-Za-z]*(?:-[A-Za-z]{0,2}\d[\dA-Za-z]*)*`;
 const LABELLED_PO = String.raw`${PO_LABEL}\s*[:：#\-–]?\s*#?\s*(${PO_VALUE})`;
+/**
+ * Other internal reference labels — stripped from public text together with
+ * their number, but never used for the PO column. The English ones need an
+ * explicit ":" / "#" so "Job 2 of 3" or "refinished 12 cabinets" never match.
+ */
+const REF_LABEL = String.raw`(?:项目编号|工单(?:编)?号|(?<![A-Za-z])(?:ref(?:erence)?|job)(?:\s*(?:number|no\.?))?(?![A-Za-z])(?=\s*[:：#]))`;
+const LABELLED_ANY = String.raw`(?:${PO_LABEL}|${REF_LABEL})\s*[:：#\-–]?\s*#?\s*(${PO_VALUE})`;
 
-const LABELLED_RE = () => new RegExp(LEAD_SEP + LABELLED_PO, 'gi');
+const LABELLED_RE = () => new RegExp(LEAD_SEP + LABELLED_ANY, 'gi');
 const GENERIC_RE = () => new RegExp(LEAD_SEP + LEFT_BOUND + GENERIC_YY_PO + RIGHT_BOUND, 'g');
 
 /** Leading YY-PO of a name (same shape as photo-naming's PO_PREFIX_RE, but the PO must contain a digit). */
@@ -73,10 +80,10 @@ function escapeRegExp(s: string): string {
 // Token collection / PO field
 // ---------------------------------------------------------------------------
 
-/** Every labelled PO value in free text, e.g. "PO编号：PO-8171" → ["PO-8171", "8171"]. */
+/** Every labelled PO/ref value in free text, e.g. "PO编号：PO-8171" → ["PO-8171", "8171"]. */
 function labelledValues(text: string): string[] {
   const out: string[] = [];
-  for (const m of text.matchAll(new RegExp(LABELLED_PO, 'gi'))) {
+  for (const m of text.matchAll(new RegExp(LABELLED_ANY, 'gi'))) {
     const value = m[1].trim();
     out.push(value);
     const bare = value.replace(/^P\.?O\.?\s*[#:：-]?\s*/i, '');
@@ -91,10 +98,35 @@ export function leadingPoToken(name: string | null | undefined): string | null {
   return m ? m[1] : null;
 }
 
+const PURE_NUMBER_RE = /^\d+(?:[-–\s]\d+)*$/;
+const YY_PO_TOKEN_RE = new RegExp(`^${GENERIC_YY_PO}$`);
+
+/** `value` appears as a whole token inside one of the ZIP/folder names. */
+function inNames(value: string, names: readonly (string | null | undefined)[]): boolean {
+  const re = new RegExp(String.raw`(?<![A-Za-z0-9-])${escapeRegExp(value)}(?![A-Za-z0-9]|-\d)`, 'i');
+  return names.some((n) => !!n && re.test(n));
+}
+
 /**
- * Collect the exact PO tokens of one upload. `names` are ZIP/folder names
- * (leading YY-PO only), `notes` is notes.txt (labelled values, leading YY-PO of
- * each line and bounded bare YY-PO tokens), `poNumbers` are stored/AI values.
+ * A labelled/AI value may become a known (strip-everywhere) token only if it
+ * is unmistakably a PO: it contains letters ("PO-8171", "26-A76"), is YY-PO
+ * ("26-76"), or is a pure number that ALSO appears in the ZIP/folder name.
+ * A bare "8171" from "PO 8171" alone stays unknown, so "8171 No. 3 Road" in a
+ * description survives (the labelled phrase itself is still removed).
+ */
+function trustedValue(value: string, names: readonly (string | null | undefined)[]): boolean {
+  if (!PURE_NUMBER_RE.test(value)) return true;
+  return YY_PO_TOKEN_RE.test(value) || inNames(value, names);
+}
+
+/**
+ * Collect the exact PO tokens of one upload. They are stripped from EVERY
+ * public field incl. prose, so only unambiguous values qualify:
+ *  - `names` (ZIP/folder): the leading YY-PO token;
+ *  - `notes`: LABELLED values only ("PO 26-76", 「PO编号：PO-8171」), filtered by
+ *    `trustedValue`. Unlabelled numbers in notes ("Tile 12-24") never become
+ *    tokens — bare NN-NNNN is the title/slug/alt-only generic net's job;
+ *  - `poNumbers` (stored/AI values): same filter.
  * Year-like and very short values are dropped so "PO 2026" can't erase years.
  */
 export function collectPoTokens(sources: {
@@ -102,30 +134,22 @@ export function collectPoTokens(sources: {
   notes?: string | null;
   poNumbers?: (string | null | undefined)[];
 }): string[] {
+  const names = sources.names ?? [];
   const tokens: string[] = [];
-  for (const name of sources.names ?? []) {
+  for (const name of names) {
     const t = leadingPoToken(name);
     if (t) tokens.push(t);
   }
-  const notes = sources.notes ?? '';
-  if (notes) {
-    tokens.push(...labelledValues(notes));
-    for (const line of notes.split(/\r?\n/)) {
-      const t = leadingPoToken(line);
-      // "10-12 weeks" at the start of a notes line is a duration, not a PO
-      if (t && new RegExp(`^${escapeRegExp(t)}${NOT_UNIT}`, 'i').test(line.trim())) tokens.push(t);
-    }
-    const generic = new RegExp(LEFT_BOUND + GENERIC_YY_PO + RIGHT_BOUND, 'g');
-    for (const m of notes.matchAll(generic)) tokens.push(m[0]);
-  }
+  const candidates: string[] = sources.notes ? labelledValues(sources.notes) : [];
   for (const po of sources.poNumbers ?? []) {
     const v = (po ?? '').trim();
     if (!v) continue;
-    tokens.push(v);
+    candidates.push(v);
     const lead = leadingPoToken(v);
-    if (lead) tokens.push(lead);
-    tokens.push(...labelledValues(v));
+    if (lead) candidates.push(lead);
+    candidates.push(...labelledValues(v));
   }
+  tokens.push(...candidates.filter((v) => trustedValue(v, names)));
   const seen = new Set<string>();
   return tokens.filter((t) => {
     const key = t.toLowerCase();
@@ -155,14 +179,18 @@ export function extractPoNumber(input: string | null | undefined): string | null
 
 /**
  * AI-extracted poNumber: kept as-is ("PO-2024-9203", "PO 12345"), except a
- * value that starts with a YY-PO token and carries more text is trimmed to the
- * token ("26-76 Bathroom" → "26-76").
+ * value that carries a YY-PO token plus other words is trimmed to the token
+ * ("26-76 Bathroom" / "Bathroom 26-76" → "26-76").
  */
 export function normalisePoNumber(value: string | null | undefined): string {
   const v = (value ?? '').trim();
   if (!v) return '';
   const lead = leadingPoToken(v);
-  return (lead ?? v).slice(0, 50);
+  if (lead) return lead;
+  // A labelled value ("PO-8171", "PO-2024-9203", "PO 12345") is kept as-is
+  if (new RegExp(`^${LABELLED_PO}`, 'i').test(v)) return v.slice(0, 50);
+  const inner = v.match(new RegExp(LEFT_BOUND + GENERIC_YY_PO + RIGHT_BOUND));
+  return (inner ? inner[0] : v).slice(0, 50);
 }
 
 /**
@@ -186,8 +214,18 @@ export function resolvePoNumber(
 // Text / title stripping
 // ---------------------------------------------------------------------------
 
+/**
+ * A known YY-PO token also matches its separator variants: "26-76" ↔
+ * "26_76" / "26 76" / "26–76" / "26—76". Only KNOWN tokens get this — a bare
+ * "26 76" that is not this upload's PO is never touched.
+ */
+function tokenPattern(token: string): string {
+  const m = token.match(/^(\d{2})-(.+)$/);
+  return m ? String.raw`${m[1]}[-_–—\s]${escapeRegExp(m[2])}` : escapeRegExp(token);
+}
+
 function knownTokenRe(token: string): RegExp {
-  return new RegExp(LEAD_SEP + LEFT_BOUND + escapeRegExp(token) + RIGHT_BOUND, 'gi');
+  return new RegExp(LEAD_SEP + LEFT_BOUND + tokenPattern(token) + RIGHT_BOUND, 'gi');
 }
 
 const SEP_CHARS = String.raw`\s\-–—:：|#·,，`;
@@ -312,6 +350,51 @@ export function sanitizePublicFields<T extends object>(data: T, plan: PoFieldPla
   return out as T;
 }
 
+// ---------------------------------------------------------------------------
+// Empty-title fallback
+// ---------------------------------------------------------------------------
+
+export interface TitleFallbacks {
+  en?: string | null;
+  zh?: string | null;
+}
+
+/** Last-resort titles when both the AI title and the caller fallback are empty. */
+export const DEFAULT_PROJECT_TITLE = { en: 'Renovation Project', zh: '装修项目' } as const;
+export const DEFAULT_SITE_TITLE = { en: 'Whole House Renovation', zh: '全屋装修' } as const;
+
+/** A title is usable only if it still has a letter or digit (not "", " ", "–", "()"). */
+export function isUsableTitle(title: string | null | undefined): title is string {
+  return !!title && /[\p{L}\p{N}]/u.test(title);
+}
+
+/** `title`, or the first usable candidate (each PO-stripped), else `last`. */
+function nonEmptyTitle(title: string, last: string, candidates: (string | null | undefined)[] = [], opts: PoSanitizeOptions = {}): string {
+  if (isUsableTitle(title)) return title;
+  for (const c of candidates) {
+    const cleaned = c ? stripPoTokens(c, 'title', opts) : '';
+    if (isUsableTitle(cleaned)) return cleaned;
+  }
+  return last;
+}
+
+/**
+ * Replace a title that is empty after PO stripping ("26-76", "PO-8171") with
+ * the SAME-language fallback (fallbackProjectData / fallbackSiteData), then the
+ * default. Each language is handled on its own: an empty zh never borrows en.
+ */
+export function applyTitleFallbacks<T extends { titleEn: string; titleZh?: string }>(
+  data: T,
+  fallbacks: TitleFallbacks,
+  defaults: { en: string; zh: string },
+  opts: PoSanitizeOptions = {},
+): T {
+  const titleEn = nonEmptyTitle(data.titleEn, defaults.en, [fallbacks.en], opts);
+  const titleZh = nonEmptyTitle(data.titleZh ?? '', defaults.zh, [fallbacks.zh], opts);
+  if (titleEn === data.titleEn && titleZh === data.titleZh) return data;
+  return { ...data, titleEn, titleZh };
+}
+
 /**
  * Alt texts for one before/after pair, built from the (already sanitised)
  * titles and stripped again so a PO can never reach an alt attribute.
@@ -322,8 +405,10 @@ export function buildPairAltTexts(
   pairIdx: number,
   opts: PoSanitizeOptions = {},
 ) {
-  const en = stripPoTokens(titles.titleEn, 'title', opts);
-  const zh = stripPoTokens(titles.titleZh, 'title', opts);
+  // Callers pass titles that already went through the fallback; the defaults
+  // here are a last resort so an alt is never " - Before 1".
+  const en = nonEmptyTitle(stripPoTokens(titles.titleEn, 'title', opts), DEFAULT_PROJECT_TITLE.en);
+  const zh = nonEmptyTitle(stripPoTokens(titles.titleZh, 'title', opts), DEFAULT_PROJECT_TITLE.zh);
   const n = pairIdx + 1;
   return {
     beforeAltTextEn: pair.beforeUrl ? `${en} - Before ${n}` : null,
@@ -416,28 +501,40 @@ export const SITE_PO_PLAN: PoFieldPlan<SiteDescription> = {
   detectedLanguage: 'internal',
 };
 
-type SanitizeOpts = PoSanitizeOptions & { slugFallbacks?: (string | null | undefined)[] };
+type SanitizeOpts = PoSanitizeOptions & {
+  slugFallbacks?: (string | null | undefined)[];
+  /** Same-language titles used when a title is empty after stripping. */
+  titleFallbacks?: TitleFallbacks;
+};
 /** AI output or the batch fallback object (which lacks some AI-only fields). */
 type ProjectLike = Pick<ProjectDescription, 'slug' | 'titleEn'> & Partial<ProjectDescription>;
 type SiteLike = Pick<SiteDescription, 'slug' | 'titleEn'> & Partial<SiteDescription>;
 
 /**
  * Sanitise all public fields of a project description (AI or fallback).
+ * Empty title after cleaning → same-language `titleFallbacks` → DEFAULT_PROJECT_TITLE.
  * Empty slug after cleaning → PO-free titleEn → caller fallbacks → serviceType → 'project'.
  */
 export function sanitizeProjectDescription<T extends ProjectLike>(data: T, opts: SanitizeOpts = {}): T {
-  const cleaned = sanitizePublicFields(data, PROJECT_PO_PLAN as unknown as PoFieldPlan<T>, opts);
+  const stripped = sanitizePublicFields(data, PROJECT_PO_PLAN as unknown as PoFieldPlan<T>, opts);
+  const cleaned = applyTitleFallbacks(stripped, opts.titleFallbacks ?? {}, DEFAULT_PROJECT_TITLE, opts);
   if (!cleaned.slug) {
-    cleaned.slug = sanitizeSlug(cleaned.titleEn, [...(opts.slugFallbacks ?? []), cleaned.serviceType, 'project'], opts);
+    // Slug chain uses the scrubbed AI title (before the title fallback), so the
+    // service type still beats the generic default title.
+    cleaned.slug = sanitizeSlug(stripped.titleEn, [...(opts.slugFallbacks ?? []), cleaned.serviceType, 'project'], opts);
   }
   return cleaned;
 }
 
-/** Sanitise all public fields of a site description. Empty slug → titleEn → fallbacks → 'site'. */
+/**
+ * Sanitise all public fields of a site description.
+ * Empty title → same-language `titleFallbacks` → DEFAULT_SITE_TITLE; empty slug → titleEn → fallbacks → 'site'.
+ */
 export function sanitizeSiteDescription<T extends SiteLike>(data: T, opts: SanitizeOpts = {}): T {
-  const cleaned = sanitizePublicFields(data, SITE_PO_PLAN as unknown as PoFieldPlan<T>, opts);
+  const stripped = sanitizePublicFields(data, SITE_PO_PLAN as unknown as PoFieldPlan<T>, opts);
+  const cleaned = applyTitleFallbacks(stripped, opts.titleFallbacks ?? {}, DEFAULT_SITE_TITLE, opts);
   if (!cleaned.slug) {
-    cleaned.slug = sanitizeSlug(cleaned.titleEn, [...(opts.slugFallbacks ?? []), 'site'], opts);
+    cleaned.slug = sanitizeSlug(stripped.titleEn, [...(opts.slugFallbacks ?? []), 'site'], opts);
   }
   return cleaned;
 }

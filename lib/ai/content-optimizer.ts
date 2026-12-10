@@ -3,7 +3,20 @@ import { getOpenAIClient, parseJsonResponse, AI_CONFIG } from './openai';
 import { formatGlossaryForPrompt } from './glossary';
 import { SPACE_TYPES } from '@/lib/admin/constants';
 import { formatSlug } from '@/lib/utils';
-import { collectPoTokens, sanitizeProjectDescription, sanitizeSiteDescription } from '@/lib/batch/po-sanitize';
+import {
+  collectPoTokens,
+  sanitizeProjectDescription,
+  sanitizeSiteDescription,
+  type TitleFallbacks,
+} from '@/lib/batch/po-sanitize';
+
+/** PO scrub inputs for optimizeProjectDescription / optimizeSiteDescription. */
+export interface PoScrubOptions {
+  /** Exact PO tokens of this upload (ZIP/folder/notes) — stripped from public fields. */
+  knownPoTokens?: readonly string[];
+  /** Same-language titles used when a title is empty after stripping. */
+  titleFallbacks?: TitleFallbacks;
+}
 
 // Zod schemas for response validation
 const OptimizedContentSchema = z.object({
@@ -663,8 +676,7 @@ export async function optimizeProjectDescription(
   rawNotes: string,
   availableScopes?: { en: string; zh: string }[],
   availableServiceTypes?: string[],
-  /** Exact PO tokens of this upload (ZIP/folder/notes) — stripped from public fields. */
-  options: { knownPoTokens?: readonly string[] } = {},
+  options: PoScrubOptions = {},
 ): Promise<ProjectDescription & { corrections?: string[] }> {
   const client = getOpenAIClient();
 
@@ -739,7 +751,7 @@ export async function optimizeProjectDescription(
     ...(options.knownPoTokens ?? []),
     ...collectPoTokens({ notes: rawNotes, poNumbers: [result.poNumber] }),
   ];
-  const scrubbed = sanitizeProjectDescription(result, { knownTokens });
+  const scrubbed = sanitizeProjectDescription(result, { knownTokens, titleFallbacks: options.titleFallbacks });
   if (scrubbed.slug !== result.slug || scrubbed.titleEn !== result.titleEn || scrubbed.titleZh !== result.titleZh) {
     allCorrections.push('PO number removed from public fields');
   }
@@ -759,8 +771,7 @@ export async function optimizeProjectDescription(
  */
 export async function optimizeSiteDescription(
   rawNotes: string,
-  /** Exact PO tokens of this upload (folder/notes) — stripped from public fields. */
-  options: { knownPoTokens?: readonly string[] } = {},
+  options: PoScrubOptions = {},
 ): Promise<SiteDescription> {
   const client = getOpenAIClient();
 
@@ -790,7 +801,7 @@ export async function optimizeSiteDescription(
     ...(options.knownPoTokens ?? []),
     ...collectPoTokens({ notes: rawNotes, poNumbers: [result.poNumber] }),
   ];
-  return sanitizeSiteDescription(result, { knownTokens });
+  return sanitizeSiteDescription(result, { knownTokens, titleFallbacks: options.titleFallbacks });
 }
 
 /**

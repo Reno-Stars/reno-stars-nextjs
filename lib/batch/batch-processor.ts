@@ -69,7 +69,11 @@ export async function generateSiteMetadata(
       ? `Whole house renovation project.\n\nProject details:\n${notes}`
       : `Whole house renovation project${name ? `: ${name}` : ''}. This is a renovation site.`;
     const knownPoTokens = collectPoTokens({ names: [folderName], notes });
-    return await optimizeSiteDescription(prompt, { knownPoTokens });
+    const fallback = fallbackSiteData(folderName);
+    return await optimizeSiteDescription(prompt, {
+      knownPoTokens,
+      titleFallbacks: { en: fallback.titleEn, zh: fallback.titleZh },
+    });
   } catch (error) {
     console.error(`[Batch AI] generateSiteMetadata FAILED for "${folderName}":`, error instanceof Error ? error.message : error);
     return null;
@@ -107,7 +111,11 @@ export async function generateProjectMetadata(
       ? (SERVICE_SCOPES[serviceType] ?? [])
       : ALL_SCOPES;
     const availableTypes = Object.keys(serviceTypeMap);
-    const result = await optimizeProjectDescription(prompt, scopes, availableTypes, { knownPoTokens });
+    const fallback = fallbackProjectData(serviceType, serviceTypeMap);
+    const result = await optimizeProjectDescription(prompt, scopes, availableTypes, {
+      knownPoTokens,
+      titleFallbacks: { en: fallback.titleEn, zh: fallback.titleZh },
+    });
     if (result.corrections && result.corrections.length > 0) {
       console.warn(`[Batch AI] Corrections for "${folderName}":`, result.corrections.join(' | '));
     }
@@ -342,9 +350,12 @@ export async function saveProjectFromUrls(opts: {
     notes: project.notes,
     poNumbers: [aiProject?.poNumber],
   });
+  // A title that is only a PO ("26-76") is empty after the scrub → the
+  // same-language fallback title, so no empty title / " - Before 1" alt.
   const projectData = sanitizeProjectDescription(aiProject ?? fallback, {
     knownTokens,
     slugFallbacks: [publicFolderName(project.folderName), fallback.slug],
+    titleFallbacks: { en: fallback.titleEn, zh: fallback.titleZh },
   });
 
   const projectSlug = ensureUniqueSlug(
