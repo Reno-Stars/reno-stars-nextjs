@@ -18,6 +18,13 @@ import type { SiteDescription, ProjectDescription } from '@/lib/ai/content-optim
 import { ensureUniqueSlug, formatSlug } from '@/lib/utils';
 import { SERVICE_SCOPES, ALL_SCOPES, SCOPE_EN_TO_ZH, SCOPE_ZH_TO_EN, SPACE_TYPE_TO_ZH } from '@/lib/admin/constants';
 import { publicFolderName } from './photo-naming';
+import {
+  buildPairAltTexts,
+  collectPoTokens,
+  resolvePoNumber,
+  sanitizeProjectDescription,
+  sanitizeSlug,
+} from './po-sanitize';
 import type {
   ParsedExternalProduct,
   BatchError,
@@ -61,7 +68,8 @@ export async function generateSiteMetadata(
     const prompt = notes
       ? `Whole house renovation project.\n\nProject details:\n${notes}`
       : `Whole house renovation project${name ? `: ${name}` : ''}. This is a renovation site.`;
-    return await optimizeSiteDescription(prompt);
+    const knownPoTokens = collectPoTokens({ names: [folderName], notes });
+    return await optimizeSiteDescription(prompt, { knownPoTokens });
   } catch (error) {
     console.error(`[Batch AI] generateSiteMetadata FAILED for "${folderName}":`, error instanceof Error ? error.message : error);
     return null;
@@ -75,7 +83,12 @@ export async function generateProjectMetadata(
   serviceTypeMap: Record<string, import('@/lib/types').Localized<string>>,
   /** Skip folder name in prompt — root folders can be internal codes like "1171-van" */
   skipFolderName = false,
-  /** ZIP filename hint (e.g., "2828-van") for PO number / location context */
+  /**
+   * ZIP filename (e.g. "26-76 Bathroom"). NOT sent to the AI any more — the
+   * old "Reference/PO number: <zip name>" hint made the model copy the PO into
+   * the title/slug. Only its PO token is used, to scrub public fields; the
+   * poNumber column is filled from it at save time (saveProjectFromUrls).
+   */
   zipBaseName?: string
 ): Promise<ProjectDescription | null> {
   try {
@@ -85,17 +98,16 @@ export async function generateProjectMetadata(
     // The internal "YY-PO" prefix is never sent to the AI.
     const name = publicFolderName(folderName);
     const folderContext = skipFolderName || !name ? '' : `: ${name}`;
-    // Build context hint from zip filename (PO number)
-    const hintsBlock = zipBaseName ? `\nReference/PO number: ${zipBaseName}\n` : '';
     const prompt = notes
-      ? `Renovation project${folderContext}.${hintsBlock}\nProject details:\n${notes}`
-      : `${category ? category.en : 'Renovation'} project${folderContext}.${hintsBlock}${category ? `\nService type: ${category.en}.` : ''}`;
+      ? `Renovation project${folderContext}.\nProject details:\n${notes}`
+      : `${category ? category.en : 'Renovation'} project${folderContext}.${category ? `\nService type: ${category.en}.` : ''}`;
+    const knownPoTokens = collectPoTokens({ names: [folderName, zipBaseName], notes });
     // Pass scopes for the service type, or ALL (deduplicated) scopes if type unknown
     const scopes = serviceType
       ? (SERVICE_SCOPES[serviceType] ?? [])
       : ALL_SCOPES;
     const availableTypes = Object.keys(serviceTypeMap);
-    const result = await optimizeProjectDescription(prompt, scopes, availableTypes);
+    const result = await optimizeProjectDescription(prompt, scopes, availableTypes, { knownPoTokens });
     if (result.corrections && result.corrections.length > 0) {
       console.warn(`[Batch AI] Corrections for "${folderName}":`, result.corrections.join(' | '));
     }
@@ -322,10 +334,21 @@ export async function saveProjectFromUrls(opts: {
     existingProjectSlugs, errors, serviceTypeMap, zipBaseName,
   } = opts;
 
-  const projectData = aiProject ?? fallbackProjectData(project.serviceType, serviceTypeMap);
+  const fallback = fallbackProjectData(project.serviceType, serviceTypeMap);
+  // Defensive PO scrub before the DB write: AI metadata round-trips through
+  // the browser, and the fallback title/slug come from folder names.
+  const knownTokens = collectPoTokens({
+    names: [zipBaseName, project.folderName],
+    notes: project.notes,
+    poNumbers: [aiProject?.poNumber],
+  });
+  const projectData = sanitizeProjectDescription(aiProject ?? fallback, {
+    knownTokens,
+    slugFallbacks: [publicFolderName(project.folderName), fallback.slug],
+  });
 
   const projectSlug = ensureUniqueSlug(
-    formatSlug(projectData.slug || publicFolderName(project.folderName)) || 'project',
+    sanitizeSlug(projectData.slug, [publicFolderName(project.folderName), fallback.slug], { knownTokens }) || 'project',
     existingProjectSlugs
   );
   existingProjectSlugs.push(projectSlug);
@@ -371,7 +394,8 @@ export async function saveProjectFromUrls(opts: {
       focusKeywordZh: projectData.focusKeywordZh || null,
       seoKeywordsEn: projectData.seoKeywordsEn || null,
       seoKeywordsZh: projectData.seoKeywordsZh || null,
-      poNumber: projectData.poNumber || zipBaseName || null,
+      // Only the PO token: "26-76 Bathroom.zip" → "26-76" (was the whole basename)
+      poNumber: resolvePoNumber(projectData.poNumber, [zipBaseName, project.folderName]),
       siteId,
       displayOrderInSite: displayOrder,
       featured: false,
@@ -452,11 +476,8 @@ export async function saveProjectFromUrls(opts: {
       return {
         projectId,
         beforeImageUrl: pair.beforeUrl,
-        beforeAltTextEn: pair.beforeUrl ? `${projectData.titleEn} - Before ${pairIdx + 1}` : null,
-        beforeAltTextZh: pair.beforeUrl ? `${projectData.titleZh} - 改造前 ${pairIdx + 1}` : null,
         afterImageUrl: pair.afterUrl,
-        afterAltTextEn: pair.afterUrl ? `${projectData.titleEn} - After ${pairIdx + 1}` : null,
-        afterAltTextZh: pair.afterUrl ? `${projectData.titleZh} - 改造后 ${pairIdx + 1}` : null,
+        ...buildPairAltTexts(projectData, pair, pairIdx, { knownTokens }),
         displayOrder: pairIdx,
       };
     })
