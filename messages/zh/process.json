@@ -1,7 +1,7 @@
 {
   "process": {
     "hero": {
-      "title": "装修服务工作流程：5 个步骤",
+      "title": "装修服务流程：5 个步骤",
       "subtitle": "从咨询到完成",
       "googleReviews": "谷歌评论",
       "stepLabel": "步骤 {stepNum}"
@@ -25,23 +25,23 @@
       ],
       "tags": [
         {
-          "icon": "电话",
+          "icon": "phone",
           "label": "电话"
         },
         {
-          "icon": "电子邮件",
+          "icon": "email",
           "label": "电子邮件"
         },
         {
-          "icon": "WhatsApp",
+          "icon": "whatsapp",
           "label": "WhatsApp"
         },
         {
-          "icon": "微信",
+          "icon": "wechat",
           "label": "微信"
         },
         {
-          "icon": "短信",
+          "icon": "sms",
           "label": "短信"
         }
       ],
@@ -58,15 +58,15 @@
       ],
       "tags": [
         {
-          "icon": "统治者",
+          "icon": "ruler",
           "label": "精确测量"
         },
         {
-          "icon": "引用",
+          "icon": "quote",
           "label": "透明定价"
         },
         {
-          "icon": "地点",
+          "icon": "site",
           "label": "设计方案"
         }
       ],
@@ -86,19 +86,19 @@
       ],
       "tags": [
         {
-          "icon": "合同",
+          "icon": "contract",
           "label": "合同"
         },
         {
-          "icon": "会议",
+          "icon": "meeting",
           "label": "Consultation"
         },
         {
-          "icon": "团队",
+          "icon": "team",
           "label": "项目团队"
         }
       ],
-      "faqAnswer": "我们邀请您来到我们的陈列室查看材料样品并最终确定设计细节。在确认付款计划并签署合同后，我们会确定您的项目开始日期，并建立一个专门的项目团队，包括项目经理、施工经理和协调员。"
+      "faqAnswer": "我们邀请您来到我们的展厅查看材料样品并最终确定设计细节。在确认付款计划并签署合同后，我们会确定您的项目开始日期，并建立一个专门的项目团队，包括项目经理、施工经理和协调员。"
     },
     "step4": {
       "title": "执行与管理",
@@ -113,15 +113,15 @@
       ],
       "tags": [
         {
-          "icon": "管理",
+          "icon": "management",
           "label": "统一管理"
         },
         {
-          "icon": "进步",
+          "icon": "progress",
           "label": "进度追踪"
         },
         {
-          "icon": "回复",
+          "icon": "response",
           "label": "快速反应"
         }
       ],
@@ -137,15 +137,15 @@
       ],
       "tags": [
         {
-          "icon": "检查",
+          "icon": "inspection",
           "label": "严格检验"
         },
         {
-          "icon": "保修单",
+          "icon": "warranty",
           "label": "保修服务"
         },
         {
-          "icon": "支持",
+          "icon": "support",
           "label": "持续支持"
         }
       ],

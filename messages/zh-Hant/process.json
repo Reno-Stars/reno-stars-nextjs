@@ -1,7 +1,7 @@
 {
   "process": {
     "hero": {
-      "title": "裝修服務工作流程：5 個步驟",
+      "title": "裝修服務流程：5 個步驟",
       "subtitle": "從諮詢到完成",
       "googleReviews": "谷歌評論",
       "stepLabel": "步驟 {stepNum}"
@@ -25,23 +25,23 @@
       ],
       "tags": [
         {
-          "icon": "電話",
+          "icon": "phone",
           "label": "電話"
         },
         {
-          "icon": "電子郵件",
+          "icon": "email",
           "label": "電子郵件"
         },
         {
-          "icon": "WhatsApp",
+          "icon": "whatsapp",
           "label": "WhatsApp"
         },
         {
-          "icon": "微信",
+          "icon": "wechat",
           "label": "微信"
         },
         {
-          "icon": "簡訊",
+          "icon": "sms",
           "label": "簡訊"
         }
       ],
@@ -58,15 +58,15 @@
       ],
       "tags": [
         {
-          "icon": "統治者",
+          "icon": "ruler",
           "label": "精確測量"
         },
         {
-          "icon": "引用",
+          "icon": "quote",
           "label": "透明定價"
         },
         {
-          "icon": "地點",
+          "icon": "site",
           "label": "設計方案"
         }
       ],
@@ -86,19 +86,19 @@
       ],
       "tags": [
         {
-          "icon": "合約",
+          "icon": "contract",
           "label": "合約"
         },
         {
-          "icon": "會議",
+          "icon": "meeting",
           "label": "諮詢"
         },
         {
-          "icon": "團隊",
+          "icon": "team",
           "label": "專案團隊"
         }
       ],
-      "faqAnswer": "我們邀請您來到我們的陳列室查看材料樣品並最終確定設計細節。在確認付款計劃並簽署合約後，我們會確定您的專案開始日期，並建立一個專門的專案團隊，包括專案經理、施工經理和協調員。"
+      "faqAnswer": "我們邀請您來到我們的展廳查看材料樣品並最終確定設計細節。在確認付款計劃並簽署合約後，我們會確定您的專案開始日期，並建立一個專門的專案團隊，包括專案經理、施工經理和協調員。"
     },
     "step4": {
       "title": "執行與管理",
@@ -113,15 +113,15 @@
       ],
       "tags": [
         {
-          "icon": "管理",
+          "icon": "management",
           "label": "統一管理"
         },
         {
-          "icon": "進步",
+          "icon": "progress",
           "label": "進度追蹤"
         },
         {
-          "icon": "回覆",
+          "icon": "response",
           "label": "快速反應"
         }
       ],
@@ -137,15 +137,15 @@
       ],
       "tags": [
         {
-          "icon": "檢查",
+          "icon": "inspection",
           "label": "嚴格檢驗"
         },
         {
-          "icon": "保固單",
+          "icon": "warranty",
           "label": "保固服務"
         },
         {
-          "icon": "支援",
+          "icon": "support",
           "label": "持續支持"
         }
       ],
