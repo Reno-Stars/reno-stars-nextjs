@@ -338,7 +338,7 @@ export const isCommercialProject = (p: Pick<LocalizedProject, 'service_type'>): 
  * fallbacks) so their rendered output stays byte-identical until the test is
  * read out. Keyed by `service/city` — every locale of these pages is exempt.
  * Listed explicitly (not derived) so the exemption cannot grow or shrink by
- * accident; tests/unit/lib/combo-content.test.ts pins it to TEST_A_KEYS.
+ * accident; tests/unit/lib/service-city-fallback.test.ts pins it to TEST_A_KEYS.
  */
 // Test A exemption: remove after Test A ends (2027-02-04).
 export const TEST_A_LEGACY_FALLBACK_COMBOS: ReadonlySet<string> = new Set([
