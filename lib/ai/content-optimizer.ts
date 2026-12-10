@@ -3,6 +3,20 @@ import { getOpenAIClient, parseJsonResponse, AI_CONFIG } from './openai';
 import { formatGlossaryForPrompt } from './glossary';
 import { SPACE_TYPES } from '@/lib/admin/constants';
 import { formatSlug } from '@/lib/utils';
+import {
+  collectPoTokens,
+  sanitizeProjectDescription,
+  sanitizeSiteDescription,
+  type TitleFallbacks,
+} from '@/lib/batch/po-sanitize';
+
+/** PO scrub inputs for optimizeProjectDescription / optimizeSiteDescription. */
+export interface PoScrubOptions {
+  /** Exact PO tokens of this upload (ZIP/folder/notes) — stripped from public fields. */
+  knownPoTokens?: readonly string[];
+  /** Same-language titles used when a title is empty after stripping. */
+  titleFallbacks?: TitleFallbacks;
+}
 
 // Zod schemas for response validation
 const OptimizedContentSchema = z.object({
@@ -174,6 +188,13 @@ Response format:
 }
 ${formatGlossaryForPrompt()}`;
 
+/**
+ * PO numbers are internal. Shared by the project, site and review prompts so
+ * the model never copies one into public text. Post-processing
+ * (lib/batch/po-sanitize.ts) still strips anything that slips through.
+ */
+export const NO_PO_IN_PUBLIC_TEXT_RULE = `NEVER include PO numbers, purchase-order numbers, order numbers, job numbers or internal reference codes (e.g. "26-76", "26-A76", "PO-1234", "PO#8171", "PO编号：8171") in the slug, titles, descriptions, challenge/solution, badge, excerpt, SEO/meta fields, keywords or alt text. Such a number may ONLY appear in the poNumber field.`;
+
 const PROJECT_DESCRIPTION_PROMPT = `You are a professional bilingual content editor and SEO specialist for a renovation company website.
 
 Given raw project notes or a brief description, generate a URL slug, bilingual titles, comprehensive project content, and SEO metadata in both English and Chinese.
@@ -183,13 +204,14 @@ CRITICAL REQUIREMENTS:
 2. All Chinese fields MUST be in Chinese characters (中文)
 3. Content should be professional, engaging, and highlight the renovation work
 4. SEO fields should be optimized for search engines
+5. ${NO_PO_IN_PUBLIC_TEXT_RULE}
 
 Field guidelines:
 - serviceType: Detect the renovation type from the notes. If AVAILABLE_SERVICE_TYPES are provided, you MUST choose from that list or use null. Pick the most accurate match based on the scope of work described (e.g., 卫生间/浴室/shower/bath → "bathroom", 厨房/kitchen → "kitchen", 地下室/basement → "basement", 橱柜/cabinet → "cabinet", 办公室/商业/office/store → "commercial"). If no service type is a good match, return null.
 - slug: URL-friendly slug using only lowercase letters, numbers, and hyphens. No consecutive hyphens. Make it descriptive and specific — include key details like scope, style, or distinguishing features from the notes (e.g., "dual-bathroom-brushed-gold-renovation-burnaby", "open-concept-kitchen-quartz-countertop-surrey", "luxury-basement-suite-conversion-vancouver"). Avoid generic slugs like "kitchen-renovation" or "bathroom-renovation".
 - titleEn/titleZh: Descriptive title that reflects the specific scope from the notes (e.g., "Dual Bathroom Renovation with Brushed Gold Fixtures" / "双卫生间翻新 — 拉丝金水件"). Must match the detected serviceType. Avoid generic titles like "Kitchen Renovation".
 - locationCity: The city/area name if mentioned in the notes (e.g., "Vancouver", "West Vancouver", "North Vancouver"). Use English name. Leave empty string if no location is mentioned.
-- poNumber: PO number / purchase order / reference number if mentioned in the notes (e.g., "PO-2024-9203", "PO 12345"). Extract the value as-is (max 50 characters). Leave empty string if not mentioned.
+- poNumber: PO number / purchase order / reference number if mentioned in the notes (e.g., "PO-2024-9203", "PO 12345"). Extract the value as-is (max 50 characters). Leave empty string if not mentioned. INTERNAL field — never repeat this value in any other field.
 - budgetRange: Exact budget or range if mentioned in the notes (e.g., "$22,000" or "$15,000 - $25,000"). Use the value from the notes as-is. Leave empty string if no budget is mentioned.
 - durationEn/durationZh: Project timeline if mentioned in the notes (e.g., "3 weeks" / "3周"). Use the value from the notes. Leave empty string if no duration is mentioned.
 - spaceTypeEn: Detect the type of space from the notes. Must be one of: "Condo", "House", "Townhouse", "Apartment", "Commercial". Infer from context (e.g., condo/公寓 → "Condo", house/独立屋/别墅 → "House", townhouse/联排 → "Townhouse", apartment/公寓楼 → "Apartment", office/store/商业 → "Commercial"). Default to "House" if truly unclear.
@@ -250,12 +272,13 @@ CRITICAL REQUIREMENTS:
 2. All Chinese fields MUST be in Chinese characters (中文)
 3. Content should be professional, engaging, and highlight the overall renovation transformation
 4. SEO fields should be optimized for search engines
+5. ${NO_PO_IN_PUBLIC_TEXT_RULE}
 
 Field guidelines:
 - slug: URL-friendly slug using only lowercase letters, numbers, and hyphens (e.g., "west-vancouver-whole-house-renovation"). No consecutive hyphens.
 - titleEn/titleZh: Short, descriptive title for the site (e.g., "West Vancouver Whole House Renovation" / "西温哥华全屋装修")
 - locationCity: The city/area name if mentioned in the notes (e.g., "Vancouver", "West Vancouver", "North Vancouver"). Use English name. Leave empty string if no location is mentioned.
-- poNumber: PO number / purchase order / reference number if mentioned in the notes (e.g., "PO-2024-9203", "PO 12345"). Extract the value as-is (max 50 characters). Leave empty string if not mentioned.
+- poNumber: PO number / purchase order / reference number if mentioned in the notes (e.g., "PO-2024-9203", "PO 12345"). Extract the value as-is (max 50 characters). Leave empty string if not mentioned. INTERNAL field — never repeat this value in any other field.
 - budgetRange: Estimated budget range for the entire site (e.g., "$80,000 - $120,000"). Use USD format. Leave empty string if no budget is mentioned.
 - durationEn/durationZh: Estimated timeline for the entire project (e.g., "12 weeks" / "12周", "3 months" / "3个月"). Leave empty string if no duration is mentioned.
 - spaceTypeEn: Detect the type of space from the notes. Must be one of: "Condo", "House", "Townhouse", "Apartment", "Commercial". Infer from context (e.g., condo/公寓 → "Condo", house/独立屋/别墅 → "House", townhouse/联排 → "Townhouse", apartment/公寓楼 → "Apartment", office/store/商业 → "Commercial"). Default to "House" if truly unclear.
@@ -558,6 +581,8 @@ Given the ORIGINAL project notes and the GENERATED metadata, check for errors:
 3. SELECTED_SCOPES: Are they reasonable for the described work? Only flag scopes that clearly don't apply.
 4. SLUG: Does it match the title and project content?
 
+${NO_PO_IN_PUBLIC_TEXT_RULE} If the title or slug contains one, return a corrected version without it.
+
 Return ONLY a valid JSON object with fields that need correction. Return {} if everything looks correct.
 Only include fields you want to change — omitted fields keep their current value.
 
@@ -651,6 +676,7 @@ export async function optimizeProjectDescription(
   rawNotes: string,
   availableScopes?: { en: string; zh: string }[],
   availableServiceTypes?: string[],
+  options: PoScrubOptions = {},
 ): Promise<ProjectDescription & { corrections?: string[] }> {
   const client = getOpenAIClient();
 
@@ -719,6 +745,18 @@ export async function optimizeProjectDescription(
     allCorrections.push(...review.messages);
   }
 
+  // Step 3: PO scrub — runs LAST, after the review may have overwritten
+  // slug/titles and after the slug-title check regenerated the slug.
+  const knownTokens = [
+    ...(options.knownPoTokens ?? []),
+    ...collectPoTokens({ notes: rawNotes, poNumbers: [result.poNumber] }),
+  ];
+  const scrubbed = sanitizeProjectDescription(result, { knownTokens, titleFallbacks: options.titleFallbacks });
+  if (scrubbed.slug !== result.slug || scrubbed.titleEn !== result.titleEn || scrubbed.titleZh !== result.titleZh) {
+    allCorrections.push('PO number removed from public fields');
+  }
+  result = scrubbed;
+
   if (allCorrections.length > 0) {
     console.warn('[AI Validation]', allCorrections.join(' | '));
   }
@@ -731,7 +769,10 @@ export async function optimizeProjectDescription(
  * - Detects source language
  * - Generates description, badge, excerpt, and SEO metadata in both languages
  */
-export async function optimizeSiteDescription(rawNotes: string): Promise<SiteDescription> {
+export async function optimizeSiteDescription(
+  rawNotes: string,
+  options: PoScrubOptions = {},
+): Promise<SiteDescription> {
   const client = getOpenAIClient();
 
   const response = await client.chat.completions.create({
@@ -755,7 +796,12 @@ export async function optimizeSiteDescription(rawNotes: string): Promise<SiteDes
   // Fill any missing SEO fields
   fillMissingSeoFields(result);
 
-  return result;
+  // PO scrub on every public field (poNumber itself is left alone)
+  const knownTokens = [
+    ...(options.knownPoTokens ?? []),
+    ...collectPoTokens({ notes: rawNotes, poNumbers: [result.poNumber] }),
+  ];
+  return sanitizeSiteDescription(result, { knownTokens, titleFallbacks: options.titleFallbacks });
 }
 
 /**
