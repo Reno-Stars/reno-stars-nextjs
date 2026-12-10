@@ -20,25 +20,44 @@ import { locales, defaultLocale } from '@/i18n/config';
 // were all present. The damage was in the values.
 //
 // So: these field names must be byte-identical to EN in every locale.
+//
+// The same failure hit messages/<locale>/process.json: every step tag carries an
+// `icon` id that ProcessPage looks up as `stepIcons[tag.icon] || CheckSquare`.
+// The MT pass turned "ruler" into 统治者 ("ruler" as in monarch), "quote" into
+// 引用 ("citation"), etc., so on /workflow/ in those locales every tag silently
+// fell back to the generic checkbox icon.
 
-/** Field names whose VALUES are code identifiers, never prose. */
-const ENUM_FIELDS = ['severity'] as const;
+/** Per catalog: the field names whose VALUES are code identifiers, never prose. */
+const ENUM_FIELDS_BY_FILE = {
+  siteVisit: ['severity'],
+  process: ['icon'],
+} as const;
 
-/** Catalogs that carry them. */
-const FILES = ['siteVisit'] as const;
+type File = keyof typeof ENUM_FIELDS_BY_FILE;
+const FILES = Object.keys(ENUM_FIELDS_BY_FILE) as File[];
+
+/**
+ * Locales still carrying translated process.json icon ids. They are fixed in a
+ * separate i18n PR (other-locale nav/buttons); that PR empties this list. Do NOT
+ * add to it — a new entry means a regression.
+ */
+const KNOWN_BROKEN: Partial<Record<File, readonly string[]>> = {
+  process: [],
+};
 
 type Json = Record<string, unknown>;
 
 /** Every (dotted path, value) pair whose final segment is an enum field. */
-function enumEntries(node: unknown, path: string[] = []): [string, unknown][] {
+function enumEntries(file: File, node: unknown, path: string[] = []): [string, unknown][] {
+  const fields: readonly string[] = ENUM_FIELDS_BY_FILE[file];
   if (Array.isArray(node)) {
-    return node.flatMap((v, i) => enumEntries(v, [...path, String(i)]));
+    return node.flatMap((v, i) => enumEntries(file, v, [...path, String(i)]));
   }
   if (node && typeof node === 'object') {
     return Object.entries(node as Json).flatMap(([k, v]) =>
-      (ENUM_FIELDS as readonly string[]).includes(k)
+      fields.includes(k)
         ? [[[...path, k].join('.'), v] as [string, unknown]]
-        : enumEntries(v, [...path, k]),
+        : enumEntries(file, v, [...path, k]),
     );
   }
   return [];
@@ -51,7 +70,7 @@ describe('enum values are never translated', () => {
   it.each(FILES)('%s.json — EN actually contains enum fields to guard', (file) => {
     // Without this, a rename of `severity` would make every check below pass
     // by finding nothing, which is the failure mode this test exists to stop.
-    const entries = enumEntries(read(defaultLocale, file));
+    const entries = enumEntries(file, read(defaultLocale, file));
     expect(entries.length).toBeGreaterThan(0);
     for (const [, value] of entries) {
       expect(typeof value).toBe('string');
@@ -61,11 +80,15 @@ describe('enum values are never translated', () => {
 
   const OTHERS = locales.filter((l) => l !== defaultLocale);
 
-  it.each(OTHERS.flatMap((l) => FILES.map((f) => [l, f] as const)))(
+  it.each(
+    OTHERS.flatMap((l) =>
+      FILES.filter((f) => !(KNOWN_BROKEN[f] ?? []).includes(l)).map((f) => [l, f] as const),
+    ),
+  )(
     '%s/%s.json keeps EN enum values verbatim',
     (locale, file) => {
-      const en = new Map(enumEntries(read(defaultLocale, file)));
-      const mine = new Map(enumEntries(read(locale, file)));
+      const en = new Map(enumEntries(file, read(defaultLocale, file)));
+      const mine = new Map(enumEntries(file, read(locale, file)));
 
       const translated = [...en.entries()]
         .filter(([p, v]) => mine.has(p) && mine.get(p) !== v)
@@ -74,8 +97,8 @@ describe('enum values are never translated', () => {
       expect(
         translated,
         `${locale}/${file}.json has translated values that are code lookup keys. ` +
-          `Restore the EN spelling — the UI builds t(\`ui.\${severity}\`) from them, ` +
-          `so a translated value renders a raw key path to the visitor.`,
+          `Restore the EN spelling — the UI uses them as lookup keys ` +
+          `(t(\`ui.\${severity}\`), stepIcons[tag.icon]), so a translated value breaks the lookup.`,
       ).toEqual([]);
     },
   );

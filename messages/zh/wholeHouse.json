@@ -7,14 +7,14 @@
     "allServiceScopes": "包含所有服务",
     "viewAreaProject": "查看{area}项目",
     "viewAreaDetails": "查看详情",
-    "combinedGallery": "项目画廊",
+    "combinedGallery": "项目图片",
     "filterByArea": "按区域过滤",
     "allAreas": "所有区域",
     "childProjectsCount": "{count} 个翻新区域",
     "noImagesForArea": "该区域没有可用的图像",
     "areasCount": "{count, plural, other {# 个区域}}",
     "siteBadge": "全屋",
-    "areas": "领域"
+    "areas": "区域"
   },
   "_translation_meta": {
     "source": "translate.googleapis.com (free, no API key)",
