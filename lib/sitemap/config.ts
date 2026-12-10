@@ -1,4 +1,5 @@
 import { HAS_AWARDS } from '@/lib/awards';
+import { CAREERS_OPEN } from '@/lib/careers';
 
 /**
  * Static configuration for the sitemap, lifted VERBATIM out of the former
@@ -59,7 +60,11 @@ export const STATIC_PAGES: { path: string; priority: number; changeFrequency: 'w
   ...(HAS_AWARDS
     ? [{ path: '/awards', priority: PRIORITY.secondary, changeFrequency: CHANGEFREQ.yearly }]
     : []),
-  { path: '/careers',                                        priority: PRIORITY.secondary, changeFrequency: CHANGEFREQ.monthly },
+  // /careers/ answers 404 while Reno Stars is not hiring (lib/careers.ts,
+  // owner 2026-12-09); a 404 URL must not be submitted. Back with the switch.
+  ...(CAREERS_OPEN
+    ? [{ path: '/careers', priority: PRIORITY.secondary, changeFrequency: CHANGEFREQ.monthly }]
+    : []),
   // High-intent "near me" landing page — self-canonical, indexable.
   // The four room pages (/kitchen-, /bathroom-, /basement-, /whole-house-renovation-near-me)
   // were REMOVED from the sitemap on 2026-11-24 (DI-12 #2): their canonical points at

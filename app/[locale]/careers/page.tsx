@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ogLocaleMap, isIndexableLeafLocale, INDEXABLE_LEAF_LOCALES, type Locale } from '@/i18n/config';
 import CareersPage, { DUTY_KEYS, REQ_KEYS } from '@/components/pages/CareersPage';
@@ -6,6 +7,7 @@ import { BreadcrumbSchema } from '@/components/structured-data';
 import JobPostingSchema from '@/components/structured-data/JobPostingSchema';
 import { getCompanyFromDb } from '@/lib/db/queries';
 import { getBaseUrl, buildAlternates, buildOgImageUrl, SITE_NAME, buildAlternateLocales } from '@/lib/utils';
+import { CAREERS_OPEN } from '@/lib/careers';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -24,6 +26,8 @@ const DATE_POSTED = '2026-07-09';
 const BASE_SALARY_MONTH_CAD = 4000;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  // Closed (lib/careers.ts): 404 before any title/description/OG is built.
+  if (!CAREERS_OPEN) notFound();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'metadata.careers' });
 
@@ -57,6 +61,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function Page({ params }: PageProps) {
+  // Closed (lib/careers.ts): every locale answers 404 — no JobPosting, no pay.
+  if (!CAREERS_OPEN) notFound();
   const { locale } = await params;
   setRequestLocale(locale);
 

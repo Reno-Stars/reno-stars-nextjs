@@ -15,6 +15,7 @@ import { pickLocale } from '@/lib/utils';
 import { NAVY, GOLD_ON_DARK as GOLD } from '@/lib/theme';
 import { WORKSAFE_BC_LOGO } from '@/lib/data';
 import { HAS_AWARDS } from '@/lib/awards';
+import { CAREERS_OPEN } from '@/lib/careers';
 import PhoneLink from '@/components/PhoneLink';
 
 type IconComponent = React.ComponentType<{ className?: string }>;
@@ -229,9 +230,12 @@ interface FooterProps {
   services: Pick<Service, 'slug' | 'title'>[];
   areas: Pick<ServiceArea, 'slug' | 'name'>[];
   googleRating?: number;
+  /** Drop the /careers quick link (lib/careers.ts). The layout leaves this prop
+   *  OUT on the 14 TEST A pages so their props/HTML stay byte-identical. */
+  hideCareersLink?: boolean;
 }
 
-export default function Footer({ company, socialLinks, services, areas, googleRating }: FooterProps) {
+export default function Footer({ company, socialLinks, services, areas, googleRating, hideCareersLink }: FooterProps) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const [wechatModalOpen, setWechatModalOpen] = useState(false);
@@ -285,7 +289,7 @@ export default function Footer({ company, socialLinks, services, areas, googleRa
     // appears with the first real entry — same switch that flips the page out
     // of `robots: noindex` and into the sitemap.
     ...(HAS_AWARDS ? [{ href: '/awards', label: t('nav.awards') }] : []),
-    { href: '/careers', label: t('nav.careers') },
+    ...(CAREERS_OPEN || !hideCareersLink ? [{ href: '/careers', label: t('nav.careers') }] : []),
     { href: '/before-after', label: t('nav.beforeAfter') },
     // Network Partner backlink — Vancouver Construction Network directory listing.
     // Reciprocal dofollow footer link for their partner program (badge + higher
@@ -295,7 +299,7 @@ export default function Footer({ company, socialLinks, services, areas, googleRa
     // loop (307 → /ca → 307 → loop) and was flagged by Semrush as a broken
     // external link on all 14 homepage language variants. Re-add when the
     // supply site is operational and returns 200.
-  ], [t]);
+  ], [t, hideCareersLink]);
 
   const whyUsStats = useMemo(() => [
     { key: 'years', val: `${company.yearsExperience}+`, lbl: t('stats.yearsExperience') },
