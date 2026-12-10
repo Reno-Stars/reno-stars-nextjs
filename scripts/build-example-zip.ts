@@ -558,7 +558,8 @@ https://www.build.com/moen-t2192/s1492062 | Moen Align Shower Trim Kit | Moen Al
     //   A = after (施工后), B = before (施工前). Pairs by scope + N, so
     //   Kitchen 1A and Bathroom 1A in the same folder do not collide.
     //   The "26-76" PO prefix is dropped from the stored image URLs.
-    //   Keep the PO out of the FOLDER name — folder names feed titles/AI.
+    //   A "YY-PO" prefix on a FOLDER name is also stripped before it feeds
+    //   titles/AI, but plain folder names (as here) are clearer for admins.
     // ======================================================================
     ['Coquitlam Kitchen Bath/26-76 Kitchen 1A.jpg']: PLACEHOLDER_JPG,   // Kitchen pair 1 (after)
     ['Coquitlam Kitchen Bath/26-76 Kitchen 1B.jpg']: PLACEHOLDER_JPG,   // Kitchen pair 1 (before)
