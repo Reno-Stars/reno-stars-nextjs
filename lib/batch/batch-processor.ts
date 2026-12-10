@@ -17,6 +17,7 @@ import {
 import type { SiteDescription, ProjectDescription } from '@/lib/ai/content-optimizer';
 import { ensureUniqueSlug, formatSlug } from '@/lib/utils';
 import { SERVICE_SCOPES, ALL_SCOPES, SCOPE_EN_TO_ZH, SCOPE_ZH_TO_EN, SPACE_TYPE_TO_ZH } from '@/lib/admin/constants';
+import { publicFolderName } from './photo-naming';
 import type {
   ParsedExternalProduct,
   BatchError,
@@ -55,9 +56,11 @@ export async function generateSiteMetadata(
   try {
     // When notes exist, rely on notes content for all details. Folder names
     // can be internal codes and should NOT influence the AI output.
+    // The internal "YY-PO" prefix is never sent to the AI.
+    const name = publicFolderName(folderName);
     const prompt = notes
       ? `Whole house renovation project.\n\nProject details:\n${notes}`
-      : `Whole house renovation project: ${folderName}. This is a renovation site.`;
+      : `Whole house renovation project${name ? `: ${name}` : ''}. This is a renovation site.`;
     return await optimizeSiteDescription(prompt);
   } catch (error) {
     console.error(`[Batch AI] generateSiteMetadata FAILED for "${folderName}":`, error instanceof Error ? error.message : error);
@@ -79,7 +82,9 @@ export async function generateProjectMetadata(
     const category = serviceType ? (serviceTypeMap[serviceType] ?? { en: serviceType, zh: serviceType }) : null;
     // When notes exist and skipFolderName is set, rely only on notes content.
     // Sub-folder names like "Kitchen" are still useful context so we keep them.
-    const folderContext = skipFolderName ? '' : `: ${folderName}`;
+    // The internal "YY-PO" prefix is never sent to the AI.
+    const name = publicFolderName(folderName);
+    const folderContext = skipFolderName || !name ? '' : `: ${name}`;
     // Build context hint from zip filename (PO number)
     const hintsBlock = zipBaseName ? `\nReference/PO number: ${zipBaseName}\n` : '';
     const prompt = notes
@@ -207,10 +212,13 @@ function buildFallbackSeo(fullEn: string, fullZh: string) {
 export function fallbackSiteData(folderName: string) {
   const fullEn = ensureActionSuffix('Whole House');
   const fullZh = ensureActionSuffix('全屋', true);
+  // Strip the internal "YY-PO" prefix; a folder named only "26-76" gets the
+  // generic whole-house title instead of an empty one.
+  const name = publicFolderName(folderName);
   return {
     ...buildFallbackSeo(fullEn, fullZh),
-    titleEn: folderName,
-    titleZh: folderName,
+    titleEn: name || fullEn,
+    titleZh: name || fullZh,
     descriptionEn: `Whole house renovation project.`,
     descriptionZh: `全屋装修项目。`,
     spaceTypeEn: 'House' as const,
@@ -317,7 +325,7 @@ export async function saveProjectFromUrls(opts: {
   const projectData = aiProject ?? fallbackProjectData(project.serviceType, serviceTypeMap);
 
   const projectSlug = ensureUniqueSlug(
-    formatSlug(projectData.slug || project.folderName),
+    formatSlug(projectData.slug || publicFolderName(project.folderName)) || 'project',
     existingProjectSlugs
   );
   existingProjectSlugs.push(projectSlug);
