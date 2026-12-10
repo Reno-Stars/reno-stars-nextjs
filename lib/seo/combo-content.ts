@@ -314,3 +314,83 @@ export function pickComboProjects(
 
   return { projects: [], relation: 'none' };
 }
+
+// ---------------------------------------------------------------------------
+// 5. Service × city selection — no commercial, no other city in the fallback
+// ---------------------------------------------------------------------------
+
+/**
+ * The project field that marks commercial work: `projects.service_type`
+ * (`'commercial'`). It is the same value that routes a project to the
+ * commercial service page, so "commercial" here means exactly what the site
+ * already calls commercial. Projects with any other value — or none (a few
+ * older bathroom rows) — are residential.
+ */
+export const COMMERCIAL_SERVICE_TYPE = 'commercial';
+export const isCommercialProject = (p: Pick<LocalizedProject, 'service_type'>): boolean =>
+  p.service_type === COMMERCIAL_SERVICE_TYPE;
+
+/**
+ * Test A exemption: remove after Test A ends (2027-02-04).
+ *
+ * The 14 service×city pages of SEO Test A keep the OLD selection
+ * (pickComboProjects, including its any-type same-city and any-city featured
+ * fallbacks) so their rendered output stays byte-identical until the test is
+ * read out. Keyed by `service/city` — every locale of these pages is exempt.
+ * Listed explicitly (not derived) so the exemption cannot grow or shrink by
+ * accident; tests/unit/lib/service-city-fallback.test.ts pins it to TEST_A_KEYS.
+ */
+// Test A exemption: remove after Test A ends (2027-02-04).
+export const TEST_A_LEGACY_FALLBACK_COMBOS: ReadonlySet<string> = new Set([
+  'kitchen/richmond', 'kitchen/delta', 'kitchen/coquitlam', 'kitchen/north-vancouver',
+  'basement/north-vancouver', 'basement/burnaby', 'basement/langley', 'basement/port-moody',
+  'cabinet/delta', 'cabinet/port-moody', 'bathroom/port-coquitlam', 'bathroom/white-rock',
+  'heat-pump-hvac/port-moody', 'critical-load-panel/langley',
+]);
+
+/**
+ * Project selection for a service×city page.
+ *
+ * Where projects match the SERVICE: `exact` (this city) is unchanged;
+ * `same-service` (this service, other cities — labelled "Across Metro
+ * Vancouver") stays city-agnostic but excludes commercial projects except on
+ * the commercial service page, whose own service type IS commercial.
+ *
+ * Changed when nothing matches the service (the fallback): only projects in
+ * THIS city that are residential. No commercial project, and never another
+ * city's project — the old any-city `featured` tier is gone. A city with no
+ * residential project gets `none`, which renders no project block at all.
+ */
+export function pickServiceCityProjects(
+  pool: LocalizedProject[],
+  cityName: string,
+  citySlug: string,
+  serviceSlug: ServiceType,
+  limit = 3,
+): ComboProjects {
+  // Test A exemption: remove after Test A ends (2027-02-04).
+  if (TEST_A_LEGACY_FALLBACK_COMBOS.has(`${serviceSlug}/${citySlug}`)) {
+    return pickComboProjects(pool, cityName, serviceSlug, limit);
+  }
+
+  const exact = pool.filter((p) => cityEq(p.location_city, cityName) && p.service_type === serviceSlug);
+  if (exact.length > 0) return { projects: featuredFirst(exact).slice(0, limit), relation: 'exact' };
+
+  // Same service, any city — city-agnostic by design ("… Across Metro Vancouver"),
+  // but never a commercial project unless the page's own service is commercial
+  // (Captain 2026-12-08 22:33). With service_type as the only marker a commercial
+  // row can match here only on the commercial page, so today this is a guard
+  // against a future second marker, not a change in output.
+  const commercialPage = serviceSlug === COMMERCIAL_SERVICE_TYPE;
+  const sameService = pool.filter(
+    (p) => p.service_type === serviceSlug && (commercialPage || !isCommercialProject(p)),
+  );
+  if (sameService.length > 0) return { projects: featuredFirst(sameService).slice(0, limit), relation: 'same-service' };
+
+  const sameCityResidential = pool.filter((p) => cityEq(p.location_city, cityName) && !isCommercialProject(p));
+  if (sameCityResidential.length > 0) {
+    return { projects: featuredFirst(sameCityResidential).slice(0, limit), relation: 'same-city' };
+  }
+
+  return { projects: [], relation: 'none' };
+}
