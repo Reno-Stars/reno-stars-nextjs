@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "Xem thư viện ảnh trước / sau cải tạo →",
+    "designInspiration": "Xem ý tưởng thiết kế →",
+    "processStepByStep": "Xem từng bước quy trình cải tạo →",
+    "allGoogleReviews": "{rating} · Xem tất cả {count} đánh giá trên Google →",
+    "nearMe": "Cải tạo nhà gần tôi →",
+    "planningGuides": {
+      "title": "Hướng dẫn lập kế hoạch cải tạo miễn phí",
+      "contractor": "Cách chọn nhà thầu",
+      "costs": "Chi phí cải tạo 2026",
+      "timeline": "Thời gian cải tạo",
+      "permits": "Hướng dẫn giấy phép xây dựng BC",
+      "financing": "Tài chính cho cải tạo",
+      "strata": "Quy định strata tại BC"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

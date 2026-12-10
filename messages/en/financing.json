@@ -29,16 +29,16 @@
       },
       "refinance": {
         "title": "Mortgage Refinance",
-        "rate": "Typical rate: Current mortgage rates",
-        "description": "Refinance your mortgage to include renovation costs. Spreads the cost over your mortgage term. May have break penalties if mid-term.",
-        "pro": "✓ Lowest possible rate",
+        "rate": "Rate: based on current mortgage rates",
+        "description": "Refinancing adds renovation costs to your mortgage and spreads them over the mortgage term. Breaking a mortgage mid-term may involve penalties.",
+        "pro": "✓ Usually the lowest rate",
         "con": "✗ Potential break fees"
       },
       "savings": {
         "title": "Savings & Phased Approach",
         "rate": "No interest cost",
         "description": "Pay from savings or phase your renovation into stages. Complete one room at a time to spread costs. No debt and no interest charges.",
-        "pro": "✓ Zero interest cost",
+        "pro": "✓ No interest cost",
         "con": "✗ Longer timeline"
       }
     },
@@ -54,22 +54,22 @@
     },
     "tips": {
       "title": "Budget Planning Tips",
-      "subtitle": "Smart strategies to make the most of your renovation investment.",
+      "subtitle": "Practical points for planning a renovation budget.",
       "prioritize": {
         "title": "Prioritize High-Impact Areas",
-        "description": "Kitchens and bathrooms offer the best return on investment. Focus your budget on spaces that matter most for daily living and resale value."
+        "description": "Kitchens and bathrooms generally have the greatest effect on daily use and resale value. Consider directing more of the budget to these spaces."
       },
       "contingency": {
         "title": "Set Aside 10–15% Contingency",
-        "description": "Unexpected discoveries during renovation are common, old plumbing, hidden mold, or structural issues. A contingency fund prevents budget stress."
+        "description": "Unexpected conditions such as old plumbing, hidden mould or structural issues are common in renovation. A contingency allowance helps absorb these costs."
       },
       "phased": {
         "title": "Consider a Phased Approach",
-        "description": "If your total renovation exceeds your budget, prioritize and complete rooms in phases. This spreads costs while still achieving your goals."
+        "description": "If the full scope exceeds your budget, the work can be completed in phases, starting with priority areas."
       },
       "quotes": {
         "title": "Get Detailed Written Quotes",
-        "description": "Always request itemized quotes from contractors. Compare scope of work, not just total price. A lower quote may exclude items you need."
+        "description": "Request itemized quotes and compare the scope of work, not only the total price. A lower quote may leave out required items."
       },
       "permits": {
         "title": "Budget for Permits & Inspections",
@@ -96,13 +96,13 @@
       "q4": "What is included in a renovation quote?",
       "a4": "Our quotes include labour, materials, project management, permits (if applicable), and cleanup. We provide itemized breakdowns so you understand exactly where your budget goes.",
       "q4Answer": "Our quotes include labour, materials, project management, permits (if applicable), and cleanup. We provide itemized breakdowns so you understand exactly where your budget goes.",
-      "q5": "How can I maximize my renovation ROI?",
-      "a5": "Focus on kitchens and bathrooms for the best resale return. Use quality materials that last. Consider a basement suite for rental income. We help plan renovations that balance your lifestyle needs with long-term value.",
-      "q5Answer": "Focus on kitchens and bathrooms for the best resale return. Use quality materials that last. Consider a basement suite for rental income. We help plan renovations that balance your lifestyle needs with long-term value."
+      "q5": "How can I improve the return on my renovation?",
+      "a5": "Kitchens and bathrooms usually have the greatest effect on resale value, durable materials reduce long-term costs, and a basement suite can provide rental income. We can help plan a renovation that balances your needs with long-term value.",
+      "q5Answer": "Kitchens and bathrooms usually have the greatest effect on resale value, durable materials reduce long-term costs, and a basement suite can provide rental income. We can help plan a renovation that balances your needs with long-term value."
     },
     "cta": {
       "heading": "Ready to Plan Your Renovation Budget?",
-      "subtitle": "Get a free consultation with a detailed cost estimate tailored to your project and goals."
+      "subtitle": "Request a free consultation and a detailed estimate for your project."
     }
   }
 }

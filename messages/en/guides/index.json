@@ -6,7 +6,7 @@
     },
     "kitchen": {
       "title": "Kitchen Renovation Cost",
-      "description": "Complete breakdown of kitchen renovation costs in Vancouver, from budget-friendly updates to high-end transformations.",
+      "description": "A breakdown of kitchen renovation costs in Vancouver, from cosmetic updates to full custom kitchens.",
       "range": "$15K – $72K",
       "passage": "Kitchen renovations in Vancouver span from $15,000 for cosmetic refreshes (paint, hardware, countertop swap) up to $72,000 for full custom-cabinet rebuilds with quartz islands and appliance upgrades. Material choice drives the biggest cost swing — stock cabinets vs custom millwork can mean $20K of difference on the same footprint."
     },
@@ -18,14 +18,14 @@
     },
     "wholeHouse": {
       "title": "Whole House Renovation Cost",
-      "description": "Full-home renovation pricing including kitchen, bathrooms, flooring, and structural work.",
+      "description": "Whole-home renovation costs, including kitchens, bathrooms, flooring and structural work.",
       "range": "$50K – $200K+",
       "passage": "Whole-house renovations in Vancouver typically run $150–$400 per square foot, putting most projects between $50K (cosmetic refresh of a 2-bed condo) and $200K+ (full gut + addition on a SFH). Pre-1975 homes add 20–25% for asbestos and lead paint remediation. Design-build saves 10–15% vs hiring designer + contractor separately."
     },
     "comingSoon": "Coming Soon",
     "readGuide": "Read Guide",
     "cta": {
-      "heading": "Ready to Start Your Renovation?",
+      "heading": "Plan Your Renovation",
       "subtitle": "Get a free consultation and accurate quote based on your specific project needs."
     },
     "basement": {
@@ -54,7 +54,7 @@
     },
     "permitGuide": {
       "title": "Vancouver Renovation Permits Guide",
-      "description": "Which renovations need a permit in Metro Vancouver? BC building permit guide with municipality breakdown.",
+      "description": "Which renovations require a permit in Metro Vancouver, with requirements by municipality.",
       "range": "Varies by project"
     },
     "kitchenCabinet": {
@@ -64,7 +64,7 @@
     },
     "passages": {
       "title": "Renovation Cost by Project Type",
-      "subtitle": "Quick comparison of typical price ranges across our most-requested project types"
+      "subtitle": "Typical cost ranges for the project types we are most often asked about"
     },
     "comparison": {
       "title": "Price Tiers at a Glance",
@@ -93,11 +93,11 @@
         "$50K – $80K",
         "$80K – $120K+"
       ],
-      "footnote": "Tier is driven by material choice, layout changes, and permit complexity — not square footage alone."
+      "footnote": "The tier depends mainly on materials, layout changes and permit requirements, not floor area alone."
     },
     "faqs": {
       "title": "Renovation Cost Questions",
-      "subtitle": "Hub-level questions across all renovation types — see each guide for project-specific answers",
+      "subtitle": "General questions about renovation costs. Each guide answers questions specific to that project type.",
       "q1": {
         "question": "How much does a renovation cost in Vancouver?",
         "answer": "Renovation cost in Vancouver depends on project type and tier. Bathroom renovations start at $10K, kitchens at $15K, basements at $30K, and whole-house projects at $50K. The biggest cost drivers are material choice, layout changes (plumbing/electrical relocation), and permit complexity. See the per-project guides for detailed ranges from our completed Metro Vancouver projects."

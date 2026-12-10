@@ -2,7 +2,7 @@
   "kitchenCabinet": {
     "breadcrumb": "Kitchen Cabinet Renovation",
     "hero": {
-      "title": "Kitchen Cabinet Renovation Cost Vancouver 2026: Stock, Custom & Cabinet Refinishing",
+      "title": "Kitchen Cabinet Renovation Costs in Vancouver (2026): Stock, Custom and Refinishing",
       "subtitle": "How much does kitchen cabinet renovation cost in Vancouver? Cabinet renovation costs in Vancouver range from $3,000 for refinishing to $45,000+ for full custom cabinet replacement. This guide covers all options — refinishing, refacing, and full replacement — with real 2026 pricing for stock, semi-custom, and custom cabinets, door styles, materials, and what drives the final cost."
     },
     "stats": {
@@ -21,7 +21,7 @@
       "stock": {
         "title": "Stock Cabinets",
         "price": "$80 – $200/linear ft",
-        "description": "Pre-manufactured in standard sizes and finishes. Available immediately from home improvement stores or kitchen showrooms. Limited customization — you choose from existing door styles, colors, and hardware. Best for budget renovations where standard dimensions fit your kitchen layout. Fastest delivery: 1–2 weeks."
+        "description": "Pre-manufactured in standard sizes and finishes. Available immediately from home improvement stores or kitchen showrooms. Limited customization — you choose from existing door styles, colours, and hardware. Best for budget renovations where standard dimensions fit your kitchen layout. Fastest delivery: 1–2 weeks."
       },
       "semiCustom": {
         "title": "Semi-Custom Cabinets",
@@ -31,7 +31,7 @@
       "custom": {
         "title": "Custom Cabinets",
         "price": "$400 – $800+/linear ft",
-        "description": "Built to exact specifications for your kitchen's unique dimensions and design. Full customization of materials, finishes, hardware, and features. No compromises on layout — every millimeter optimized for your space. Lead time: 6–10 weeks. Best for unusual kitchen layouts, high-end design projects, or when you need a specific look that standard sizes cannot achieve."
+        "description": "Built to exact specifications for your kitchen's unique dimensions and design. Full customization of materials, finishes, hardware, and features. No compromises on layout — every millimetre optimized for your space. Lead time: 6–10 weeks. Best for unusual kitchen layouts, high-end design projects, or when you need a specific look that standard sizes cannot achieve."
       }
     },
     "doorStyles": {
@@ -47,7 +47,7 @@
       },
       "inset": {
         "title": "Inset",
-        "description": "Doors sit inside the cabinet frame. Classic inset construction on high-end custom cabinets. More expensive due to precision hardware required. Classic, timeless aesthetic."
+        "description": "Doors sit flush inside the cabinet frame. Typically found on high-end custom cabinets; more expensive because of the precise fitting and hardware required."
       },
       "raised": {
         "title": "Raised Panel",
@@ -60,7 +60,7 @@
       "thermofoil": {
         "title": "Thermofoil / Laminate",
         "priceRange": "$80 – $180/linear ft",
-        "description": "Vinyl film heat-welded onto MDF. Affordable, smooth surface, available in many colors. Prone to peeling in high-humidity environments (near dishwashers or cooktops). Best for rental properties or budget updates."
+        "description": "Vinyl film heat-bonded onto MDF. Affordable, smooth and available in many colours. Prone to peeling in heat and humidity near dishwashers and cooktops. Suited to rental properties or budget updates."
       },
       "solidWood": {
         "title": "Solid Wood",
@@ -68,9 +68,9 @@
         "description": "Maple, oak, cherry, walnut, and other hardwoods. Most durable option — can be sanded and refinished multiple times. Natural wood grain. Most expensive category. Susceptible to humidity changes in Vancouver's climate."
       },
       "mdf": {
-        "title": "MDF (Medium Density Fiberboard)",
+        "title": "MDF (Medium-Density Fibreboard)",
         "priceRange": "$120 – $280/linear ft",
-        "description": "Engineered wood with smooth, uniform surface. Takes paint extremely well — ideal for painted kitchens in any color. More stable than solid wood in humidity. Cannot be refinished, but takes a perfect painted finish."
+        "description": "Engineered wood with a smooth, uniform surface that is well suited to painted finishes in any colour. More dimensionally stable than solid wood in changing humidity. Cannot be sanded and stained like solid wood, but can be repainted."
       },
       "plywood": {
         "title": "Plywood Boxes",
@@ -99,7 +99,7 @@
       "solidSurface": {
         "title": "Solid Surface (Corian)",
         "priceRange": "$70 – $130/sq ft installed",
-        "description": "Seamless installation, repairable, many color options. Less heat-resistant than stone but completely non-porous. Good for contemporary designs."
+        "description": "Seamless installation, repairable, many colour options. Less heat-resistant than stone but completely non-porous. Good for contemporary designs."
       }
     },
     "breakdown": {
@@ -137,13 +137,13 @@
       "refinish": {
         "title": "Refinish / Repaint Existing",
         "cost": "$3,000 – $8,000",
-        "refinishPros": "50–70% cheaper than replacement. Completed in 3–5 days. No layout changes possible. No damage to existing boxes.",
+        "refinishPros": "50–70% cheaper than replacement. Completed in 3–5 days. Existing cabinet boxes are retained.",
         "refinishCons": "Only works if boxes are structurally sound. No layout changes. Same footprint and storage configuration."
       },
       "replace": {
         "title": "Full Cabinet Replacement",
         "cost": "$12,000 – $45,000+",
-        "replacePros": "Complete layout redesign. Modern storage solutions. New boxes and doors. Longest lifespan.",
+        "replacePros": "Allows a complete layout redesign, modern storage options, and new boxes and doors.",
         "replaceCons": "Most expensive. 4–8 weeks disruption. Requires plumber/electrician for appliance disconnection."
       }
     },
@@ -159,7 +159,7 @@
       },
       "tip3": {
         "title": "Choose HDF/MDF for Painted Kitchens",
-        "description": "If you want a painted kitchen (white, grey, or bold color), MDF or HDF door construction is actually better than solid wood — no grain showing through paint, smoother finish, and more stable in Vancouver's humidity. Painted solid wood cabinets in Vancouver often develop hairline cracks at joints within 2–3 years."
+        "description": "If you want a painted kitchen (white, grey, or bold colour), MDF or HDF door construction is actually better than solid wood — no grain showing through paint, smoother finish, and more stable in Vancouver's humidity. Painted solid wood cabinets in Vancouver often develop hairline cracks at joints within 2–3 years."
       },
       "tip4": {
         "title": "Source Hardware Separately",
@@ -172,7 +172,7 @@
       "allGuides": "All Cost Guides"
     },
     "cta": {
-      "heading": "Ready to Talk Kitchen Cabinets?",
+      "heading": "Discuss Your Kitchen Cabinet Project",
       "subtitle": "Get a detailed cabinet renovation estimate for your Vancouver home. We offer free in-home consultations with no-obligation quotes."
     },
     "faq": {
@@ -185,13 +185,13 @@
       "q4": "How long does a kitchen cabinet renovation take in Vancouver?",
       "a4": "Cabinet refinishing takes 3–5 days. Cabinet refacing takes 5–7 days. Full cabinet replacement takes 4–8 weeks: 2–3 weeks for cabinet manufacturing, 1 week for demolition, 1–3 weeks for installation, plus countertop templating and installation (usually 1–2 weeks). Factor in permit processing time if plumbing or electrical changes are involved — add 2–4 weeks in Vancouver, 1–2 weeks in Surrey or Burnaby.",
       "q5": "What is the best material for kitchen cabinets in Vancouver's climate?",
-      "a5": "For Vancouver's humid climate, the best cabinet box material is pure plywood (not particleboard) — it handles moisture better and is less prone to swelling or delamination over time. For painted cabinets, HDF or MDF doors are actually preferable to solid wood — they have a smoother, more uniform surface for paint and are more dimensionally stable as humidity fluctuates. For wood-grain finishes, solid maple or cherry with a conversion varnish finish holds up well. Avoid thermofoil (vinyl-wrapped) cabinets near dishwashers — the heat and humidity cause peeling in Vancouver homes.",
+      "a5": "For Vancouver's humid climate, plywood cabinet boxes (rather than particleboard) resist moisture better and are less prone to swelling or delamination. For painted cabinets, HDF or MDF doors are preferable to solid wood because they provide a smoother surface for paint and are more dimensionally stable as humidity changes. For wood-grain finishes, maple or cherry with a conversion varnish performs well. Avoid thermofoil (vinyl-wrapped) cabinets near dishwashers, where heat and moisture can cause peeling.",
       "q6": "Do I need a permit to replace kitchen cabinets in Vancouver?",
       "a6": "No building permit is required for cosmetic cabinet replacement — removing old cabinets and installing new ones in the same locations without changing plumbing or electrical. A plumbing permit is required if you are relocating the sink, dishwasher, or any plumbing fixture — even moving a sink 6 inches across the counter requires a plumbing permit. An electrical permit is required for any new circuits, panel upgrades, or hardwired appliance changes. Always check with your municipality — heritage properties in Vancouver may have additional requirements for any kitchen modifications.",
       "q7": "How much do soft-close hinges and drawer slides add to cabinet cost?",
-      "a7": "Soft-close hinges add approximately $8–$15 per door in hardware cost. For a 35-door kitchen that's $280–$525 in additional hardware cost — worth every dollar since it prevents slamming and extends cabinet life. Full-extension soft-close drawer slides add $20–$40 per drawer. On a 10-drawer kitchen that's $200–$400. Most custom and semi-custom cabinet quotes include soft-close as standard; budget stock cabinets often list them as an upgrade.",
+      "a7": "Soft-close hinges add approximately $8–$15 per door in hardware cost. For a 35-door kitchen, that is $280–$525 in additional hardware, and it prevents slamming. Full-extension soft-close drawer slides add $20–$40 per drawer. On a 10-drawer kitchen, that is $200–$400. Most custom and semi-custom cabinet quotes include soft-close as standard; stock cabinets often list them as an upgrade.",
       "q8": "Should I do cabinets and countertops at the same time?",
-      "a8": "Yes — always do cabinets and countertops together. The countertop templating happens after cabinets are installed (the fabricator measures the exact cabinet dimensions once cabinets are in their final position). If you do cabinets now and countertops later, you're paying two separate installation mobilizations and two sets of contractor fees. If your budget forces a choice, prioritize the cabinets — you can live without countertops for a few weeks with temporary measures, but living without kitchen cabinets is not practical."
+      "a8": "In most cases, yes. The countertop templating happens after cabinets are installed (the fabricator measures the exact cabinet dimensions once cabinets are in their final position). Doing cabinets now and countertops later means paying for two separate installation mobilizations and two sets of contractor fees. If the budget requires a choice, prioritize the cabinets; a temporary work surface is manageable for a short period, but a kitchen without cabinets is not."
     }
   }
 }

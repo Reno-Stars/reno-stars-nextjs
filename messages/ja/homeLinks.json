@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "施工前後のギャラリーを見る →",
+    "designInspiration": "デザインのアイデアを見る →",
+    "processStepByStep": "リノベーションの流れを詳しく見る →",
+    "allGoogleReviews": "{rating} · Google レビュー全 {count} 件を見る →",
+    "nearMe": "近くのリノベーション →",
+    "planningGuides": {
+      "title": "無料リノベーション計画ガイド",
+      "contractor": "業者の選び方",
+      "costs": "2026年のリノベーション費用",
+      "timeline": "リノベーションの工期",
+      "permits": "BC州の建築許可ガイド",
+      "financing": "リノベーションの資金計画",
+      "strata": "BC州のストラタ規則"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "ja",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "See our before / after renovation gallery →",
+    "designInspiration": "Browse design inspiration →",
+    "processStepByStep": "See our renovation process step-by-step →",
+    "allGoogleReviews": "{rating} · See all {count} Google reviews →",
+    "nearMe": "Renovation near me →",
+    "planningGuides": {
+      "title": "Free Renovation Planning Guides",
+      "contractor": "How to Choose a Contractor",
+      "costs": "Renovation Costs 2026",
+      "timeline": "Renovation Timeline",
+      "permits": "BC Permits Guide",
+      "financing": "Renovation Financing",
+      "strata": "Strata Rules BC"
+    }
+  }
+}

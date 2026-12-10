@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "گالری قبل و بعد از بازسازی را ببینید →",
+    "designInspiration": "ایده‌های طراحی را مرور کنید →",
+    "processStepByStep": "مراحل بازسازی ما را گام‌به‌گام ببینید →",
+    "allGoogleReviews": "{rating} · مشاهدهٔ همهٔ {count} نظر در Google →",
+    "nearMe": "بازسازی در نزدیکی من →",
+    "planningGuides": {
+      "title": "راهنماهای رایگان برنامه‌ریزی بازسازی",
+      "contractor": "چگونه پیمانکار انتخاب کنیم",
+      "costs": "هزینه‌های بازسازی 2026",
+      "timeline": "زمان‌بندی بازسازی",
+      "permits": "راهنمای مجوزهای ساختمانی BC",
+      "financing": "تأمین مالی بازسازی",
+      "strata": "قوانین استراتا در BC"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "fa",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

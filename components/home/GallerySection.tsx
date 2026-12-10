@@ -9,6 +9,8 @@ interface GallerySectionProps {
     title: string;
     subtitle: string;
     projectsLink: string;
+    beforeAfterLink: string;
+    designLink: string;
   };
 }
 
@@ -53,7 +55,7 @@ export default function GallerySection({ gallery, translations: t }: GallerySect
             className="font-semibold underline hover:no-underline"
             style={{ color: GOLD }}
           >
-            See our before / after renovation gallery →
+            {t.beforeAfterLink}
           </Link>
           <span aria-hidden="true" className="hidden sm:inline" style={{ color: TEXT_MUTED }}>·</span>
           <Link
@@ -61,7 +63,7 @@ export default function GallerySection({ gallery, translations: t }: GallerySect
             className="font-semibold underline hover:no-underline"
             style={{ color: GOLD }}
           >
-            Browse design inspiration →
+            {t.designLink}
           </Link>
         </p>
       </div>

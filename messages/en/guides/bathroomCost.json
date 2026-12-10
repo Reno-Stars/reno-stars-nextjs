@@ -31,7 +31,7 @@
     "inlineCta": {
       "heading": "Ready to plan your bathroom renovation?",
       "sub": "Free, detailed estimate within 48 hours — no obligation.",
-      "button": "Get Free Quote →"
+      "button": "Request a Free Quote →"
     },
     "factors": {
       "title": "What Affects Your Bathroom Renovation Cost?",
@@ -54,7 +54,7 @@
       },
       "waterproofing": {
         "title": "Waterproofing",
-        "description": "Waterproofing is the most important step in a bathroom renovation and the most commonly skipped in DIY and low-bid projects. In Metro Vancouver's wet climate, inadequate waterproofing behind shower tile causes mould behind walls, rot in framing, and subfloor decay — remediation costs $10,000–$30,000. Proper waterproofing with bonded membrane systems (Schluter Kerdi, Wedi board, or Laticrete Hydro Ban) costs $1,500–$3,500 for a standard shower. These systems are fabric or foam panels bonded to the framing before tile is set, creating a fully waterproof substrate. Require your contractor to confirm which waterproofing system they use before signing any scope of work."
+        "description": "Waterproofing is a critical step in a bathroom renovation and one that is often under-specified in DIY and low-bid work. In Metro Vancouver's wet climate, inadequate waterproofing behind shower tile causes mould behind walls, rot in framing, and subfloor decay — remediation costs $10,000–$30,000. Proper waterproofing with bonded membrane systems (Schluter Kerdi, Wedi board, or Laticrete Hydro Ban) costs $1,500–$3,500 for a standard shower. These systems are fabric or foam panels bonded to the framing before tile is set, creating a continuous waterproof layer. Require your contractor to confirm which waterproofing system they use before signing any scope of work."
       },
       "permits": {
         "title": "Permits & Inspections",
@@ -122,7 +122,7 @@
       "skirted": {
         "title": "Skirted / Comfort-Height",
         "range": "$900 – $2,000",
-        "description": "Smooth-sided skirted one-piece toilet (Toto Aquia IV, Kohler Veil, or equivalent) with soft-close seat. The smooth trapway exterior hides the typical exposed plumbing curve for a modern look and easier cleaning. Preferred for master ensuites and updated powder rooms."
+        "description": "Smooth-sided skirted one-piece toilet (Toto Aquia IV, Kohler Veil, or equivalent) with soft-close seat. The smooth trapway exterior hides the typical exposed plumbing curve for a modern look and easier cleaning. Common in primary ensuites and updated powder rooms."
       },
       "wallHung": {
         "title": "Wall-Hung + In-Wall Tank",
@@ -134,7 +134,7 @@
     "vanityCost": {
       "title": "Vanity Renovation Cost in Vancouver",
       "subtitle": "From stock cabinet replacement to fully custom floating cabinetry",
-      "intro": "A vanity upgrade is the single highest-ROI cosmetic change in a bathroom — buyers and renters notice it immediately. Costs range from a straightforward stock swap to a fully custom millwork piece built to your exact dimensions.",
+      "intro": "A vanity upgrade is a visible cosmetic change in a bathroom that buyers and renters tend to notice. Costs range from a stock replacement to custom millwork built to exact dimensions.",
       "stock": {
         "title": "Stock Vanity Replacement",
         "range": "$500 – $1,500",
@@ -148,7 +148,7 @@
       "custom": {
         "title": "Custom Floating Vanity",
         "range": "$4,000 – $8,000+",
-        "description": "Millwork-grade cabinetry built to exact dimensions, wall-mounted with integrated plumbing chase concealed behind the cabinet body, custom stone or quartz countertop, integrated or undermount vessel sink, and drawer organizers. Standard scope for high-end master ensuite renovations in Metro Vancouver."
+        "description": "Millwork-grade cabinetry built to exact dimensions, wall-mounted with integrated plumbing chase concealed behind the cabinet body, custom stone or quartz countertop, integrated or undermount vessel sink, and drawer organizers. Standard scope for high-end primary ensuite renovations in Metro Vancouver."
       },
       "note": "Vanity installation includes supply and rough-in connection. Mirror, lighting, and hardware are quoted separately. See our dedicated guide for a full breakdown: "
     },
@@ -158,7 +158,7 @@
       "headerCity": "City",
       "headerProjects": "Projects",
       "headerRange": "Budget Range",
-      "footnote": "Cities not listed are still serviced — we just have not completed enough bathroom-only projects there to publish a meaningful range yet."
+      "footnote": "Cities not listed are also served; we have not yet completed enough bathroom-only projects there to publish a meaningful range."
     },
     "questions": {
       "title": "Questions to Ask Your Bathroom Renovation Contractor",
@@ -169,7 +169,7 @@
       },
       "q2": {
         "title": "What waterproofing system do you use?",
-        "description": "Reputable bathroom installs use a tested membrane (Schluter Kerdi, Laticrete Hydro Ban, or equivalent). If the contractor names a generic 'liquid waterproofing' or skips the question, walk away — water damage is the most expensive bathroom failure mode."
+        "description": "Bathroom installations should use a tested membrane system (Schluter Kerdi, Laticrete Hydro Ban or equivalent). If a contractor cannot name the system they use, treat that as a concern: water damage is the most costly bathroom failure."
       },
       "q3": {
         "title": "Are permits and inspections included?",
@@ -200,7 +200,7 @@
       "q3": "Can I convert my bathtub to a walk-in shower?",
       "a3": "Yes, tub-to-shower conversions are among the most popular bathroom renovation requests in Metro Vancouver. The cost ranges from $3,000–$8,000 for a standard shower base with glass enclosure. Converting to a curbless (zero-threshold) shower adds $2,000–$5,000 due to the custom waterproofing membrane, sloped subfloor, and linear drain required. The plumbing supply line typically doesn't need to move — only the drain changes. Most homeowners find the conversion worthwhile: curbless walk-in showers are preferred by buyers for both accessibility and modern aesthetics.",
       "q4": "What is a curbless shower and why is it more expensive?",
-      "a4": "A curbless (zero-threshold) shower has no step or raised lip at the entry — the bathroom floor flows seamlessly into the shower floor. This requires three things that a standard shower base doesn't: a precisely sloped concrete or plywood subfloor (so water drains to the linear or point drain without pooling), a full waterproofing membrane system (Schluter Kerdi, Wedi, or equivalent) extending well beyond the shower perimeter, and a recessed linear or square drain. These add $2,000–$5,000 over a standard shower base. The result is a shower that's accessible for aging-in-place, easy to clean, and consistently preferred by Metro Vancouver buyers in mid-range and high-end homes.",
+      "a4": "A curbless (zero-threshold) shower has no step or raised lip at the entry; the bathroom floor continues level into the shower. This requires three things that a standard shower base does not: a precisely sloped concrete or plywood subfloor (so water drains to the linear or point drain without pooling), a full waterproofing membrane system (Schluter Kerdi, Wedi, or equivalent) extending well beyond the shower perimeter, and a recessed linear or square drain. These add $2,000–$5,000 over a standard shower base. The result is a shower that suits aging in place, is easy to clean and is popular with buyers of mid-range and high-end homes in Metro Vancouver.",
       "q5": "Should I renovate multiple bathrooms at the same time?",
       "a5": "Yes — renovating two or more bathrooms simultaneously saves 10–20% per bathroom compared to separate projects, for a straightforward reason: the tile setter, plumber, and demo crew only mobilize once. Materials (tile, grout, cement board) are ordered in a single bulk purchase at a better price. For a two-bathroom home spending $25,000 on each bathroom sequentially, bundling both into one project typically saves $4,000–$8,000 total. The inconvenience of one larger disruption is also less than two separate multi-week disruptions spaced a year apart. We recommend multi-bathroom bundling for most Metro Vancouver homes renovating on a resale timeline.",
       "q6": "What is the average cost of a bathroom remodel in Vancouver?",

@@ -2,10 +2,10 @@
   "beforeAfterPage": {
     "hero": {
       "title": "Before & After Gallery",
-      "subtitle": "See the dramatic transformations from our renovation projects across Metro Vancouver. Real photos from real homes."
+      "subtitle": "Before and after photos from our renovation projects across Metro Vancouver, taken in clients' homes."
     },
     "stats": {
-      "transformations": "Transformations",
+      "transformations": "Before & After Sets",
       "projects": "Projects",
       "cities": "Cities Served"
     },
@@ -25,12 +25,12 @@
     "whySection": {
       "title": "Why We Share Before & After Photos",
       "transparency": {
-        "title": "Complete Transparency",
+        "title": "Transparency",
         "description": "We believe in showing you exactly what to expect. Our before and after photos are unedited, giving you an honest look at the quality of our work."
       },
       "quality": {
-        "title": "Proven Quality",
-        "description": "Every transformation speaks for itself. From outdated kitchens to modern masterpieces, our craftsmanship is evident in every detail."
+        "title": "Completed Work",
+        "description": "Each set shows the space before and after the work, from kitchen updates to full renovations."
       },
       "inspiration": {
         "title": "Design Inspiration",
@@ -50,11 +50,11 @@
       "q4": "What areas do you serve?",
       "a4": "We serve all of Metro Vancouver including Vancouver, Burnaby, Richmond, Surrey, Coquitlam, Port Coquitlam, Port Moody, North Vancouver, West Vancouver, Delta, Langley, and Maple Ridge.",
       "q5": "How do I get started with my renovation?",
-      "a5": "Simply contact us for a free consultation. We will visit your space, discuss your vision and budget, and provide a detailed quote. Our team handles everything from design to completion."
+      "a5": "Contact us to arrange a free consultation. We will visit the space, discuss your goals and budget, and provide a detailed quote. We manage the project from design through completion."
     },
     "cta": {
-      "heading": "Ready to Transform Your Space?",
-      "subtitle": "Contact us today for a free consultation and see what Reno Stars can do for your home."
+      "heading": "Planning a Renovation?",
+      "subtitle": "Contact us for a free consultation to discuss your project."
     },
     "pagination": {
       "label": "Gallery pagination",

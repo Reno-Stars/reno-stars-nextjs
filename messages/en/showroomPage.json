@@ -1,7 +1,7 @@
 {
   "showroomPage": {
     "heroTitle": "Visit Our Renovation Showroom",
-    "heroSubtitle": "See kitchen and bathroom materials in person — cabinets, countertops, tile, and flooring samples. Free consultations at our Richmond BC showroom.",
+    "heroSubtitle": "View kitchen and bathroom materials in person, including cabinets, countertops, tile and flooring samples, at our showroom in Richmond, BC. Consultations are free.",
     "addressTitle": "Location & Hours",
     "phoneTitle": "Phone",
     "emailTitle": "Email",
@@ -16,11 +16,11 @@
     "faq1q": "Do I need an appointment to visit the showroom?",
     "faq1a": "Walk-ins are welcome, but we recommend booking an appointment so our design team can dedicate time to discuss your project in detail.",
     "faq2q": "What can I see at the Reno Stars showroom?",
-    "faq2a": "Our showroom features material samples, cabinet displays, countertop options, tile selections, and design inspiration for kitchen, bathroom, and whole house renovations.",
+    "faq2a": "The showroom has material samples, cabinet displays, countertop options and tile selections for kitchen, bathroom and whole-house renovations.",
     "faq3q": "Is there parking available at the showroom?",
     "faq3a": "Yes, free parking is available directly in front of our showroom location in Richmond.",
     "faq4q": "Can I bring my renovation plans to the showroom?",
-    "faq4a": "Absolutely! Bring your floor plans, photos, or inspiration images. Our team can review them and provide professional recommendations during your visit.",
+    "faq4a": "Yes. Please bring floor plans, photos or reference images, and our team can review them with you during the visit.",
     "faq5q": "What renovation materials are on display at the showroom?",
     "faq5a": "The showroom displays kitchen cabinet samples in shaker, slab, and raised-panel styles; countertop slabs in quartz and laminate; and floor and wall tile in a range of formats and finishes. Comparing finishes side by side in person is far more useful than selecting from a catalogue or screen.",
     "faq6q": "How far in advance should I book a showroom appointment?",
@@ -29,7 +29,7 @@
     "faq7a": "Yes. Showroom consultations are completely free with no obligation. Our team will review your project, discuss material options, and provide a rough budget overview at no cost. Detailed written quotes are also free.",
     "faq8q": "Can I discuss multiple rooms in one showroom visit?",
     "faq8a": "Absolutely. If you bring floor plans or measurements for multiple rooms, our team can discuss scope and ballpark pricing for your kitchen, bathrooms, and other areas in a single consultation. Multi-room projects often benefit from combined planning.",
-    "appointmentPrefix": "Welcome to schedule a visit to our Renovation showroom",
-    "appointmentBold": "by appointment!"
+    "appointmentPrefix": "Showroom visits are available",
+    "appointmentBold": "by appointment."
   }
 }

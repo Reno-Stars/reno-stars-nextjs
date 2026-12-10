@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "شاهد معرض أعمالنا قبل التجديد وبعده →",
+    "designInspiration": "تصفّح أفكار التصميم →",
+    "processStepByStep": "تعرّف على مراحل التجديد خطوة بخطوة →",
+    "allGoogleReviews": "{rating} · شاهد جميع تقييمات Google ({count}) →",
+    "nearMe": "التجديد بالقرب مني →",
+    "planningGuides": {
+      "title": "أدلة مجانية لتخطيط التجديد",
+      "contractor": "كيف تختار المقاول",
+      "costs": "تكاليف التجديد 2026",
+      "timeline": "المدة الزمنية للتجديد",
+      "permits": "دليل التصاريح في كولومبيا البريطانية",
+      "financing": "تمويل التجديد",
+      "strata": "قواعد الستراتا في كولومبيا البريطانية"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "ar",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "查看裝修前後對比案例 →",
+    "designInspiration": "瀏覽設計靈感 →",
+    "processStepByStep": "逐步了解我們的裝修流程 →",
+    "allGoogleReviews": "{rating} · 查看全部 {count} 則 Google 評價 →",
+    "nearMe": "附近裝修服務 →",
+    "planningGuides": {
+      "title": "免費裝修規劃指南",
+      "contractor": "如何選擇裝修公司",
+      "costs": "2026 裝修費用",
+      "timeline": "裝修工期",
+      "permits": "BC 省施工許可指南",
+      "financing": "裝修貸款",
+      "strata": "Strata 裝修規定"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "zh-Hant",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

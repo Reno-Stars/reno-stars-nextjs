@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "Tingnan ang aming gallery ng bago at pagkatapos ng renovation →",
+    "designInspiration": "Mag-browse ng mga ideya sa disenyo →",
+    "processStepByStep": "Tingnan ang aming proseso ng renovation, hakbang-hakbang →",
+    "allGoogleReviews": "{rating} · Tingnan ang lahat ng {count} review sa Google →",
+    "nearMe": "Renovation na malapit sa akin →",
+    "planningGuides": {
+      "title": "Libreng Gabay sa Pagpaplano ng Renovation",
+      "contractor": "Paano Pumili ng Contractor",
+      "costs": "Gastos sa Renovation 2026",
+      "timeline": "Timeline ng Renovation",
+      "permits": "Gabay sa Permit sa BC",
+      "financing": "Pagpopondo ng Renovation",
+      "strata": "Mga Patakaran sa Strata sa BC"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "tl",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

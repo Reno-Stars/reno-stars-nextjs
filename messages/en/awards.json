@@ -4,15 +4,15 @@
     "hero": {
       "badge": "Recognition",
       "title": "Awards & Recognition",
-      "subtitle": "This is where we publish any award, certification or industry recognition Reno Stars receives — named issuer, year, and a link to the announcement, so you can check it for yourself."
+      "subtitle": "This page lists any award, certification or industry recognition Reno Stars receives, with the issuer, the year and a link to the announcement."
     },
     "empty": {
       "title": "Nothing listed here yet",
-      "body": "We have not published any awards on this page. We would rather leave it empty than fill it with badges you cannot verify. When there is something real to add, it will appear here with the organisation that issued it and the year they issued it."
+      "body": "No awards are listed at this time. Any recognition added here will include the issuing organisation and the year."
     },
     "criteria": {
       "title": "What will appear on this page",
-      "issuer": "The organisation that issued it, named exactly as it names itself.",
+      "issuer": "The organisation that issued it, named as it names itself.",
       "year": "The year it was issued — no evergreen badges without a date.",
       "link": "A link to the announcement or finalist list, wherever the issuer publishes one."
     },
@@ -39,7 +39,7 @@
       "announcement": "View announcement"
     },
     "cta": {
-      "heading": "Judge us on the work instead",
+      "heading": "Review our completed work",
       "subtitle": "Browse completed Metro Vancouver projects, or book a free in-home consultation and see how we quote."
     }
   }
