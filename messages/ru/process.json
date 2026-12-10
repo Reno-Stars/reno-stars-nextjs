@@ -25,23 +25,23 @@
       ],
       "tags": [
         {
-          "icon": "телефон",
+          "icon": "phone",
           "label": "Телефон"
         },
         {
-          "icon": "электронная почта",
+          "icon": "email",
           "label": "Электронная почта"
         },
         {
-          "icon": "WhatsApp",
+          "icon": "whatsapp",
           "label": "WhatsApp"
         },
         {
-          "icon": "Вичат",
+          "icon": "wechat",
           "label": "Вичат"
         },
         {
-          "icon": "SMS",
+          "icon": "sms",
           "label": "SMS"
         }
       ],
@@ -58,15 +58,15 @@
       ],
       "tags": [
         {
-          "icon": "правитель",
+          "icon": "ruler",
           "label": "Точное измерение"
         },
         {
-          "icon": "цитировать",
+          "icon": "quote",
           "label": "Прозрачное ценообразование"
         },
         {
-          "icon": "сайт",
+          "icon": "site",
           "label": "Проектное предложение"
         }
       ],
@@ -86,15 +86,15 @@
       ],
       "tags": [
         {
-          "icon": "договор",
+          "icon": "contract",
           "label": "Договор"
         },
         {
-          "icon": "встреча",
+          "icon": "meeting",
           "label": "Консультация"
         },
         {
-          "icon": "команда",
+          "icon": "team",
           "label": "Команда проекта"
         }
       ],
@@ -113,15 +113,15 @@
       ],
       "tags": [
         {
-          "icon": "управление",
+          "icon": "management",
           "label": "Единое управление"
         },
         {
-          "icon": "прогресс",
+          "icon": "progress",
           "label": "Отслеживание прогресса"
         },
         {
-          "icon": "ответ",
+          "icon": "response",
           "label": "Быстрый ответ"
         }
       ],
@@ -137,15 +137,15 @@
       ],
       "tags": [
         {
-          "icon": "инспекция",
+          "icon": "inspection",
           "label": "Строгий контроль"
         },
         {
-          "icon": "гарантия",
+          "icon": "warranty",
           "label": "Гарантийное обслуживание"
         },
         {
-          "icon": "поддерживать",
+          "icon": "support",
           "label": "Постоянная поддержка"
         }
       ],

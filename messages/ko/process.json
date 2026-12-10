@@ -25,23 +25,23 @@
       ],
       "tags": [
         {
-          "icon": "핸드폰",
+          "icon": "phone",
           "label": "핸드폰"
         },
         {
-          "icon": "이메일",
+          "icon": "email",
           "label": "이메일"
         },
         {
-          "icon": "왓츠앱",
+          "icon": "whatsapp",
           "label": "왓츠앱"
         },
         {
-          "icon": "위챗",
+          "icon": "wechat",
           "label": "위챗"
         },
         {
-          "icon": "SMS",
+          "icon": "sms",
           "label": "SMS"
         }
       ],
@@ -58,15 +58,15 @@
       ],
       "tags": [
         {
-          "icon": "자",
+          "icon": "ruler",
           "label": "정밀한 측정"
         },
         {
-          "icon": "인용하다",
+          "icon": "quote",
           "label": "투명한 가격"
         },
         {
-          "icon": "대지",
+          "icon": "site",
           "label": "디자인 제안"
         }
       ],
@@ -86,15 +86,15 @@
       ],
       "tags": [
         {
-          "icon": "계약",
+          "icon": "contract",
           "label": "계약"
         },
         {
-          "icon": "회의",
+          "icon": "meeting",
           "label": "상의"
         },
         {
-          "icon": "팀",
+          "icon": "team",
           "label": "프로젝트 팀"
         }
       ],
@@ -113,15 +113,15 @@
       ],
       "tags": [
         {
-          "icon": "관리",
+          "icon": "management",
           "label": "통합관리"
         },
         {
-          "icon": "진전",
+          "icon": "progress",
           "label": "진행 상황 추적"
         },
         {
-          "icon": "응답",
+          "icon": "response",
           "label": "빠른 응답"
         }
       ],
@@ -137,24 +137,24 @@
       ],
       "tags": [
         {
-          "icon": "점검",
+          "icon": "inspection",
           "label": "엄격한 검사"
         },
         {
-          "icon": "보증",
+          "icon": "warranty",
           "label": "보증 서비스"
         },
         {
-          "icon": "지원하다",
+          "icon": "support",
           "label": "지속적인 지원"
         }
       ],
       "faqAnswer": "우리는 귀하와 함께 최종 점검을 실시하여 모든 작업이 귀하의 기대에 부합하는지 확인한 후 새 집을 넘겨드립니다. 보증기간 동안 지속적인 유지보수 지원을 제공합니다."
     },
-    "tagline": "혁신을 실제로 달성 가능하게 만들기",
+    "tagline": "리노베이션을 실제로 달성 가능하게 만들기",
     "whyMatters": {
       "title": "이것이 중요한 이유",
-      "description": "Reno Stars의 구조화된 혁신 작업 흐름은 고객이 모든 단계에서 무엇을 기대하는지 알 수 있도록 도와줍니다. 우리의 명확한 5단계 프로세스는 첫 접촉부터 최종 인계까지 원활하고 스트레스 없는 리노베이션 경험을 보장합니다."
+      "description": "Reno Stars의 구조화된 리노베이션 작업 흐름은 고객이 모든 단계에서 무엇을 기대하는지 알 수 있도록 도와줍니다. 우리의 명확한 5단계 프로세스는 첫 접촉부터 최종 인계까지 원활하고 스트레스 없는 리노베이션 경험을 보장합니다."
     },
     "footer": {
       "tagline": "단순함 · 걱정 없음 · 안전함 · 보장됨",
