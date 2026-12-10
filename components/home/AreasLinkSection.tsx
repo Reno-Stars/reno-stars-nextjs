@@ -42,8 +42,10 @@ interface AreasLinkSectionProps {
 }
 
 export default async function AreasLinkSection({ locale }: AreasLinkSectionProps) {
-  const [t, areas] = await Promise.all([
+  const [t, tCta, tLinks, areas] = await Promise.all([
     getTranslations({ locale, namespace: 'areas' }),
+    getTranslations({ locale, namespace: 'cta' }),
+    getTranslations({ locale, namespace: 'homeLinks' }),
     getServiceAreasFromDb(),
   ]);
 
@@ -100,7 +102,7 @@ export default async function AreasLinkSection({ locale }: AreasLinkSectionProps
             className="font-semibold underline hover:no-underline"
             style={{ color: GOLD }}
           >
-            See all service areas →
+            {tCta('serviceAreasTagline')}
           </Link>
           <span aria-hidden="true" className="hidden sm:inline" style={{ color: TEXT_MUTED }}>·</span>
           <Link
@@ -108,7 +110,7 @@ export default async function AreasLinkSection({ locale }: AreasLinkSectionProps
             className="font-semibold underline hover:no-underline"
             style={{ color: GOLD }}
           >
-            Renovation near me →
+            {tLinks('nearMe')}
           </Link>
         </p>
       </div>

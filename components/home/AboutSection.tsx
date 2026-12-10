@@ -8,6 +8,7 @@ interface AboutSectionProps {
   translations: {
     title: string;
     subtitle: string;
+    learnMoreLink: string;
   };
 }
 
@@ -50,7 +51,7 @@ export default function AboutSection({ items, translations: t }: AboutSectionPro
             className="font-semibold underline hover:no-underline"
             style={{ color: GOLD }}
           >
-            Learn more about Reno Stars →
+            {t.learnMoreLink}
           </Link>
         </p>
       </div>

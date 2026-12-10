@@ -26,6 +26,7 @@ export const namespaces = [
   // (see i18n/request.ts + i18n/guideSections.ts) — kept out of this flat list.
   'hero',
   'homeFaq',
+  'homeLinks',
   'homePartners',
   'label',
   'lang',

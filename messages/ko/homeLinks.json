@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "리노베이션 전후 갤러리 보기 →",
+    "designInspiration": "디자인 아이디어 둘러보기 →",
+    "processStepByStep": "리노베이션 진행 절차 자세히 보기 →",
+    "allGoogleReviews": "{rating} · Google 리뷰 {count}개 모두 보기 →",
+    "nearMe": "내 주변 리노베이션 →",
+    "planningGuides": {
+      "title": "무료 리노베이션 계획 가이드",
+      "contractor": "시공업체 선택 방법",
+      "costs": "2026 리노베이션 비용",
+      "timeline": "리노베이션 공사 기간",
+      "permits": "BC주 건축 허가 가이드",
+      "financing": "리노베이션 자금 조달",
+      "strata": "BC주 스트라타 규정"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "ko",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

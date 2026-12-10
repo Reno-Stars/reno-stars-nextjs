@@ -64,11 +64,11 @@ interface HomePageProps {
       realEstateTitle: string;
       realEstateDesc: string;
     };
-    testimonials: { title: string; subtitle: string };
-    gallery: { title: string; subtitle: string; projectsLink: string };
-    services: { title: string; subtitle: string };
+    testimonials: { title: string; subtitle: string; allReviewsLink: string };
+    gallery: { title: string; subtitle: string; projectsLink: string; beforeAfterLink: string; designLink: string };
+    services: { title: string; subtitle: string; processLink: string };
     stats: { srTitle: string };
-    about: { title: string; subtitle: string };
+    about: { title: string; subtitle: string; learnMoreLink: string };
     trustBadges: { srTitle: string };
     partners: { title: string; subtitle: string; srTitle: string };
     faq: { title: string; subtitle: string };

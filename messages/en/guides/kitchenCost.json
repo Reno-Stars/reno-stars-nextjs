@@ -2,7 +2,7 @@
   "kitchenCost": {
     "breadcrumb": "Kitchen Renovation Cost",
     "hero": {
-      "title": "Average Kitchen Renovation Cost in Vancouver BC (2026)",
+      "title": "Average Kitchen Renovation Cost in Vancouver, BC (2026)",
       "subtitle": "The average kitchen renovation cost in Vancouver ranges from $25,000 to $72,000+, with most mid-range renovations landing around $28,000–$38,000. These are real prices from actual Reno Stars kitchen projects across Greater Vancouver — not industry estimates or national averages. Below you will find a complete breakdown by tier, cost factor, permit requirements, and a full renovation timeline to help you plan your budget."
     },
     "stats": {
@@ -83,7 +83,7 @@
       "phase5": {
         "label": "Final Phase",
         "title": "Inspections, Punch-List & Handover",
-        "description": "Final plumbing and electrical inspections are scheduled after all connections are made. Your contractor walks the kitchen with you on a punch-list inspection — outstanding touch-ups such as grout haze, paint edges, hardware alignment, or appliance commissioning are documented and addressed before final payment is released. Once all items are signed off, the contractor closes the permit file with the municipality and provides lien-holdback documentation per BC's Builder Lien Act."
+        "description": "Final plumbing and electrical inspections are scheduled after all connections are made. Your contractor walks the kitchen with you on a punch-list inspection — outstanding touch-ups such as grout haze, paint edges, hardware alignment, or appliance commissioning are documented and addressed before final payment is released. Once all items are signed off, the contractor closes the permit file with the municipality and provides lien-holdback documentation under the BC Builders Lien Act."
       }
     },
     "process": {
@@ -112,12 +112,12 @@
       "step5": {
         "label": "Step 5",
         "title": "Cabinet, Countertop & Finish Installation",
-        "description": "Cabinets are installed and levelled, followed by countertop templating and fabrication. Once countertops are in, backsplash tile, flooring, appliances, pot-lights, paint, and hardware are installed to bring the kitchen to its finished state. This phase transforms the space from a bare shell into a functioning kitchen."
+        "description": "Cabinets are installed and levelled, followed by countertop templating and fabrication. Once countertops are in, backsplash tile, flooring, appliances, pot-lights, paint, and hardware are installed to bring the kitchen to its finished state."
       },
       "step6": {
         "label": "Step 6",
         "title": "Final Inspection & Handover",
-        "description": "Trade inspections are scheduled and the permit file is closed with the municipality. A final walkthrough captures any outstanding punch-list items. Upon completion you receive warranty documentation, lien-holdback paperwork per BC's Builder Lien Act, and care instructions for your new countertops, cabinets, and tile grout."
+        "description": "Trade inspections are scheduled and the permit file is closed with the municipality. A final walkthrough captures any outstanding punch-list items. Upon completion you receive warranty documentation, lien-holdback paperwork under the BC Builders Lien Act, and care instructions for your new countertops, cabinets, and tile grout."
       }
     },
     "realProjects": {
@@ -144,7 +144,7 @@
       }
     },
     "cta": {
-      "heading": "Get Your Free Kitchen Renovation Quote",
+      "heading": "Request Your Free Kitchen Renovation Quote",
       "subtitle": "Tell us about your project and receive a detailed estimate within 48 hours, no obligation."
     },
     "faq": {

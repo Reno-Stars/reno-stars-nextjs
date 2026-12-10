@@ -5,7 +5,7 @@
     "servingIn": "{city} ਵਿੱਚ ਘਰ ਦੀਆਂ ਰੈਨੋਵੇਸ਼ਨਾਂ",
     "cityDescription": "{city} ਵਿੱਚ ਪੇਸ਼ੇਵਰ ਰੈਨੋਵੇਸ਼ਨ ਸੇਵਾਵਾਂ ਉਪਲਬਧ ਹਨ। ਮੁਫ਼ਤ ਸਲਾਹ-ਮਸ਼ਵਰੇ ਲਈ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
     "viewProjects": "{city} ਪ੍ਰੋਜੈਕਟ ਦੇਖੋ",
-    "requestQuote": "ਅੰਦਾਜ਼ਾ ਮੰਗੋ",
+    "requestQuote": "ਕੋਟੇਸ਼ਨ ਮੰਗੋ",
     "whyChooseArea": "ਸਾਡੀ {area} ਸੇਵਾ ਨੂੰ ਕਿਉਂ ਚੁਣੋ",
     "areaProjects": "{area} ਪ੍ਰੋਜੈਕਟ",
     "readyToStartIn": "{area} ਵਿੱਚ ਆਪਣਾ {service} ਪ੍ਰੋਜੈਕਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ?",
@@ -33,7 +33,7 @@
     "trustStripPrefix": "ਵੈਨਕੂਵਰ ਵਿੱਚ ਸਿਖਰ ਦਾ ਦਰਜਾ ਪ੍ਰਾਪਤ {service}",
     "trustStripReviews": "{count} Google ਸਮੀਖਿਆਵਾਂ ਤੋਂ {rating}★",
     "linkSectionTitle": "ਮੈਟਰੋ ਵੈਨਕੂਵਰ ਵਿੱਚ ਸੇਵਾ ਖੇਤਰ",
-    "linkSectionSubtitle": "ਨਵੀਨੀਕਰਨ ਪ੍ਰੋਜੈਕਟਾਂ, ਆਂਢ-ਗੁਆਂਢ ਵੇਰਵਿਆਂ ਅਤੇ ਮੁਫਤ ਸਥਾਨਕ ਕੋਟ ਲਈ ਆਪਣੇ ਸ਼ਹਿਰ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।",
+    "linkSectionSubtitle": "ਨਵੀਨੀਕਰਨ ਪ੍ਰੋਜੈਕਟਾਂ, ਆਂਢ-ਗੁਆਂਢ ਵੇਰਵਿਆਂ ਅਤੇ ਮੁਫਤ ਸਥਾਨਕ ਕੋਟੇਸ਼ਨ ਲਈ ਆਪਣੇ ਸ਼ਹਿਰ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।",
     "renovationServicesIn": "{city} ਵਿੱਚ ਰੈਨੋਵੇਸ਼ਨ ਸੇਵਾਵਾਂ",
     "renovationServicesInSubtitle": "{city} ਵਿੱਚ ਅਸੀਂ ਜੋ ਹਰ ਰੈਨੋਵੇਸ਼ਨ ਸੇਵਾ ਪੇਸ਼ ਕਰਦੇ ਹਾਂ, ਉਸ ਬਾਰੇ ਜਾਣੋ।"
   }

@@ -3,7 +3,7 @@
     "breadcrumb": "Vancouver Renovation Permits",
     "hero": {
       "title": "Vancouver Renovation Permits: What Requires a Permit in Metro Vancouver (2026)",
-      "description": "Do you need a building permit for your renovation in Vancouver, Burnaby, Richmond, or Surrey? This guide covers BC building permit requirements, which renovations need provincial vs municipal approval, how to apply, typical timelines and fees, and the most common renovation projects that require permits — plus what happens if you skip the permit process."
+      "description": "Which renovations require a building permit in Vancouver, Burnaby, Richmond and Surrey: BC requirements, how to apply, typical timelines and fees, common projects that need permits, and the consequences of unpermitted work."
     },
     "stats": {
       "buildingPermit": "Building Permit",
@@ -112,7 +112,7 @@
       },
       "step6": {
         "title": "Final Inspection and Occupancy",
-        "description": "After completing all work, the municipality conducts a final inspection and issues an occupancy certificate (for suite creation, a separate occupancy permit is required). For secondary suites, this is what makes the suite legal. Keep all permit records — you need them when selling the home, applying for rental licenses, or refinancing."
+        "description": "After completing all work, the municipality conducts a final inspection and issues occupancy approval. For a secondary suite, this approval is what makes the suite legal. Keep all permit records; they are needed when selling, applying for a rental licence or refinancing."
       }
     },
     "costs": {
@@ -152,7 +152,7 @@
           "description": "The municipality can issue an order to stop work or to undo completed work — including removing additions, filling in basements, or closing off rooms — at the owner's expense."
         },
         {
-          "title": "Cannot Sell the Property",
+          "title": "Complications When Selling",
           "description": "Unpermitted work must be disclosed on property disclosure statements. Many buyers' home inspectors flag unpermitted work, leading to sale renegotiation or collapse. Lenders will not finance properties with major unpermitted structural work."
         },
         {
@@ -173,7 +173,7 @@
       "title": "Money-Saving Tips for the Permit Process",
       "tip1": {
         "title": "Use Pre-Application Consultations",
-        "description": "Most Metro Vancouver municipalities offer free or low-cost pre-consultation appointments for complex projects. Spending 30 minutes with a building inspector before submitting saves weeks of revision cycles on your application and prevents permit rejections that cost time and money."
+        "description": "Most Metro Vancouver municipalities offer free or low-cost pre-consultation appointments for complex projects. A 30-minute meeting with municipal permit staff before you submit can reduce revision cycles and the risk of a rejected application."
       },
       "tip2": {
         "title": "Ask About Fast-Track Processing",
@@ -196,7 +196,7 @@
       "allGuides": "All Cost Guides"
     },
     "cta": {
-      "heading": "Need Help Navigating the Permit Process?",
+      "heading": "Permit Applications for Your Renovation",
       "subtitle": "Reno Stars manages permit applications as part of our full-service renovation process. Tell us about your project for a free consultation."
     },
     "faq": {
@@ -206,7 +206,7 @@
       "a2": "Permit processing times vary by municipality and project complexity. In Vancouver, straightforward residential renovation permits take 2–4 weeks; suite creation or structural projects take 4–8 weeks. Burnaby and Coquitlam typically process in 2–3 weeks for standard residential permits. Surrey has the fastest processing for standard projects: 1–2 weeks with their online portal. Heritage or development permit applications add 4–8 weeks to any project in Vancouver or Burnaby. Always factor permit timelines into your construction schedule before signing contractor agreements.",
       "q3": "How much does a building permit cost in Metro Vancouver?",
       "a3": "Building permit fees are typically charged as a percentage of declared construction value: Vancouver charges 1% (minimum $200), Burnaby charges $200 flat plus $10 per $1,000 over $10,000, Richmond charges $200 flat plus $8 per $1,000, and Surrey charges $150 flat plus $7 per $1,000. A $100,000 renovation therefore costs approximately $1,000 in building permit fees in Vancouver, or $790 in Surrey. Plumbing and electrical permits add $100–$400 each. Always check your specific municipality's fee schedule as it updates annually.",
-      "q4": "What happens if I do reno work without a permit in BC?",
+      "q4": "What happens if renovation work is done without a permit in BC?",
       "a4": "Unpermitted work in BC can result in stop-work orders, fines of $500–$10,000 per day (Vancouver has the highest fines in Metro Vancouver), forced removal or reversal of the unpermitted work, inability to sell the property without disclosing the unpermitted work, denial of insurance claims for any damage related to the unpermitted work, and inability to legally rent any unauthorized suite. The risk is particularly high for basement suites: without a permit and occupancy certificate, the suite cannot be rented legally, and the municipality can issue orders to stop tenancy.",
       "q5": "Can I get a permit after the work is done (retrospective permit)?",
       "a5": "Some municipalities will issue a retrospective permit if the completed work meets code and was done in accordance with permit requirements. However, retrospective permits require the same drawings, engineering, and inspections as standard permits — and any work that doesn't meet code must be corrected before approval. The retrospective permit process is more expensive, takes longer, and is not guaranteed. In Vancouver, retrospective permits for suite work are particularly scrutinized. The better approach is always to obtain the permit before starting work.",

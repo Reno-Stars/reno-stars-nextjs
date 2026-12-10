@@ -230,20 +230,26 @@ export default async function Page({ params }: PageProps) {
     testimonials: {
       title: t("section.whatOurClientsSay"),
       subtitle: t("section.testimonialsSubtitle"),
+      // Template: TestimonialsSection substitutes the live rating and count.
+      allReviewsLink: t("homeLinks.allGoogleReviews", { rating: "{rating}", count: "{count}" }),
     },
     gallery: {
       title: t("section.ourPortfolio"),
       subtitle: t("section.gallerySubtitle2"),
       projectsLink: t("nav.projects"),
+      beforeAfterLink: t("homeLinks.beforeAfterGallery"),
+      designLink: t("homeLinks.designInspiration"),
     },
     services: {
       title: t("section.ourServices"),
       subtitle: t("section.servicesSubtitle"),
+      processLink: t("homeLinks.processStepByStep"),
     },
     stats: { srTitle: t("stats.srStats") },
     about: {
       title: t("section.aboutUs"),
       subtitle: t("section.aboutSubtitle"),
+      learnMoreLink: t("cta.aboutTagline"),
     },
     trustBadges: { srTitle: t("stats.srTrustBadges") },
     partners: {

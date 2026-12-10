@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "查看装修前后对比案例 →",
+    "designInspiration": "浏览设计灵感 →",
+    "processStepByStep": "逐步了解我们的装修流程 →",
+    "allGoogleReviews": "{rating} · 查看全部 {count} 条 Google 评价 →",
+    "nearMe": "附近装修服务 →",
+    "planningGuides": {
+      "title": "免费装修规划指南",
+      "contractor": "如何选择装修公司",
+      "costs": "2026 装修费用",
+      "timeline": "装修工期",
+      "permits": "BC 省施工许可指南",
+      "financing": "装修贷款",
+      "strata": "Strata 装修规定"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "zh",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

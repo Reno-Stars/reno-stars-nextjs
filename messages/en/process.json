@@ -1,25 +1,25 @@
 {
   "process": {
     "hero": {
-      "title": "Renovation Service Workflow: 5 Steps",
+      "title": "Our Renovation Process: 5 Steps",
       "subtitle": "From consultation to completion",
       "googleReviews": "Google Reviews",
       "stepLabel": "STEP {stepNum}"
     },
     "downloadPoster": "Download PNG",
     "downloadPdf": "Download PDF",
-    "downloadSuccess": "Downloaded!",
-    "downloadError": "Failed",
+    "downloadSuccess": "Downloaded",
+    "downloadError": "Download failed",
     "downloadPosterHint": "Click to download PNG",
     "downloadPdfHint": "Click to download PDF",
     "step1": {
       "title": "Initial Consultation",
       "subtitle": "Discovery",
       "points": [
-        "Initial contact via phone, email, Whatsapp, WeChat, or SMS",
+        "Initial contact by phone, email, WhatsApp, WeChat or SMS",
         "Confirm renovation areas: kitchen, living room, bathroom, or whole house",
-        "Style preference confirmation",
-        "Material budget and positioning",
+        "Confirm style preferences",
+        "Discuss material budget and finish level",
         "Understand renovation needs and expectations",
         "Obtain floor plans and site photos (if available)"
       ],
@@ -48,13 +48,13 @@
       "faqAnswer": "We begin with an initial consultation where you can reach us by phone, email, WhatsApp, WeChat, or SMS. We'll discuss your renovation needs, style preferences, budget, and gather any existing floor plans or photos."
     },
     "step2": {
-      "title": "Tailored Assessment & Quote",
-      "subtitle": "On-Site Measurement (if needed) & Transparent Pricing",
+      "title": "Assessment & Quote",
+      "subtitle": "On-Site Measurement (Where Needed) & Itemized Pricing",
       "points": [
         "Professional on-site measurement for precise dimensions (if needed)",
         "A comprehensive design proposal illustrating your future space",
         "Clearly defined scope of work, project timeline, permit requirements, and material specifications",
-        "A clear and transparent quotation aligned with the proposed design and scope, ensuring full clarity and predictability throughout the process"
+        "An itemized quotation based on the agreed design and scope"
       ],
       "tags": [
         {
@@ -70,14 +70,14 @@
           "label": "Design Proposal"
         }
       ],
-      "faqAnswer": "We provide professional on-site measurement when needed and create a comprehensive design proposal for your space. You'll receive a clearly defined scope of work with timeline, permit requirements, and a transparent quotation aligned with the proposed design."
+      "faqAnswer": "Where needed, we measure on site and prepare a design proposal. You receive a defined scope of work with a timeline, permit requirements and an itemized quotation based on the proposed design."
     },
     "step3": {
       "title": "Confirmation & Contract",
       "subtitle": "Finalizing Details & Project Initiation",
       "points": [
-        "Invite clients to showroom for in-person consultation",
-        "Address questions and optimize design details",
+        "Invite you to the showroom for an in-person consultation",
+        "Answer questions and refine design details",
         "Confirm design proposal and material samples",
         "Finalize the payment schedule and assist with delivery scheduling",
         "Sign construction contract and collect deposit",
@@ -102,14 +102,14 @@
     },
     "step4": {
       "title": "Execution & Management",
-      "subtitle": "Fully Coordinated & Easy Communication",
+      "subtitle": "Coordinated Management & Clear Communication",
       "points": [
-        "A unified project team managing all aspects of your project",
+        "One project team manages the work",
         "No direct interaction with workers needed",
-        "Coordinated construction progress to ensure efficiency and consistency",
+        "Coordinated scheduling of trades",
         "Assistance with delivery scheduling and on-site coordination",
-        "Consistent quality control throughout the entire construction process",
-        "Fast response and efficient resolution of any issues"
+        "Quality checks at each stage of construction",
+        "Prompt response to issues on site"
       ],
       "tags": [
         {
@@ -122,23 +122,23 @@
         },
         {
           "icon": "response",
-          "label": "Quick Response"
+          "label": "Prompt Response"
         }
       ],
-      "faqAnswer": "A unified project team manages all aspects of your project. You won't need to interact with workers directly. We coordinate construction progress, delivery scheduling, and maintain consistent quality control throughout. Any issues are resolved quickly and efficiently."
+      "faqAnswer": "One project team manages the work, so you do not need to coordinate the trades directly. We schedule the trades and deliveries, carry out quality checks throughout, and address issues promptly."
     },
     "step5": {
       "title": "Walkthrough & Aftercare",
-      "subtitle": "Final Checks & Lasting Support",
+      "subtitle": "Final Inspection & After-Sales Support",
       "points": [
-        "Final walkthrough to confirm all work meets expectations",
-        "New home handover",
+        "Final walkthrough to review the completed work with you",
+        "Project handover",
         "Ongoing support for maintenance during warranty period"
       ],
       "tags": [
         {
           "icon": "inspection",
-          "label": "Strict Inspection"
+          "label": "Final Inspection"
         },
         {
           "icon": "warranty",
@@ -151,10 +151,10 @@
       ],
       "faqAnswer": "We conduct a final walkthrough with you to confirm all work meets your expectations, then hand over your new home. We provide ongoing support for maintenance during the warranty period."
     },
-    "tagline": "Making renovation truly achievable",
+    "tagline": "A clear, managed renovation process",
     "whyMatters": {
       "title": "Why This Matters",
-      "description": "Reno Stars' structured renovation workflow helps customers know what to expect at every stage. Our clear 5-step process ensures a smooth, stress-free renovation experience from first contact to final handover."
+      "description": "Our 5-step process sets out what happens at each stage, from first contact to final handover."
     },
     "footer": {
       "tagline": "Simple · Worry-Free · Safe · Guaranteed",
@@ -162,7 +162,7 @@
       "yearsIndustry": "Years Industry Experience",
       "googleRating": "Google",
       "warrantyService": "Warranty Service",
-      "scanLinktree": "Scan to connect with us",
+      "scanLinktree": "Scan to contact us",
       "website": "reno-stars.com"
     }
   }

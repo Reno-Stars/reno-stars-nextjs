@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "Ver nuestra galería de antes y después →",
+    "designInspiration": "Explorar ideas de diseño →",
+    "processStepByStep": "Ver nuestro proceso de renovación paso a paso →",
+    "allGoogleReviews": "{rating} · Ver las {count} reseñas de Google →",
+    "nearMe": "Renovaciones cerca de mí →",
+    "planningGuides": {
+      "title": "Guías gratuitas para planificar su renovación",
+      "contractor": "Cómo elegir un contratista",
+      "costs": "Costos de renovación 2026",
+      "timeline": "Plazos de una renovación",
+      "permits": "Guía de permisos en BC",
+      "financing": "Financiamiento de renovaciones",
+      "strata": "Normas de strata en BC"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "es",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

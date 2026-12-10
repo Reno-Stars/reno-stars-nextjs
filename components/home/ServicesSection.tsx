@@ -10,6 +10,7 @@ interface ServicesSectionProps {
   translations: {
     title: string;
     subtitle: string;
+    processLink: string;
   };
 }
 
@@ -63,7 +64,7 @@ export default function ServicesSection({ services, locale, translations: t }: S
             className="font-semibold underline hover:no-underline"
             style={{ color: GOLD }}
           >
-            See our renovation process step-by-step →
+            {t.processLink}
           </Link>
         </p>
       </div>

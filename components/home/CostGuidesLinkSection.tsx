@@ -43,7 +43,10 @@ const COST_GUIDE_SLUGS = [
 ] as const;
 
 export default async function CostGuidesLinkSection({ locale }: { locale: Locale }) {
-  const t = await getTranslations({ locale, namespace: 'costGuidesSection' });
+  const [t, tGuides] = await Promise.all([
+    getTranslations({ locale, namespace: 'costGuidesSection' }),
+    getTranslations({ locale, namespace: 'homeLinks.planningGuides' }),
+  ]);
   return (
     <section className="py-14 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: SURFACE_ALT }}>
       <div className="max-w-6xl mx-auto">
@@ -78,28 +81,28 @@ export default async function CostGuidesLinkSection({ locale }: { locale: Locale
         {/* 2026-06-26: Planning guide pills on the home page. The home page is
             the highest-equity page on the site — linking to the 6 key planning
             guide blog posts from here passes maximum PageRank to those posts.
-            English-only inline strings (consistent with other EN-only inline
-            patterns in this component pre-i18n-backfill). */}
+            Labels come from homeLinks.planningGuides (site-polish A-4); they
+            were English-only inline strings before. */}
         <div className="mt-8 pt-6 border-t" style={{ borderColor: `${NAVY}10` }}>
           <p className="text-xs font-bold uppercase tracking-wider text-center mb-4" style={{ color: TEXT_MID }}>
-            Free Renovation Planning Guides
+            {tGuides('title')}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {([
-              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: 'How to Choose a Contractor' },
-              { href: '/guides/whole-house-renovation-cost-vancouver', label: 'Renovation Costs 2026' },
-              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: 'Renovation Timeline' },
-              { href: '/blog/renovation-permits-bc-guide', label: 'BC Permits Guide' },
-              { href: '/blog/renovation-financing-vancouver-heloc', label: 'Renovation Financing' },
-              { href: '/blog/strata-renovation-rules-vancouver', label: 'Strata Rules BC' },
-            ] as const).map(({ href, label }) => (
+              { href: '/blog/how-to-choose-renovation-contractor-vancouver', labelKey: 'contractor' },
+              { href: '/guides/whole-house-renovation-cost-vancouver', labelKey: 'costs' },
+              { href: '/blog/renovation-timeline-how-long-does-each-project-take', labelKey: 'timeline' },
+              { href: '/blog/renovation-permits-bc-guide', labelKey: 'permits' },
+              { href: '/blog/renovation-financing-vancouver-heloc', labelKey: 'financing' },
+              { href: '/blog/strata-renovation-rules-vancouver', labelKey: 'strata' },
+            ] as const).map(({ href, labelKey }) => (
               <Link
                 key={href}
                 href={href}
                 className="px-3 py-1.5 rounded-full text-xs font-semibold transition-opacity hover:opacity-80"
                 style={{ backgroundColor: GOLD_PALE, color: NAVY }}
               >
-                {label}
+                {tGuides(labelKey)}
               </Link>
             ))}
           </div>

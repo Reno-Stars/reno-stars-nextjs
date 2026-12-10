@@ -19,12 +19,12 @@
       "description": "Real {tier} renovation projects across Metro Vancouver — actual costs, before/after photos and timelines. Filter by kitchen, bathroom or basement."
     },
     "contact": {
-      "title": "Contact Reno Stars — Free Quote | Vancouver 778-960-7999",
-      "description": "Book a free renovation quote with Reno Stars — kitchen, bathroom, basement & whole-house across Metro Vancouver. Call 778-960-7999 or request online."
+      "title": "Contact Reno Stars | Free Quote | Vancouver 778-960-7999",
+      "description": "Request a free renovation quote from Reno Stars for kitchen, bathroom, basement and whole-house renovations across Metro Vancouver. Call 778-960-7999 or contact us online."
     },
     "blog": {
       "title": "Renovation Tips & Cost Guides | Vancouver | Reno Stars Blog",
-      "description": "Expert renovation tips, design trends, and practical ideas for your Vancouver home improvement project. Read case studies and before-and-after transformations."
+      "description": "Renovation planning articles, project case studies and before and after photos for Vancouver homeowners."
     },
     "benefits": {
       "title": "Why Choose Reno Stars | Five-Star Reviews, $5M Insured",
@@ -36,7 +36,7 @@
     },
     "projectCategory": {
       "title": "{category} Projects | Reno Stars Vancouver",
-      "description": "Explore our {category} renovation projects across Vancouver and the Lower Mainland. View before-and-after photos and design inspiration."
+      "description": "Our {category} renovation projects across Vancouver and the Lower Mainland, with before and after photos."
     },
     "projectDetail": {
       "titleWithLocation": "{title} in {city} | Reno Stars"
@@ -52,19 +52,19 @@
     },
     "area": {
       "title": "{area} Renovation Contractor | Reno Stars",
-      "description": "Professional renovation services in {area}. Kitchen, bathroom, and whole house renovations. Contact us for a free quote."
+      "description": "Renovation services in {area}: kitchen, bathroom and whole-house renovations. Contact us for a free quote."
     },
     "thankYou": {
       "title": "Thank You | Reno Stars",
-      "description": "Your message has been received. We will get back to you shortly."
+      "description": "Your message has been received. We will be in touch shortly."
     },
     "process": {
-      "title": "Renovation Workflow: 5 Steps | Reno Stars Vancouver",
-      "description": "Learn about our streamlined 5-step renovation workflow. From initial consultation to project handover, we make your renovation journey simple and worry-free."
+      "title": "Our 5-Step Renovation Process | Reno Stars Vancouver",
+      "description": "Our 5-step renovation process, from initial consultation to project handover."
     },
     "showroom": {
       "title": "Renovation Showroom Richmond BC | Free Quote | Reno Stars",
-      "description": "Visit our Richmond BC showroom: see kitchen & bathroom displays, touch real materials, get a free quote. Open by appointment — call 778-960-7999 to book."
+      "description": "Visit our showroom in Richmond, BC to view kitchen and bathroom displays and material samples. By appointment; call 778-960-7999 to book."
     },
     "guides": {
       "description": "Renovation costs per sq ft Vancouver 2026: $150–$400. Kitchen $15K–$72K, basement $30K–$120K+, bathroom $10K–$60K+. Real projects, free estimate.",
@@ -111,12 +111,12 @@
       "description": "Meet the team behind 900+ Metro Vancouver renovations. 20+ years experience, $5M insured, WCB covered, Google five-star reviews. Free consultations."
     },
     "reviews": {
-      "title": "Reno Stars Reviews — Vancouver Renovation Company Reviews",
+      "title": "Reno Stars Reviews | Vancouver Renovation Company",
       "description": "Verified Google five-star ratings from real Vancouver homeowners — kitchens, bathrooms & whole-house renovations. Metro Vancouver families trust Reno Stars."
     },
     "financing": {
       "title": "Renovation Financing & Budget Guide | Vancouver",
-      "description": "Explore renovation financing options in Metro Vancouver. HELOC, personal loans, mortgage refinancing, and budget planning tips for your home renovation project."
+      "description": "Renovation financing options in Metro Vancouver: HELOC, personal loans, mortgage refinancing and budget planning."
     },
     "beforeAfter": {
       "title": "Before & After: Real Vancouver Renovations | Reno Stars",
@@ -127,7 +127,7 @@
       "description": "What makes Reno Stars different: $5M CGL insurance, WCB coverage, 3-year workmanship warranty, bilingual team, five-star Google reviews. Vancouver."
     },
     "nearMe": {
-      "title": "Home Renovation Near Me | Vancouver Metro | Reno Stars",
+      "title": "Home Renovation Near Me | Metro Vancouver | Reno Stars",
       "description": "Top-rated renovation company near you in Vancouver, Richmond, Burnaby, Surrey + 14 Metro Vancouver cities. 5-Star Google-rated, 20+ yrs, $5M insured."
     },
     "localBusinessDescription": "Professional home renovation services in Metro Vancouver. Kitchen, bathroom, whole house renovations. Licensed, insured with up to $5M CGL insurance, active WCB coverage, and up to 3 years warranty.",
@@ -137,7 +137,7 @@
     },
     "transparentPricing": {
       "title": "Transparent Pricing: How We Quote | Reno Stars Vancouver",
-      "description": "How Reno Stars quotes a renovation: itemised scope line by line, payments tied to build stages, free in-home consultation, no deposit to quote, valid 30 days."
+      "description": "How Reno Stars quotes a renovation: itemized scope line by line, payments tied to build stages, free in-home consultation, no deposit to quote, valid 30 days."
     },
     "awards": {
       "title": "Awards & Recognition | Reno Stars Vancouver",

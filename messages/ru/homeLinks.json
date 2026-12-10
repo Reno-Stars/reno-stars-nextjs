@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "Галерея «до и после» →",
+    "designInspiration": "Идеи для дизайна →",
+    "processStepByStep": "Этапы ремонта шаг за шагом →",
+    "allGoogleReviews": "{rating} · Все отзывы в Google ({count}) →",
+    "nearMe": "Ремонт рядом со мной →",
+    "planningGuides": {
+      "title": "Бесплатные руководства по планированию ремонта",
+      "contractor": "Как выбрать подрядчика",
+      "costs": "Стоимость ремонта в 2026 году",
+      "timeline": "Сроки ремонта",
+      "permits": "Разрешения на строительство в BC",
+      "financing": "Финансирование ремонта",
+      "strata": "Правила strata в BC"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "ru",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

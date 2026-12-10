@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "रेनोवेशन से पहले और बाद की गैलरी देखें →",
+    "designInspiration": "डिज़ाइन के विचार देखें →",
+    "processStepByStep": "हमारी रेनोवेशन प्रक्रिया चरण-दर-चरण देखें →",
+    "allGoogleReviews": "{rating} · सभी {count} Google समीक्षाएँ देखें →",
+    "nearMe": "मेरे आस-पास रेनोवेशन →",
+    "planningGuides": {
+      "title": "निःशुल्क रेनोवेशन योजना गाइड",
+      "contractor": "ठेकेदार कैसे चुनें",
+      "costs": "रेनोवेशन लागत 2026",
+      "timeline": "रेनोवेशन की समय-सीमा",
+      "permits": "BC परमिट गाइड",
+      "financing": "रेनोवेशन के लिए वित्तपोषण",
+      "strata": "BC स्ट्रेटा नियम"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

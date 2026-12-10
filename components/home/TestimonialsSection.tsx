@@ -15,6 +15,8 @@ interface TestimonialsSectionProps {
   translations: {
     title: string;
     subtitle: string;
+    /** Template with literal `{rating}` and `{count}` placeholders. */
+    allReviewsLink: string;
   };
 }
 
@@ -86,7 +88,9 @@ export default function TestimonialsSection({ googleReviews, locale, translation
               style={{ color: GOLD }}
             >
               <Star className="w-3.5 h-3.5" style={{ fill: GOLD, color: GOLD }} aria-hidden />
-              {googleReviews.rating.toFixed(1)} · See all {googleReviews.userRatingCount} Google reviews →
+              {t.allReviewsLink
+                .replace('{rating}', googleReviews.rating.toFixed(1))
+                .replace('{count}', String(googleReviews.userRatingCount))}
             </Link>
           </p>
         )}

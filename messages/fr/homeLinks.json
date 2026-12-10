@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "Voir notre galerie avant / après →",
+    "designInspiration": "Découvrir des idées de design →",
+    "processStepByStep": "Voir notre processus de rénovation étape par étape →",
+    "allGoogleReviews": "{rating} · Voir les {count} avis Google →",
+    "nearMe": "Rénovation près de chez moi →",
+    "planningGuides": {
+      "title": "Guides gratuits pour planifier votre rénovation",
+      "contractor": "Comment choisir un entrepreneur",
+      "costs": "Coûts de rénovation 2026",
+      "timeline": "Durée des travaux de rénovation",
+      "permits": "Guide des permis en C.-B.",
+      "financing": "Financement de rénovation",
+      "strata": "Règles de strata en C.-B."
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "fr",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}

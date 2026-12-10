@@ -24,12 +24,12 @@
     "cityPlaceholder": "Select a city",
     "propertyType": "Property Type",
     "propertyTypePlaceholder": "Select a property type",
-    "messagePlaceholder": "Tell us about your project...",
+    "messagePlaceholder": "Describe your project",
     "messagePlaceholder2": "Tell us about your renovation project...",
     "sending": "Sending...",
-    "success": "Thank you! Your message has been sent successfully.",
-    "successTitle": "Message Sent!",
-    "error": "Something went wrong. Please try again.",
+    "success": "Thank you. Your message has been sent.",
+    "successTitle": "Message Sent",
+    "error": "An error occurred. Please try again.",
     "responsePromise": "We reply within 24 hours with a detailed estimate."
   }
 }

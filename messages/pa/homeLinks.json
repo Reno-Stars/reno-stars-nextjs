@@ -1,0 +1,25 @@
+{
+  "homeLinks": {
+    "beforeAfterGallery": "ਰੈਨੋਵੇਸ਼ਨ ਤੋਂ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਦੀ ਗੈਲਰੀ ਦੇਖੋ →",
+    "designInspiration": "ਡਿਜ਼ਾਈਨ ਦੇ ਵਿਚਾਰ ਦੇਖੋ →",
+    "processStepByStep": "ਸਾਡੀ ਰੈਨੋਵੇਸ਼ਨ ਪ੍ਰਕਿਰਿਆ ਕਦਮ-ਦਰ-ਕਦਮ ਦੇਖੋ →",
+    "allGoogleReviews": "{rating} · ਸਾਰੀਆਂ {count} Google ਸਮੀਖਿਆਵਾਂ ਦੇਖੋ →",
+    "nearMe": "ਮੇਰੇ ਨੇੜੇ ਰੈਨੋਵੇਸ਼ਨ →",
+    "planningGuides": {
+      "title": "ਰੈਨੋਵੇਸ਼ਨ ਦੀ ਯੋਜਨਾ ਲਈ ਮੁਫ਼ਤ ਗਾਈਡਾਂ",
+      "contractor": "ਠੇਕੇਦਾਰ ਕਿਵੇਂ ਚੁਣੀਏ",
+      "costs": "ਰੈਨੋਵੇਸ਼ਨ ਲਾਗਤਾਂ 2026",
+      "timeline": "ਰੈਨੋਵੇਸ਼ਨ ਦੀ ਸਮਾਂ-ਸੀਮਾ",
+      "permits": "BC ਪਰਮਿਟ ਗਾਈਡ",
+      "financing": "ਰੈਨੋਵੇਸ਼ਨ ਲਈ ਵਿੱਤ",
+      "strata": "BC ਸਟ੍ਰੇਟਾ ਨਿਯਮ"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-4, 2026-12-10)",
+    "source_lang": "en",
+    "target_lang": "pa",
+    "tier": "hand-translation",
+    "note": "Homepage link strings moved out of components; native review welcome."
+  }
+}
