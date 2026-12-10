@@ -8,11 +8,11 @@
     },
     "empty": {
       "title": "Nothing listed here yet",
-      "body": "No awards are listed at this time. Any recognition added here will include the issuing organization and the year."
+      "body": "No awards are listed at this time. Any recognition added here will include the issuing organisation and the year."
     },
     "criteria": {
       "title": "What will appear on this page",
-      "issuer": "The organization that issued it, named as it names itself.",
+      "issuer": "The organisation that issued it, named as it names itself.",
       "year": "The year it was issued — no evergreen badges without a date.",
       "link": "A link to the announcement or finalist list, wherever the issuer publishes one."
     },
