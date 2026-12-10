@@ -4,6 +4,7 @@
  * Returns a JSON-serializable manifest + a Map of s3Key → Uint8Array for upload.
  */
 import { parseZip, parseZipStandalone } from './zip-parser';
+import { buildKeyStem } from './photo-naming';
 import { formatSlug } from '@/lib/utils';
 import type {
   BatchUploadMode,
@@ -22,16 +23,22 @@ import type {
 // S3 KEY GENERATION (client-side)
 // ============================================================================
 
-function createKeyGenerator() {
+/**
+ * The key stem comes from `buildKeyStem` (lib/batch/photo-naming.ts): company
+ * "YY-PO scope NA/B" names are rebuilt from scope + before/after + N, and a
+ * leading "YY-PO" token is stripped from everything else, so the internal PO
+ * number never reaches a public image URL.
+ * Exported for unit tests.
+ */
+export function createKeyGenerator() {
   let counter = 0;
   const ts = Date.now().toString(36);
   const rand = crypto.getRandomValues(new Uint8Array(4)).reduce((s, b) => s + b.toString(16).padStart(2, '0'), '');
   return function generateS3Key(slugPrefix: string, image: ExtractedImage): string {
     const ext = image.path.split('.').pop()?.toLowerCase() || 'jpg';
-    const basename = image.path.split('/').pop()?.replace(/\.[^.]+$/, '') || 'img';
-    const safeBasename = basename.replace(/[^a-z0-9-]/gi, '-').toLowerCase();
+    const stem = buildKeyStem(slugPrefix, image.path);
     const seq = (counter++).toString(36);
-    return `uploads/admin/${slugPrefix}-${safeBasename}-${ts}${rand}-${seq}.${ext}`;
+    return `uploads/admin/${stem}-${ts}${rand}-${seq}.${ext}`;
   };
 }
 
