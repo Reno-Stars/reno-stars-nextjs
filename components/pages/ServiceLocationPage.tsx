@@ -507,8 +507,10 @@ export default function ServiceLocationPage({
 
       {/* Honest availability line for combos with no completed LOCAL project of
           this type — we serve the city (service-area business) and show related
-          real work above, without claiming past local projects. */}
-      {!hasLocalWork && (
+          real work above, without claiming past local projects. Only when there
+          IS related work above: its copy points at it (relation 'none' shows no
+          project block, so the line would point at nothing). */}
+      {!hasLocalWork && relatedProjects.length > 0 && (
         <section className="pb-10 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: SURFACE_ALT }}>
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-base leading-relaxed" style={{ color: TEXT_MID }}>

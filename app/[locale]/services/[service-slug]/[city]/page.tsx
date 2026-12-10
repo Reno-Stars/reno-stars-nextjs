@@ -11,7 +11,7 @@ import ServiceLocationPage from '@/components/pages/ServiceLocationPage';
 import { BreadcrumbSchema, ServiceSchema, FAQSchema } from '@/components/structured-data';
 import { getBaseUrl, buildAlternates, SITE_NAME, pickLocale, buildAlternateLocales} from '@/lib/utils';
 import { images as siteImages } from '@/lib/data';
-import { pickServiceAreaFaqs, pickComboProjects, summarizeProjectCosts } from '@/lib/seo/combo-content';
+import { pickServiceAreaFaqs, pickServiceCityProjects, summarizeProjectCosts } from '@/lib/seo/combo-content';
 
 interface PageProps {
   params: Promise<{ locale: string; 'service-slug': string; city: string }>;
@@ -207,7 +207,9 @@ export default async function Page({ params }: PageProps) {
   // output; only where they run changed.
   const localizedPool = (projectPool.length ? projectPool : areaProjects)
     .map((p) => getLocalizedProject(p, locale as Locale));
-  const combo = pickComboProjects(localizedPool, area.name.en, serviceSlug);
+  // Fallback is same-city + residential only; the 14 Test A pages keep the old
+  // selection until Test A ends (2027-02-04) — see pickServiceCityProjects.
+  const combo = pickServiceCityProjects(localizedPool, area.name.en, city, serviceSlug);
   const generalCostSummary = summarizeProjectCosts(
     localizedPool.filter((p) => p.service_type === serviceSlug),
     2,
