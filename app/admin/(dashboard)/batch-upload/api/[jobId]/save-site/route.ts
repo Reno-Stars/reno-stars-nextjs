@@ -15,6 +15,7 @@ import {
 } from '@/lib/batch/batch-processor';
 import type { SiteDescription, ProjectDescription } from '@/lib/ai/content-optimizer';
 import type { BatchError } from '@/lib/batch/types';
+import { publicFolderName } from '@/lib/batch/photo-naming';
 
 export const maxDuration = 30;
 
@@ -76,7 +77,7 @@ export async function POST(
 
     const existingSiteSlugs = await getExistingSlugs('sites');
     const siteSlug = ensureUniqueSlug(
-      formatSlug(siteData.slug || site.folderName),
+      formatSlug(siteData.slug || publicFolderName(site.folderName)) || 'site',
       existingSiteSlugs
     );
 

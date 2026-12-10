@@ -1,4 +1,5 @@
 import { unzip } from 'fflate';
+import { parseCompanyPhotoName } from './photo-naming';
 import type {
   ExtractedImage,
   ImagePairEntry,
@@ -117,14 +118,62 @@ export function detectServiceType(
 // IMAGE PAIRING
 // ============================================================================
 
+/** Max pair / product number accepted from a filename (same limit for all formats). */
+const MAX_NAME_INDEX = 999;
+
+/** Company-format pairs grouped by normalised scope, in first-seen scope order. */
+type CompanyGroups = Map<string, Map<number, { before: ExtractedImage | null; after: ExtractedImage | null }>>;
+
+/**
+ * Record a company-format image ("YY-PO scope N A|B").
+ * Returns false when the image is NOT a usable A/B pair member, so the
+ * caller can fall back to treating it as a standalone image.
+ * Out-of-range N (> 999) returns true: the image is dropped, exactly like
+ * before-1000 / after-1000 in the legacy format.
+ */
+function addCompanyImage(groups: CompanyGroups, img: ExtractedImage, basename: string): boolean {
+  const parsed = parseCompanyPhotoName(basename);
+  if (!parsed || !parsed.side) return false;
+  if (parsed.index > MAX_NAME_INDEX) return true;
+  if (!groups.has(parsed.scopeKey)) groups.set(parsed.scopeKey, new Map());
+  const scope = groups.get(parsed.scopeKey)!;
+  const entry = scope.get(parsed.index) ?? { before: null, after: null };
+  // Duplicate scope+N+side: last one wins (same as legacy Map.set behaviour).
+  scope.set(parsed.index, { ...entry, [parsed.side]: img });
+  return true;
+}
+
+/**
+ * Flatten company groups into pairs with sequential indices starting at
+ * `startIndex`. Order: scope first-seen order, then N ascending.
+ */
+function companyGroupsToPairs(groups: CompanyGroups, startIndex: number): ImagePairEntry[] {
+  const pairs: ImagePairEntry[] = [];
+  let next = startIndex;
+  for (const byIndex of groups.values()) {
+    for (const n of [...byIndex.keys()].sort((a, b) => a - b)) {
+      const entry = byIndex.get(n)!;
+      pairs.push({ index: next++, before: entry.before, after: entry.after });
+    }
+  }
+  return pairs;
+}
+
 /**
  * Matches before/after images by numeric suffix and extracts product images.
  * - "before-1.jpg" / "after-1.jpg" → pair index 1
  * - "before.jpg" / "after.jpg" → pair index 0
+ * - "26-76 Kitchen 1A.jpg" / "26-76 Kitchen 1B.jpg" → one pair (A = after,
+ *   B = before), grouped by scope + N; see lib/batch/photo-naming.ts
  * - "product-1.jpg" → product image for 1st products.txt entry
  * - Unmatched images → after-only pairs
+ *
+ * Pair order: legacy before/after pairs (index = N), then company-format
+ * pairs (sequential indices after the legacy max), then standalone images.
+ *
+ * Exported for unit tests only; parseZip/parseZipStandalone are the public API.
  */
-function pairImages(images: ExtractedImage[]): {
+export function pairImages(images: ExtractedImage[]): {
   pairs: ImagePairEntry[];
   heroImage: ExtractedImage | null;
   productImages: Map<number, ExtractedImage>;
@@ -133,6 +182,7 @@ function pairImages(images: ExtractedImage[]): {
   const beforeMap = new Map<number, ExtractedImage>();
   const afterMap = new Map<number, ExtractedImage>();
   const productImages = new Map<number, ExtractedImage>();
+  const companyGroups: CompanyGroups = new Map();
   const unpaired: ExtractedImage[] = [];
 
   for (const img of images) {
@@ -165,7 +215,7 @@ function pairImages(images: ExtractedImage[]): {
     } else if (afterMatch) {
       const idx = afterMatch[1] ? parseInt(afterMatch[1], 10) : 0;
       if (idx >= 0 && idx <= 999) afterMap.set(idx, img);
-    } else {
+    } else if (!addCompanyImage(companyGroups, img, basename)) {
       // Unpaired image → treat as after-only
       unpaired.push(img);
     }
@@ -182,6 +232,10 @@ function pairImages(images: ExtractedImage[]): {
       after: afterMap.get(idx) ?? null,
     });
   }
+
+  // Company-format pairs after the legacy ones, with indices that cannot collide
+  const companyStart = pairs.length > 0 ? Math.max(...pairs.map((p) => p.index)) + 1 : 0;
+  pairs.push(...companyGroupsToPairs(companyGroups, companyStart));
 
   // Append unpaired images as after-only pairs
   let nextIndex = pairs.length > 0 ? Math.max(...pairs.map((p) => p.index)) + 1 : 0;
