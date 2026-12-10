@@ -1,6 +1,6 @@
 {
   "cta": {
-    "getQuote": "الحصول على الاقتباس",
+    "getQuote": "احصل على عرض سعر",
     "getFreeQuote": "احصل على عرض أسعار مجاني",
     "getYourFreeQuote": "احصل على عرض الأسعار المجاني الخاص بك",
     "freeQuoteProject": "احصل على عرض أسعار مجاني لمشروعك!",
@@ -20,7 +20,7 @@
     "requestConsultation": "طلب استشارة مجانية",
     "viewAllProjects": "عرض جميع المشاريع",
     "viewAllServices": "عرض جميع الخدمات",
-    "scheduleConsultation": "جدولة التشاور",
+    "scheduleConsultation": "احجز استشارة",
     "stickyQuoteFor": "احصل على عرض أسعار {area} {service}",
     "stickyCall": "يتصل",
     "stickyHomeQuote": "عرض سعر مجاني للتجديد",

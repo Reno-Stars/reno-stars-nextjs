@@ -25,23 +25,23 @@
       ],
       "tags": [
         {
-          "icon": "電話",
+          "icon": "phone",
           "label": "電話"
         },
         {
-          "icon": "電子メール",
+          "icon": "email",
           "label": "電子メール"
         },
         {
-          "icon": "ワッツアップ",
+          "icon": "whatsapp",
           "label": "ワッツアップ"
         },
         {
-          "icon": "微信",
+          "icon": "wechat",
           "label": "微信"
         },
         {
-          "icon": "SMS",
+          "icon": "sms",
           "label": "SMS"
         }
       ],
@@ -58,15 +58,15 @@
       ],
       "tags": [
         {
-          "icon": "ルーラー",
+          "icon": "ruler",
           "label": "精密な測定"
         },
         {
-          "icon": "引用",
+          "icon": "quote",
           "label": "透明性のある価格設定"
         },
         {
-          "icon": "サイト",
+          "icon": "site",
           "label": "デザイン提案"
         }
       ],
@@ -86,15 +86,15 @@
       ],
       "tags": [
         {
-          "icon": "契約",
+          "icon": "contract",
           "label": "契約"
         },
         {
-          "icon": "ミーティング",
+          "icon": "meeting",
           "label": "相談"
         },
         {
-          "icon": "チーム",
+          "icon": "team",
           "label": "プロジェクトチーム"
         }
       ],
@@ -113,15 +113,15 @@
       ],
       "tags": [
         {
-          "icon": "管理",
+          "icon": "management",
           "label": "一元管理"
         },
         {
-          "icon": "進捗",
+          "icon": "progress",
           "label": "進捗状況の追跡"
         },
         {
-          "icon": "応答",
+          "icon": "response",
           "label": "素早い対応"
         }
       ],
@@ -137,15 +137,15 @@
       ],
       "tags": [
         {
-          "icon": "検査",
+          "icon": "inspection",
           "label": "厳重な検査"
         },
         {
-          "icon": "保証",
+          "icon": "warranty",
           "label": "保証サービス"
         },
         {
-          "icon": "サポート",
+          "icon": "support",
           "label": "継続的なサポート"
         }
       ],

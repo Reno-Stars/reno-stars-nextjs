@@ -25,19 +25,19 @@
       ],
       "tags": [
         {
-          "icon": "téléphone",
+          "icon": "phone",
           "label": "Téléphone"
         },
         {
-          "icon": "e-mail",
+          "icon": "email",
           "label": "E-mail"
         },
         {
-          "icon": "WhatsApp",
+          "icon": "whatsapp",
           "label": "WhatsApp"
         },
         {
-          "icon": "WeChat",
+          "icon": "wechat",
           "label": "WeChat"
         },
         {
@@ -58,11 +58,11 @@
       ],
       "tags": [
         {
-          "icon": "règle",
+          "icon": "ruler",
           "label": "Mesure précise"
         },
         {
-          "icon": "citation",
+          "icon": "quote",
           "label": "Tarification transparente"
         },
         {
@@ -86,15 +86,15 @@
       ],
       "tags": [
         {
-          "icon": "contracter",
+          "icon": "contract",
           "label": "Contracter"
         },
         {
-          "icon": "réunion",
+          "icon": "meeting",
           "label": "Consultation"
         },
         {
-          "icon": "équipe",
+          "icon": "team",
           "label": "Équipe de projet"
         }
       ],
@@ -113,15 +113,15 @@
       ],
       "tags": [
         {
-          "icon": "gestion",
+          "icon": "management",
           "label": "Gestion unifiée"
         },
         {
-          "icon": "progrès",
+          "icon": "progress",
           "label": "Suivi des progrès"
         },
         {
-          "icon": "réponse",
+          "icon": "response",
           "label": "Réponse rapide"
         }
       ],
@@ -141,11 +141,11 @@
           "label": "Inspection stricte"
         },
         {
-          "icon": "garantie",
+          "icon": "warranty",
           "label": "Service de garantie"
         },
         {
-          "icon": "soutien",
+          "icon": "support",
           "label": "Assistance continue"
         }
       ],
