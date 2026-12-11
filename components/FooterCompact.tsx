@@ -2,7 +2,7 @@
 
 import OptimizedImage from '@/components/OptimizedImage';
 import { Phone, Mail } from 'lucide-react';
-import { useMemo, useState, useCallback, useRef } from 'react';
+import { Fragment, useMemo, useState, useCallback, useRef, type ReactNode } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname } from '@/navigation';
 import type { Company, SocialLink, Service, ServiceArea } from '@/lib/types';
@@ -68,6 +68,52 @@ const PARTNER_URL = 'https://vancouverconstructionnetwork.com/directory/listing/
 const COMPACT_LINK = 'text-sm text-white/80 hover:text-white transition-colors';
 const COMPACT_HEADING = 'text-sm font-semibold uppercase tracking-wider mb-4';
 
+/** Every locale's trust line is five segments joined by " · ". */
+const TRUST_SEPARATOR = ' · ';
+/** Hebrew and Arabic-script letters (ar, fa). */
+const RTL_SCRIPT = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+/** Runs of printable ASCII (digits, Latin, "$", "+"), trimmed of edge spaces. */
+const ASCII_RUN = /[!-~](?:[ -~]*[!-~])?/g;
+
+/** Isolate ASCII runs as LTR so "900+", "$5M CGL", "WCB" keep their order in RTL text. */
+function isolateAscii(segment: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of segment.matchAll(ASCII_RUN)) {
+    const start = m.index ?? 0;
+    if (start > last) out.push(segment.slice(last, start));
+    out.push(<span key={start} dir="ltr">{m[0]}</span>);
+    last = start + m[0].length;
+  }
+  if (last < segment.length) out.push(segment.slice(last));
+  return out;
+}
+
+/**
+ * The trust line as unbreakable segments. Each separator stays at the end of
+ * the segment before it, so a wrapped line never starts with "·" and
+ * "Since 2021" never splits. In right-to-left text (ar, fa) the Latin/number
+ * runs are isolated as LTR so the bidi algorithm cannot reorder them.
+ * Only existing utilities and HTML attributes: no new CSS (TEST A bytes).
+ */
+function TrustLine({ text }: { text: string }) {
+  const segments = text.split(TRUST_SEPARATOR);
+  const rtl = RTL_SCRIPT.test(text);
+  return (
+    <>
+      {segments.map((seg, i) => (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span className="whitespace-nowrap">
+            {rtl ? isolateAscii(seg) : seg}
+            {i < segments.length - 1 && ' ·'}
+          </span>
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 export default function FooterCompact({ company, socialLinks, services, areas, labels }: FooterCompactProps) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
@@ -110,7 +156,7 @@ export default function FooterCompact({ company, socialLinks, services, areas, l
               className="h-9 w-auto object-contain rounded bg-white/95 px-2 py-1 mb-3"
             />
             <p className="text-sm text-white/80 mb-2">{company.tagline}</p>
-            <p className="text-sm text-white/70">{labels.trustLine}</p>
+            <p className="text-sm text-white/70"><TrustLine text={labels.trustLine} /></p>
           </div>
 
           {/* Services */}

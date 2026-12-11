@@ -71,7 +71,8 @@ describe('compact footer (A-5)', () => {
   });
 
   it('shows the trust line and never "Fully Insured"', () => {
-    expect(html).toContain('Licensed · WCB · $5M CGL · 900+ projects · Since 2021');
+    const text = html.replace(/<[^>]+>/g, '');
+    expect(text).toContain('Licensed · WCB · $5M CGL · 900+ projects · Since 2021');
     expect(html).not.toMatch(/fully insured/i);
     expect(html).not.toContain('footer.licensedInsured');
   });
@@ -118,6 +119,40 @@ describe('compact footer (A-5)', () => {
   it('drops the pages whose inbound now comes from body links', () => {
     expect(html).not.toContain('href="/transparent-pricing"');
     expect(html).not.toContain('href="/renovation-near-me"');
+  });
+});
+
+describe('trust line rendering (A-5 review fix)', () => {
+  const trust = (line: string) => {
+    const html = render({ ...labels, trustLine: line });
+    return html.match(/<p class="text-sm text-white\/70">([^]*?)<\/p>/)![1];
+  };
+
+  it('renders five unbreakable segments with "·" kept at the end of the one before', () => {
+    const p = trust(labels.trustLine);
+    const segs = [...p.matchAll(/<span class="whitespace-nowrap">([^]*?)<\/span>/g)].map((m) => m[1]);
+    expect(segs).toEqual(['Licensed ·', 'WCB ·', '$5M CGL ·', '900+ projects ·', 'Since 2021']);
+    // Breaks happen only on the spaces between segments, never before a "·".
+    expect(p.replace(/<span class="whitespace-nowrap">[^]*?<\/span>/g, '')).toBe('    ');
+    expect(p).not.toContain('dir=');
+  });
+
+  it('isolates Latin/number runs as LTR in Arabic and Persian', () => {
+    const ar = trust('مرخّصة · WCB · $5M CGL · 900+ مشروع · منذ 2021');
+    for (const run of ['WCB', '$5M CGL', '900+', '2021']) expect(ar).toContain(`<span dir="ltr">${run}</span>`);
+    expect(ar).toContain('<span dir="ltr">900+</span> مشروع ·');
+    const fa = trust('دارای مجوز · WCB · $5M CGL · 900+ پروژه · از 2021');
+    expect(fa).toContain('<span dir="ltr">900+</span> پروژه ·');
+    expect(fa).toContain('از <span dir="ltr">2021</span>');
+  });
+
+  it('leaves left-to-right locales as plain text (no bidi spans, no control characters)', () => {
+    for (const line of ['持牌经营 · WCB · $5M CGL · 900+ 个项目 · 始于 2021 年', 'Có giấy phép · WCB · $5M CGL · 900+ dự án · Từ 2021']) {
+      const p = trust(line);
+      expect(p).not.toContain('dir=');
+      expect(p.replace(/<[^>]+>/g, '')).toBe(line);
+    }
+    expect(trust(labels.trustLine)).not.toMatch(/[‎‏‪-‮⁦-⁩]/);
   });
 });
 
