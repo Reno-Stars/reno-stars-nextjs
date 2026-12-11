@@ -79,13 +79,13 @@ describe('compact footer (A-5)', () => {
   it('keeps every social icon with its href and aria-label, on its own row', () => {
     for (const p of PLATFORMS) expect(html).toContain(`aria-label="Label ${p}"`);
     for (const p of PLATFORMS.filter((x) => x !== 'wechat')) expect(html).toContain(`href="https://example.com/${p}"`);
-    const socialNav = html.match(/<nav aria-label="Social media"[^]*?<\/nav>/)?.[0] ?? '';
+    const socialNav = html.match(/<div role="group" aria-label="Social media"[^]*?<\/div><\/div>/)?.[0] ?? '';
     expect(socialNav).toContain('grid-template-columns:repeat(10, minmax(0, 2.25rem))');
     expect(socialNav).not.toContain('hrefLang');
   });
 
   it('language row lists language names only, in its own nav', () => {
-    const langNav = html.match(/<nav aria-label="Languages"[^]*?<\/nav>/)?.[0] ?? '';
+    const langNav = html.match(/<div role="group" aria-label="Languages"[^]*?<\/ul><\/div>/)?.[0] ?? '';
     for (const name of ['English', '简体中文', '繁體中文', '한국어', 'العربية', 'Русский']) expect(langNav).toContain(name);
     expect(langNav).toContain('aria-current="true"'); // current locale (en) is plain text
     expect(langNav).toContain('hrefLang="zh"');
@@ -109,6 +109,10 @@ describe('compact footer (A-5)', () => {
   it('keeps the partner backlink in the bottom bar', () => {
     expect(html).toContain('href="https://vancouverconstructionnetwork.com/directory/listing/reno-stars"');
     expect(html).toContain('Member: Vancouver Construction Network');
+  });
+
+  it('adds no <nav> landmark (the header stays the only one)', () => {
+    expect(html).not.toContain('<nav');
   });
 
   it('drops the pages whose inbound now comes from body links', () => {

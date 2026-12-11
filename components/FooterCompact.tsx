@@ -174,7 +174,7 @@ export default function FooterCompact({ company, socialLinks, services, areas, l
         {/* Social icons — their own row, every platform kept. A grid whose
             cells are at most 2.25rem (the legacy w-9) and shrink on narrow
             phones, so all icons stay on one line at every width. */}
-        <nav aria-label={labels.social} className="mb-5">
+        <div role="group" aria-label={labels.social} className="mb-5">
           <SocialIcons
             socialLinks={socialLinks}
             toggleWechatModal={toggleWechatModal}
@@ -186,10 +186,11 @@ export default function FooterCompact({ company, socialLinks, services, areas, l
             itemClassName="aspect-square w-full rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group"
             iconClassName="w-4 h-4 sm:w-5 sm:h-5 text-white/70 group-hover:text-white transition-colors"
           />
-        </nav>
+        </div>
 
-        {/* Languages — names only. */}
-        <nav aria-label={labels.languages} className="mb-6">
+        {/* Languages — names only. Groups, not <nav>: the page keeps a single
+            navigation landmark (the header), which e2e and screen readers expect. */}
+        <div role="group" aria-label={labels.languages} className="mb-6">
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {locales.map((l) => (
               <li key={l} className="whitespace-nowrap">
@@ -205,7 +206,7 @@ export default function FooterCompact({ company, socialLinks, services, areas, l
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
 
         {/* Service areas — one row; multi-word city names never wrap internally. */}
         <div className="py-5 mb-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
