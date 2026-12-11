@@ -28,7 +28,7 @@ import { isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts } from '@/lib/se
 import { CAREERS_OPEN } from '@/lib/careers';
 import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
 import { COMPANY_STATS } from '@/lib/company-config';
-import type { FooterCompactLabels } from '@/components/FooterCompact';
+import type { FooterCompactLabels } from '@/components/Footer';
 
 
 // SSR for the entire site (2026-06-08). `force-dynamic` cascades to every route

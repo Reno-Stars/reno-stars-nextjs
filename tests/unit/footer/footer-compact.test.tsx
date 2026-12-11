@@ -22,7 +22,7 @@ vi.mock('@/navigation', () => ({
 
 import Footer from '@/components/Footer';
 import { locales } from '@/i18n/config';
-import type { FooterCompactLabels } from '@/components/FooterCompact';
+import type { FooterCompactLabels } from '@/components/Footer';
 import type { Company, SocialLink } from '@/lib/types';
 
 const company = {
