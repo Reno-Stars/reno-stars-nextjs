@@ -81,7 +81,7 @@ export default async function Page({ params }: PageProps) {
   // must point at the page we tell search engines is the real one.
   const shareUrl = buildAlternates(CANONICAL_PATH, locale).canonical;
   return (
-    <ClientMessages ns={['nearMe', 'share']}>
+    <ClientMessages ns={['homeLinks', 'nearMe', 'pageLinks', 'share']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       <FAQSchema faqs={filterPriceFaqs(faqs)} locale={locale} />
       <ServiceSchema

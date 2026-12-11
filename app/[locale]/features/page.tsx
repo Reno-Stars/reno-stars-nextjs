@@ -68,7 +68,7 @@ export default async function Page({ params }: PageProps) {
   ];
 
   return (
-    <ClientMessages ns={['cta', 'features']}>
+    <ClientMessages ns={['cta', 'features', 'homeLinks', 'pageLinks']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       <FAQSchema faqs={faqs} locale={locale} />
       <FeaturesPage company={company} />

@@ -27,6 +27,8 @@ import { minimalLocalized } from '@/lib/utils';
 import { isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts } from '@/lib/seo/test-a';
 import { CAREERS_OPEN } from '@/lib/careers';
 import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
+import { COMPANY_STATS } from '@/lib/company-config';
+import type { FooterCompactLabels } from '@/components/FooterCompact';
 
 
 // SSR for the entire site (2026-06-08). `force-dynamic` cascades to every route
@@ -93,6 +95,12 @@ export default async function LocaleLayout({
     .filter((s) => s.showOnServicesPage !== false)
     .map((s) => ({ slug: s.slug, title: minimalLocalized(s.title, loc) }));
   const footerAreas = areas.map((a) => ({ slug: a.slug, name: minimalLocalized(a.name, loc) }));
+
+  // Site-polish A-5: the compact footer, everywhere but the 14 TEST A pages
+  // (they get no new prop, so the legacy footer keeps their HTML byte-identical).
+  // Its labels are translated HERE, server-side, so the new `footerCompact`
+  // namespace never joins the client payload that every page ships.
+  const footerCompact = testA ? undefined : await buildFooterCompactLabels(locale, navCompany);
 
   // suppressHydrationWarning: locale from URL params may differ during initial hydration;
   // also handles browser extensions (Grammarly, etc.) modifying the DOM
@@ -183,9 +191,36 @@ export default async function LocaleLayout({
             areas={footerAreas}
             googleRating={googleReviews.rating}
             {...(CAREERS_OPEN || testA ? {} : { hideCareersLink: true })}
+            {...(footerCompact ? { compact: footerCompact } : {})}
           />
         </NextIntlClientProvider>
       </body>
     </html>
   );
+}
+
+/** Strings for <FooterCompact>. Figures come from the company record (the same
+ *  COMPANY_STATS-backed values the rest of the site shows) and are passed as
+ *  STRINGS so ICU never applies number grouping ("2,021") or locale digits. */
+async function buildFooterCompactLabels(
+  locale: string,
+  company: { liabilityCoverage: string; projectsCompleted: string },
+): Promise<FooterCompactLabels> {
+  const [fc, cta] = await Promise.all([
+    getTranslations({ locale, namespace: 'footerCompact' }),
+    getTranslations({ locale, namespace: 'cta' }),
+  ]);
+  return {
+    company: fc('company'),
+    allServices: fc('allServices'),
+    trustLine: fc('trustLine', {
+      liability: company.liabilityCoverage,
+      projects: company.projectsCompleted,
+      year: String(COMPANY_STATS.companyFoundingYear),
+    }),
+    member: fc('member', { name: 'Vancouver Construction Network' }),
+    freeQuote: cta('freeQuote'),
+    languages: fc('languages'),
+    social: fc('social'),
+  };
 }

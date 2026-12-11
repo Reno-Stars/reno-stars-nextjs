@@ -81,7 +81,7 @@ export default async function Page({ params }: PageProps) {
   };
 
   return (
-    <ClientMessages ns={['aboutPage']}>
+    <ClientMessages ns={['aboutPage', 'homeLinks']}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema).replace(/</g, '\\u003c') }}

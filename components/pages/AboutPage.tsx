@@ -58,6 +58,8 @@ interface AboutPageProps {
 
 export default function AboutPage({ locale, company, badges }: AboutPageProps) {
   const t = useTranslations('aboutPage');
+  // Planning-guide pill labels (site-polish A-5; EN strings unchanged).
+  const tGuides = useTranslations('homeLinks.planningGuides');
   const localize = (obj: import('@/lib/types').Localized<string>) =>
     (obj[locale] as string | undefined) ?? obj.en;
 
@@ -343,16 +345,16 @@ export default function AboutPage({ locale, company, badges }: AboutPageProps) {
       <section className="py-8 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: SURFACE }}>
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-xs font-bold uppercase tracking-wider mb-4" style={{ color: TEXT_MID }}>
-            Free Renovation Planning Guides
+            {tGuides('title')}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {([
-              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: 'How to Choose a Contractor' },
-              { href: '/guides/whole-house-renovation-cost-vancouver', label: 'Renovation Costs 2026' },
-              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: 'Renovation Timeline' },
-              { href: '/blog/renovation-permits-bc-guide', label: 'BC Permits Guide' },
-              { href: '/blog/renovation-financing-vancouver-heloc', label: 'Renovation Financing' },
-              { href: '/blog/strata-renovation-rules-vancouver', label: 'Strata Rules BC' },
+              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: tGuides('contractor') },
+              { href: '/guides/whole-house-renovation-cost-vancouver', label: tGuides('costs') },
+              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: tGuides('timeline') },
+              { href: '/blog/renovation-permits-bc-guide', label: tGuides('permits') },
+              { href: '/blog/renovation-financing-vancouver-heloc', label: tGuides('financing') },
+              { href: '/blog/strata-renovation-rules-vancouver', label: tGuides('strata') },
             ] as const).map(({ href, label }) => (
               <Link
                 key={href}

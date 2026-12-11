@@ -226,6 +226,8 @@ export default async function Page({ params }: PageProps) {
       rating: t("stats.rating"),
       realEstateTitle: t("hero.realEstateTitle"),
       realEstateDesc: t("hero.realEstateDesc"),
+      imageAlt: t("pageLinks.home.heroImageAlt"),
+      slidesLabel: t("pageLinks.home.heroSlides"),
     },
     testimonials: {
       title: t("section.whatOurClientsSay"),
@@ -250,6 +252,8 @@ export default async function Page({ params }: PageProps) {
       title: t("section.aboutUs"),
       subtitle: t("section.aboutSubtitle"),
       learnMoreLink: t("cta.aboutTagline"),
+      // Template: AboutSection substitutes each card's title.
+      detailsLabel: t("pageLinks.home.aboutDetails", { title: "{title}" }),
     },
     trustBadges: { srTitle: t("stats.srTrustBadges") },
     partners: {

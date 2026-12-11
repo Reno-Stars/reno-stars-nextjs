@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "Cómo funcionan nuestras cotizaciones detalladas y los pagos por etapas →",
+    "planningGuides": {
+      "titleShort": "Guías para planificar su renovación",
+      "titlePopular": "Guías de planificación populares",
+      "financingAlt": "Cómo financiar su renovación",
+      "costGuide": "Guía de costos de renovación 2026"
+    },
+    "cityGuides": {
+      "title": "Guías de renovación por ciudad"
+    },
+    "features": {
+      "cglInsurance": "Seguro CGL",
+      "fiveStarRating": "Calificación de 5 estrellas"
+    },
+    "home": {
+      "heroImageAlt": "Renovación de vivienda en Vancouver por Reno Stars",
+      "heroSlides": "Diapositivas",
+      "aboutDetails": "Detalles de {title}"
+    },
+    "serviceDetail": {
+      "moreResults": "¿Quiere ver más resultados?",
+      "inspirationPrompt": "¿Busca inspiración?",
+      "designIdeas": "Explore nuestras ideas de diseño →"
+    },
+    "blogPost": {
+      "moreResults": "¿Quiere ver más resultados de renovaciones?",
+      "beforeAfterLink": "Visite nuestra galería de antes y después →",
+      "designPrompt": "¿Busca inspiración de diseño?",
+      "authorBio": "Empresa profesional de renovaciones en Metro Vancouver, con más de {years} años de experiencia, seguro CGL de {liability}, cobertura WCB y garantía de hasta 3 años.",
+      "reviewsCount": "Lea lo que dicen más de {count} clientes de Vancouver →",
+      "reviews": "Lea lo que dicen nuestros clientes de Vancouver →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "es",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

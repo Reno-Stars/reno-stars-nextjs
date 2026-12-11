@@ -33,6 +33,9 @@ const DIFFERENTIATOR_KEYS = ['transparent', 'managed', 'responsive', 'scheduled'
 export default function FeaturesPage({ company }: FeaturesPageProps) {
   const t = useTranslations('features');
   const tStats = useTranslations('stats');
+  // Site-polish A-5: labels that were hardcoded English (EN strings unchanged).
+  const tGuides = useTranslations('homeLinks.planningGuides');
+  const tLinks = useTranslations('pageLinks');
 
   const trustBadges = useMemo(() => [
     // Strip the numeric prefix (e.g. "20+ ") from the title so value + label don't duplicate
@@ -40,9 +43,9 @@ export default function FeaturesPage({ company }: FeaturesPageProps) {
     // Project count, labelled as one (was the 5-star-reviews title — 2026-12-08 fact fix 2.2).
     { type: 'stat' as const, value: company.projectsCompleted, label: tStats('projectsCompleted') },
     // Label was incorrectly set to company.liabilityCoverage ("$5M") — show coverage context instead
-    { type: 'stat' as const, value: company.liabilityCoverage, label: 'CGL Insurance' },
-    { type: 'rating' as const, label: '5-Star Rating' },
-  ], [company, t, tStats]);
+    { type: 'stat' as const, value: company.liabilityCoverage, label: tLinks('features.cglInsurance') },
+    { type: 'rating' as const, label: tLinks('features.fiveStarRating') },
+  ], [company, t, tStats, tLinks]);
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: SURFACE }}>
@@ -175,16 +178,16 @@ export default function FeaturesPage({ company }: FeaturesPageProps) {
       <section className="py-8 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: SURFACE }}>
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-xs font-bold uppercase tracking-wider mb-4" style={{ color: TEXT_MID }}>
-            Free Renovation Planning Guides
+            {tGuides('title')}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {([
-              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: 'How to Choose a Contractor' },
-              { href: '/guides/whole-house-renovation-cost-vancouver', label: 'Renovation Costs 2026' },
-              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: 'Renovation Timeline' },
-              { href: '/blog/renovation-permits-bc-guide', label: 'BC Permits Guide' },
-              { href: '/blog/renovation-financing-vancouver-heloc', label: 'Renovation Financing' },
-              { href: '/blog/strata-renovation-rules-vancouver', label: 'Strata Rules BC' },
+              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: tGuides('contractor') },
+              { href: '/guides/whole-house-renovation-cost-vancouver', label: tGuides('costs') },
+              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: tGuides('timeline') },
+              { href: '/blog/renovation-permits-bc-guide', label: tGuides('permits') },
+              { href: '/blog/renovation-financing-vancouver-heloc', label: tGuides('financing') },
+              { href: '/blog/strata-renovation-rules-vancouver', label: tGuides('strata') },
             ] as const).map(({ href, label }) => (
               <Link
                 key={href}

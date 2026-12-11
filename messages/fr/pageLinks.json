@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "Comment fonctionnent nos devis détaillés et nos paiements par étape →",
+    "planningGuides": {
+      "titleShort": "Guides de planification de rénovation",
+      "titlePopular": "Guides de planification populaires",
+      "financingAlt": "Financer votre rénovation",
+      "costGuide": "Guide des coûts de rénovation 2026"
+    },
+    "cityGuides": {
+      "title": "Guides de rénovation par ville"
+    },
+    "features": {
+      "cglInsurance": "Assurance CGL",
+      "fiveStarRating": "Note de 5 étoiles"
+    },
+    "home": {
+      "heroImageAlt": "Rénovation résidentielle à Vancouver par Reno Stars",
+      "heroSlides": "Diapositives",
+      "aboutDetails": "Détails : {title}"
+    },
+    "serviceDetail": {
+      "moreResults": "Envie de voir plus de résultats ?",
+      "inspirationPrompt": "Vous cherchez de l'inspiration ?",
+      "designIdeas": "Parcourir nos idées de design →"
+    },
+    "blogPost": {
+      "moreResults": "Envie de voir plus de résultats de rénovation ?",
+      "beforeAfterLink": "Voir notre galerie avant / après →",
+      "designPrompt": "Vous cherchez de l'inspiration pour le design ?",
+      "authorBio": "Entreprise de rénovation professionnelle au service du Grand Vancouver, avec plus de {years} ans d'expérience, une assurance CGL de {liability}, une couverture WCB et une garantie pouvant aller jusqu'à 3 ans.",
+      "reviewsCount": "Lisez ce que disent plus de {count} de nos clients de Vancouver →",
+      "reviews": "Lisez ce que disent nos clients de Vancouver →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "fr",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

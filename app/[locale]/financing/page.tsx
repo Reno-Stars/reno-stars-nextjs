@@ -64,7 +64,7 @@ export default async function Page({ params }: PageProps) {
   ];
 
   return (
-    <ClientMessages ns={['cta', 'financing']}>
+    <ClientMessages ns={['cta', 'financing', 'pageLinks']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       <FAQSchema faqs={filterPriceFaqs(faqs)} locale={locale} />
       <FinancingPage locale={locale as Locale} />

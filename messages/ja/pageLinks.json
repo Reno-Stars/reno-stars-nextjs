@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "明細付き見積もりと段階払いの仕組み →",
+    "planningGuides": {
+      "titleShort": "リノベーション計画ガイド",
+      "titlePopular": "人気の計画ガイド",
+      "financingAlt": "リノベーションの資金計画",
+      "costGuide": "2026年リノベーション費用ガイド"
+    },
+    "cityGuides": {
+      "title": "都市別リノベーションガイド"
+    },
+    "features": {
+      "cglInsurance": "CGL保険",
+      "fiveStarRating": "5つ星評価"
+    },
+    "home": {
+      "heroImageAlt": "Reno Starsによるバンクーバーの住宅リノベーション",
+      "heroSlides": "スライド",
+      "aboutDetails": "{title}の詳細"
+    },
+    "serviceDetail": {
+      "moreResults": "施工事例をもっとご覧になりますか？",
+      "inspirationPrompt": "インスピレーションをお探しですか？",
+      "designIdeas": "デザインのアイデアを見る →"
+    },
+    "blogPost": {
+      "moreResults": "リノベーションの施工事例をもっとご覧になりますか？",
+      "beforeAfterLink": "施工前後のギャラリーを見る →",
+      "designPrompt": "デザインのインスピレーションをお探しですか？",
+      "authorBio": "メトロバンクーバーで営業するプロのリノベーション会社。{years}年以上の経験、{liability}のCGL保険、WCB加入、最長3年の保証。",
+      "reviewsCount": "バンクーバーのお客様{count}名以上の声を読む →",
+      "reviews": "バンクーバーのお客様の声を読む →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "ja",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

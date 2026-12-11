@@ -163,7 +163,7 @@ export default async function Page({ params }: PageProps) {
   });
 
   return (
-    <ClientMessages ns={['areas', 'cta', 'nearMe', 'projects']}>
+    <ClientMessages ns={['areas', 'cta', 'homeLinks', 'nearMe', 'pageLinks', 'projects']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       {/* Hub-level Service schema — represents the overall renovation services
           category at the services hub URL. Individual service detail pages

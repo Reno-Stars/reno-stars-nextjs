@@ -99,7 +99,7 @@ export default async function Page({ params }: PageProps) {
   const shareUrl = buildAlternates(CANONICAL_PATH, locale).canonical;
 
   return (
-    <ClientMessages ns={['nearMe', 'share']}>
+    <ClientMessages ns={['homeLinks', 'nearMe', 'pageLinks', 'share']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       <FAQSchema faqs={filterPriceFaqs(faqs)} locale={locale} />
       <ServiceSchema

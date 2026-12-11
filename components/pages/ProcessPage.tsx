@@ -21,6 +21,7 @@ import {
 } from '@/lib/theme';
 import { stepIllustrations, TreeSvg, HouseSvg } from '@/components/illustrations/process';
 import PhoneLink from '@/components/PhoneLink';
+import { Link } from '@/navigation';
 
 interface ProcessPageProps {
   company: Company;
@@ -532,6 +533,17 @@ export default function ProcessPage({ company, locale, googleRating }: ProcessPa
                           </div>
                         ))}
                       </div>
+
+                      {/* Site-polish A-5: the footer no longer links /transparent-pricing/,
+                          so its body inbound starts here — step 3 is where the payment
+                          schedule is set. Hidden from the poster/PDF capture. */}
+                      {stepNum === 3 && !isCapturing && (
+                        <p className="mb-4 sm:mb-5 text-sm sm:text-base">
+                          <Link href="/transparent-pricing" className="font-semibold underline hover:no-underline" style={{ color: step.color }}>
+                            {t('pageLinks.transparentPricing')}
+                          </Link>
+                        </p>
+                      )}
 
                       {/* Tags */}
                       <div className="flex flex-wrap gap-2 sm:gap-2.5">

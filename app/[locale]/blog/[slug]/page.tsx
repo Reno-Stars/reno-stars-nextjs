@@ -227,7 +227,7 @@ export default async function Page({ params }: PageProps) {
   const shareUrl = buildAlternates(`/blog/${slug}/`, locale).canonical;
 
   return (
-    <ClientMessages ns={['blog', 'costGuidesSection', 'cta', 'projects', 'share']}>
+    <ClientMessages ns={['blog', 'costGuidesSection', 'cta', 'pageLinks', 'projects', 'share']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       {faqs.length > 0 && <FAQSchema faqs={faqs} locale={locale} />}
       <ArticleSchema

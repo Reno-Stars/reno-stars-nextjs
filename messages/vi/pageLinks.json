@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "Cách báo giá chi tiết và thanh toán theo giai đoạn của chúng tôi →",
+    "planningGuides": {
+      "titleShort": "Hướng dẫn lập kế hoạch cải tạo",
+      "titlePopular": "Hướng dẫn lập kế hoạch phổ biến",
+      "financingAlt": "Tài chính cho dự án cải tạo",
+      "costGuide": "Hướng dẫn chi phí cải tạo 2026"
+    },
+    "cityGuides": {
+      "title": "Hướng dẫn cải tạo theo thành phố"
+    },
+    "features": {
+      "cglInsurance": "Bảo hiểm CGL",
+      "fiveStarRating": "Đánh giá 5 sao"
+    },
+    "home": {
+      "heroImageAlt": "Cải tạo nhà ở Vancouver bởi Reno Stars",
+      "heroSlides": "Trình chiếu",
+      "aboutDetails": "Chi tiết {title}"
+    },
+    "serviceDetail": {
+      "moreResults": "Muốn xem thêm kết quả?",
+      "inspirationPrompt": "Đang tìm cảm hứng?",
+      "designIdeas": "Xem ý tưởng thiết kế của chúng tôi →"
+    },
+    "blogPost": {
+      "moreResults": "Muốn xem thêm kết quả cải tạo?",
+      "beforeAfterLink": "Xem thư viện ảnh trước / sau của chúng tôi →",
+      "designPrompt": "Đang tìm cảm hứng thiết kế?",
+      "authorBio": "Công ty cải tạo chuyên nghiệp phục vụ khu vực Metro Vancouver với hơn {years} năm kinh nghiệm, bảo hiểm CGL {liability}, bảo hiểm WCB và bảo hành lên đến 3 năm.",
+      "reviewsCount": "Đọc đánh giá của hơn {count} khách hàng tại Vancouver →",
+      "reviews": "Đọc đánh giá của khách hàng tại Vancouver →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "Entreprise",
+    "allServices": "Tous les services →",
+    "trustLine": "Titulaire de licence · WCB · CGL de {liability} · {projects} projets · Depuis {year}",
+    "member": "Membre : {name}",
+    "languages": "Langues",
+    "social": "Réseaux sociaux"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "fr",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

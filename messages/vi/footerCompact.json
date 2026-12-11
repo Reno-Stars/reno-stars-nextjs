@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "Công ty",
+    "allServices": "Tất cả dịch vụ →",
+    "trustLine": "Có giấy phép · WCB · {liability} CGL · {projects} dự án · Từ {year}",
+    "member": "Thành viên: {name}",
+    "languages": "Ngôn ngữ",
+    "social": "Mạng xã hội"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

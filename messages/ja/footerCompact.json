@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "会社情報",
+    "allServices": "すべてのサービス →",
+    "trustLine": "ライセンス取得 · WCB · {liability} CGL · {projects} 件の実績 · {year}年創業",
+    "member": "会員: {name}",
+    "languages": "言語",
+    "social": "ソーシャルメディア"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "ja",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

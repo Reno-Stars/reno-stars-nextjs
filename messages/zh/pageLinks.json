@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "了解我们的分项报价和按阶段付款方式 →",
+    "planningGuides": {
+      "titleShort": "装修规划指南",
+      "titlePopular": "热门规划指南",
+      "financingAlt": "装修贷款",
+      "costGuide": "2026 装修费用指南"
+    },
+    "cityGuides": {
+      "title": "各城市装修指南"
+    },
+    "features": {
+      "cglInsurance": "CGL 保险",
+      "fiveStarRating": "五星评价"
+    },
+    "home": {
+      "heroImageAlt": "Reno Stars 温哥华住宅装修",
+      "heroSlides": "首屏轮播",
+      "aboutDetails": "{title}详情"
+    },
+    "serviceDetail": {
+      "moreResults": "想看更多装修效果？",
+      "inspirationPrompt": "在找灵感？",
+      "designIdeas": "浏览我们的设计灵感 →"
+    },
+    "blogPost": {
+      "moreResults": "想看更多装修成果？",
+      "beforeAfterLink": "查看我们的装修前后对比案例 →",
+      "designPrompt": "在找设计灵感？",
+      "authorBio": "大温哥华地区专业装修公司，{years}年以上经验，{liability} CGL保险，WCB工伤保障，至多3年质保。",
+      "reviewsCount": "看看 {count}+ 位温哥华客户怎么说 →",
+      "reviews": "看看温哥华客户怎么说 →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "zh",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "كيف تعمل عروض أسعارنا المفصّلة والدفعات المرحلية →",
+    "planningGuides": {
+      "titleShort": "أدلة تخطيط التجديد",
+      "titlePopular": "أدلة التخطيط الأكثر قراءة",
+      "financingAlt": "تمويل مشروع التجديد",
+      "costGuide": "دليل تكاليف التجديد 2026"
+    },
+    "cityGuides": {
+      "title": "أدلة التجديد حسب المدينة"
+    },
+    "features": {
+      "cglInsurance": "تأمين CGL",
+      "fiveStarRating": "تقييم 5 نجوم"
+    },
+    "home": {
+      "heroImageAlt": "تجديد منزل في فانكوفر من Reno Stars",
+      "heroSlides": "الشرائح",
+      "aboutDetails": "تفاصيل {title}"
+    },
+    "serviceDetail": {
+      "moreResults": "هل تريد رؤية المزيد من النتائج؟",
+      "inspirationPrompt": "تبحث عن الإلهام؟",
+      "designIdeas": "تصفّح أفكار التصميم لدينا →"
+    },
+    "blogPost": {
+      "moreResults": "هل تريد رؤية المزيد من نتائج التجديد؟",
+      "beforeAfterLink": "زر معرض أعمالنا قبل التجديد وبعده →",
+      "designPrompt": "تبحث عن إلهام للتصميم؟",
+      "authorBio": "شركة تجديد محترفة تخدم منطقة مترو فانكوفر بخبرة تزيد على {years} عامًا، وتأمين CGL بقيمة {liability}، وتغطية WCB، وضمان يصل إلى 3 سنوات.",
+      "reviewsCount": "اقرأ آراء أكثر من {count} من عملائنا في فانكوفر →",
+      "reviews": "اقرأ آراء عملائنا في فانكوفر →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "ar",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

@@ -17,6 +17,14 @@ import { WORKSAFE_BC_LOGO } from '@/lib/data';
 import { HAS_AWARDS } from '@/lib/awards';
 import { CAREERS_OPEN } from '@/lib/careers';
 import PhoneLink from '@/components/PhoneLink';
+import dynamic from 'next/dynamic';
+import type { FooterCompactLabels } from '@/components/FooterCompact';
+
+// Site-polish A-5. Loaded through next/dynamic (still server-rendered) so its
+// code sits in its own async chunk. A static import grew this layout chunk past
+// Turbopack's split size, which changed the <script> list of every page — the
+// 14 SEO TEST A pages included, and they must stay byte-identical.
+const FooterCompact = dynamic(() => import('@/components/FooterCompact'));
 
 type IconComponent = React.ComponentType<{ className?: string }>;
 
@@ -76,7 +84,7 @@ function RedditIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const socialIcons: Partial<Record<string, IconComponent>> = {
+export const socialIcons: Partial<Record<string, IconComponent>> = {
   facebook: Facebook,
   instagram: Instagram,
   youtube: Youtube,
@@ -96,12 +104,24 @@ export const wechatId = WECHAT_ID;
 
 const STAGGER_DELAY_MS = 80;
 
-function SocialIcons({ socialLinks, toggleWechatModal, wechatId: wcId, t, wechatTriggerRef }: {
+export function SocialIcons({
+  socialLinks, toggleWechatModal, wechatId: wcId, t, wechatTriggerRef,
+  containerClassName = 'flex flex-wrap gap-2',
+  containerStyle,
+  itemClassName = 'w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group',
+  iconClassName = 'w-5 h-5 text-white/70 group-hover:text-white transition-colors',
+}: {
   socialLinks: SocialLink[];
   toggleWechatModal: () => void;
   wechatId: string;
   t: ReturnType<typeof useTranslations>;
   wechatTriggerRef?: React.RefObject<HTMLButtonElement | null>;
+  /** Layout overrides for the compact footer (A-5). The defaults are the
+   *  legacy footer's exact classes, so the TEST A pages render unchanged. */
+  containerClassName?: string;
+  containerStyle?: React.CSSProperties;
+  itemClassName?: string;
+  iconClassName?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -125,7 +145,7 @@ function SocialIcons({ socialLinks, toggleWechatModal, wechatId: wcId, t, wechat
   const activeSocials = socialLinks.filter((s) => socialIcons[s.platform]);
 
   return (
-    <div ref={containerRef} className="flex flex-wrap gap-2">
+    <div ref={containerRef} className={containerClassName} style={containerStyle}>
       {activeSocials.map((social, i) => {
         const Icon = socialIcons[social.platform]!;
         const animStyle: React.CSSProperties = {
@@ -133,7 +153,7 @@ function SocialIcons({ socialLinks, toggleWechatModal, wechatId: wcId, t, wechat
           transform: visible ? 'translateY(0) scale(1)' : 'translateY(12px) scale(0.8)',
           transition: `opacity 0.4s ease-out ${i * STAGGER_DELAY_MS}ms, transform 0.4s ease-out ${i * STAGGER_DELAY_MS}ms`,
         };
-        const className = 'w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group';
+        const className = itemClassName;
         if (social.platform === 'wechat') {
           return (
             <button
@@ -146,7 +166,7 @@ function SocialIcons({ socialLinks, toggleWechatModal, wechatId: wcId, t, wechat
               title={t('footer.wechatId', { id: wcId })}
               aria-label={social.label}
             >
-              <Icon className="w-5 h-5 text-white/70 group-hover:text-white transition-colors" aria-hidden="true" />
+              <Icon className={iconClassName} aria-hidden="true" />
             </button>
           );
         }
@@ -160,7 +180,7 @@ function SocialIcons({ socialLinks, toggleWechatModal, wechatId: wcId, t, wechat
             style={{ backgroundColor: 'rgba(255,255,255,0.08)', ...animStyle }}
             aria-label={social.label}
           >
-            <Icon className="w-5 h-5 text-white/70 group-hover:text-white transition-colors" aria-hidden="true" />
+            <Icon className={iconClassName} aria-hidden="true" />
           </a>
         );
       })}
@@ -168,7 +188,7 @@ function SocialIcons({ socialLinks, toggleWechatModal, wechatId: wcId, t, wechat
   );
 }
 
-function WechatModal({ onClose }: { onClose: () => void }) {
+export function WechatModal({ onClose }: { onClose: () => void }) {
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -233,9 +253,29 @@ interface FooterProps {
   /** Drop the /careers quick link (lib/careers.ts). The layout leaves this prop
    *  OUT on the 14 TEST A pages so their props/HTML stay byte-identical. */
   hideCareersLink?: boolean;
+  /** Site-polish A-5: server-translated labels for the compact footer. The
+   *  layout passes this on every page EXCEPT the 14 SEO TEST A pages, which get
+   *  no new prop and keep rendering the legacy footer byte-for-byte. */
+  compact?: FooterCompactLabels;
 }
 
-export default function Footer({ company, socialLinks, services, areas, googleRating, hideCareersLink }: FooterProps) {
+export default function Footer({ compact, ...props }: FooterProps) {
+  if (compact) {
+    return (
+      <FooterCompact
+        company={props.company}
+        socialLinks={props.socialLinks}
+        services={props.services}
+        areas={props.areas}
+        labels={compact}
+      />
+    );
+  }
+  return <LegacyFooter {...props} />;
+}
+
+/** The pre-A-5 footer, unchanged. Still rendered on the 14 SEO TEST A pages. */
+function LegacyFooter({ company, socialLinks, services, areas, googleRating, hideCareersLink }: Omit<FooterProps, 'compact'>) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const [wechatModalOpen, setWechatModalOpen] = useState(false);

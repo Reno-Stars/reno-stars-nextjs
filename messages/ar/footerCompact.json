@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "الشركة",
+    "allServices": "جميع الخدمات →",
+    "trustLine": "مرخّصة · WCB · {liability} CGL · {projects} مشروع · منذ {year}",
+    "member": "عضو: {name}",
+    "languages": "اللغات",
+    "social": "وسائل التواصل الاجتماعي"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "ar",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

@@ -81,6 +81,9 @@ interface Props {
 
 export default function NearMePage({ locale, areas, h1Override, googleRating, reviewCount, variant, nearbyProjects = [], nearbyExact = true, share, shareItemId }: Props) {
   const tRaw = useTranslations("nearMe");
+  // Planning-guide pill labels (site-polish A-5; EN strings unchanged).
+  const tGuides = useTranslations("homeLinks.planningGuides");
+  const tLinks = useTranslations("pageLinks");
   // DI-15: near-me pages carry no prices. The nearMe message copy (service
   // blurbs, FAQ answers — in all 14 languages) quotes price bands; every
   // rendered string is filtered here, keeping the catalogue untouched.
@@ -396,16 +399,16 @@ export default function NearMePage({ locale, areas, h1Override, googleRating, re
       <section className="py-8" style={{ backgroundColor: SURFACE }}>
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="text-xs font-bold uppercase tracking-wider mb-4" style={{ color: TEXT_MID }}>
-            Renovation Planning Guides
+            {tLinks('planningGuides.titleShort')}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {([
-              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: 'How to Choose a Contractor' },
-              { href: '/guides/whole-house-renovation-cost-vancouver', label: 'Renovation Costs 2026' },
-              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: 'Renovation Timeline' },
-              { href: '/blog/renovation-permits-bc-guide', label: 'BC Permits Guide' },
-              { href: '/blog/renovation-financing-vancouver-heloc', label: 'Financing Your Reno' },
-              { href: '/blog/strata-renovation-rules-vancouver', label: 'Strata Rules BC' },
+              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: tGuides('contractor') },
+              { href: '/guides/whole-house-renovation-cost-vancouver', label: tGuides('costs') },
+              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: tGuides('timeline') },
+              { href: '/blog/renovation-permits-bc-guide', label: tGuides('permits') },
+              { href: '/blog/renovation-financing-vancouver-heloc', label: tLinks('planningGuides.financingAlt') },
+              { href: '/blog/strata-renovation-rules-vancouver', label: tGuides('strata') },
             ] as const).map(({ href, label }) => (
               <Link
                 key={href}

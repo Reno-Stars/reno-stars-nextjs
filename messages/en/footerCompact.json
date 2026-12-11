@@ -1,0 +1,10 @@
+{
+  "footerCompact": {
+    "company": "Company",
+    "allServices": "All services →",
+    "trustLine": "Licensed · WCB · {liability} CGL · {projects} projects · Since {year}",
+    "member": "Member: {name}",
+    "languages": "Languages",
+    "social": "Social media"
+  }
+}

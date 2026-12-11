@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "항목별 견적과 단계별 결제 방식 알아보기 →",
+    "planningGuides": {
+      "titleShort": "리노베이션 계획 가이드",
+      "titlePopular": "인기 계획 가이드",
+      "financingAlt": "리노베이션 자금 조달",
+      "costGuide": "2026 리노베이션 비용 가이드"
+    },
+    "cityGuides": {
+      "title": "도시별 리노베이션 가이드"
+    },
+    "features": {
+      "cglInsurance": "CGL 보험",
+      "fiveStarRating": "별점 5점"
+    },
+    "home": {
+      "heroImageAlt": "Reno Stars의 밴쿠버 주택 리노베이션",
+      "heroSlides": "슬라이드",
+      "aboutDetails": "{title} 세부 정보"
+    },
+    "serviceDetail": {
+      "moreResults": "더 많은 시공 결과를 보고 싶으신가요?",
+      "inspirationPrompt": "영감이 필요하신가요?",
+      "designIdeas": "디자인 아이디어 둘러보기 →"
+    },
+    "blogPost": {
+      "moreResults": "더 많은 리노베이션 결과를 보고 싶으신가요?",
+      "beforeAfterLink": "리노베이션 전후 갤러리 보기 →",
+      "designPrompt": "디자인 영감이 필요하신가요?",
+      "authorBio": "메트로 밴쿠버 전역에서 활동하는 리노베이션 전문 회사로, {years}년 이상의 경험, {liability} CGL 보험, WCB 가입, 최대 3년 보증을 갖추고 있습니다.",
+      "reviewsCount": "밴쿠버 고객 {count}명 이상의 후기 읽기 →",
+      "reviews": "밴쿠버 고객 후기 읽기 →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "ko",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

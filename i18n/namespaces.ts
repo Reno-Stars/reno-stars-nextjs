@@ -20,6 +20,7 @@ export const namespaces = [
   'filter',
   'financing',
   'footer',
+  'footerCompact',
   'form',
   'gallery',
   // 'guides' is loaded as a multi-file namespace from messages/<locale>/guides/*.json
@@ -36,6 +37,7 @@ export const namespaces = [
   'modal',
   'nav',
   'nearMe',
+  'pageLinks',
   'process',
   'projects',
   'projectsFaqs',

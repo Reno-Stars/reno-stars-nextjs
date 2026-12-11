@@ -25,6 +25,8 @@ interface HeroSectionProps {
     rating: string;
     realEstateTitle: string;
     realEstateDesc: string;
+    imageAlt: string;
+    slidesLabel: string;
   };
 }
 
@@ -107,7 +109,7 @@ export default function HeroSection({ company, googleRating, translations: t }: 
         src={posterDefaultSrc}
         srcSet={posterSrcSet}
         sizes="100vw"
-        alt="Vancouver home renovation by Reno Stars"
+        alt={t.imageAlt}
         fetchPriority="high"
         decoding="sync"
         onError={(e) => {
@@ -217,7 +219,7 @@ export default function HeroSection({ company, googleRating, translations: t }: 
         </div>
 
         {/* Slide indicators — carousel pagination, not tabs (no associated tabpanels) */}
-        <div className="flex gap-2" role="group" aria-label="Hero slides">
+        <div className="flex gap-2" role="group" aria-label={t.slidesLabel}>
           {slides.map((_, i) => (
             <button
               key={i}

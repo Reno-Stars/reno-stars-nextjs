@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "پیش‌فاکتور جزءبه‌جزء و پرداخت مرحله‌ای ما چگونه است →",
+    "planningGuides": {
+      "titleShort": "راهنماهای برنامه‌ریزی بازسازی",
+      "titlePopular": "راهنماهای پرطرفدار برنامه‌ریزی",
+      "financingAlt": "تأمین مالی بازسازی شما",
+      "costGuide": "راهنمای هزینه بازسازی 2026"
+    },
+    "cityGuides": {
+      "title": "راهنماهای بازسازی بر اساس شهر"
+    },
+    "features": {
+      "cglInsurance": "بیمه CGL",
+      "fiveStarRating": "امتیاز 5 ستاره"
+    },
+    "home": {
+      "heroImageAlt": "بازسازی خانه در ونکوور توسط Reno Stars",
+      "heroSlides": "اسلایدها",
+      "aboutDetails": "جزئیات {title}"
+    },
+    "serviceDetail": {
+      "moreResults": "می‌خواهید نتایج بیشتری ببینید؟",
+      "inspirationPrompt": "به دنبال ایده هستید؟",
+      "designIdeas": "ایده‌های طراحی ما را ببینید →"
+    },
+    "blogPost": {
+      "moreResults": "می‌خواهید نتایج بیشتری از بازسازی‌ها ببینید؟",
+      "beforeAfterLink": "از گالری قبل و بعد ما دیدن کنید →",
+      "designPrompt": "به دنبال ایده برای طراحی هستید؟",
+      "authorBio": "شرکت حرفه‌ای بازسازی در مترو ونکوور با بیش از {years} سال تجربه، بیمه CGL به مبلغ {liability}، پوشش WCB و ضمانت تا 3 سال.",
+      "reviewsCount": "نظر بیش از {count} مشتری ما در ونکوور را بخوانید →",
+      "reviews": "نظر مشتریان ما در ونکوور را بخوانید →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "fa",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}
