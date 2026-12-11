@@ -5,9 +5,9 @@ import { Phone, Mail, MapPin, Facebook, Instagram, Youtube, Linkedin, Star, Shie
 import { WECHAT_ID } from '@/lib/company-config';
 import { useMemo, useState, useCallback, useEffect, useRef, type SVGProps } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { Link, usePathname } from '@/navigation';
+import { Link } from '@/navigation';
 import type { Company, SocialLink, Service, ServiceArea } from '@/lib/types';
-import { locales, localeNames, type Locale } from '@/i18n/config';
+import type { Locale } from '@/i18n/config';
 import { pickLocale } from '@/lib/utils';
 // The footer sits on a navy background, so its gold must stay bright (the
 // AA-darkened GOLD is for light backgrounds). Alias GOLD_ON_DARK → GOLD so every
@@ -17,6 +17,14 @@ import { WORKSAFE_BC_LOGO } from '@/lib/data';
 import { HAS_AWARDS } from '@/lib/awards';
 import { CAREERS_OPEN } from '@/lib/careers';
 import PhoneLink from '@/components/PhoneLink';
+import dynamic from 'next/dynamic';
+import type { FooterCompactLabels } from '@/components/FooterCompact';
+
+// Site-polish A-5. Loaded through next/dynamic (still server-rendered) so its
+// code sits in its own async chunk. A static import grew this layout chunk past
+// Turbopack's split size, which changed the <script> list of every page — the
+// 14 SEO TEST A pages included, and they must stay byte-identical.
+const FooterCompact = dynamic(() => import('@/components/FooterCompact'));
 
 type IconComponent = React.ComponentType<{ className?: string }>;
 
@@ -76,7 +84,7 @@ function RedditIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const socialIcons: Partial<Record<string, IconComponent>> = {
+export const socialIcons: Partial<Record<string, IconComponent>> = {
   facebook: Facebook,
   instagram: Instagram,
   youtube: Youtube,
@@ -96,7 +104,7 @@ export const wechatId = WECHAT_ID;
 
 const STAGGER_DELAY_MS = 80;
 
-function SocialIcons({
+export function SocialIcons({
   socialLinks, toggleWechatModal, wechatId: wcId, t, wechatTriggerRef,
   containerClassName = 'flex flex-wrap gap-2',
   containerStyle,
@@ -180,7 +188,7 @@ function SocialIcons({
   );
 }
 
-function WechatModal({ onClose }: { onClose: () => void }) {
+export function WechatModal({ onClose }: { onClose: () => void }) {
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -488,241 +496,6 @@ function LegacyFooter({ company, socialLinks, services, areas, googleRating, hid
       </div>
 
       {/* WeChat QR Code Modal */}
-      {wechatModalOpen && (
-        <WechatModal onClose={() => { setWechatModalOpen(false); wechatTriggerRef.current?.focus(); }} />
-      )}
-    </footer>
-  );
-}
-
-/* ───────────────────────── Compact footer (site-polish A-5) ─────────────────────────
- * report.md §6.1, with Captain's A-5 rules overriding the mock:
- *  - no Showroom link and no showroom address block;
- *  - two-word city names never break across lines (whitespace-nowrap);
- *  - the language row shows language names only, and all social icons sit on
- *    their own row (none dropped; hrefs and aria-labels unchanged);
- *  - one plain trust line, with no "Fully Insured" wording.
- *
- * It lives in THIS module on purpose: a separate file became an extra client
- * chunk in the layout, which changed the script list in the TEST A pages'
- * HTML. For the same reason it only uses Tailwind utilities that already exist
- * in the site stylesheet (the stylesheet is inlined into every page, TEST A
- * included — a new utility anywhere changes those 14 pages' bytes).
- *
- * Strings not already in a SHELL namespace (nav, footer, label, section,
- * services) arrive pre-translated in `labels`, so nothing is added to the
- * client message payload every page ships.
- */
-
-/** Server-translated strings (namespaces `footerCompact` and `cta`), built in app/[locale]/layout.tsx. */
-export interface FooterCompactLabels {
-  company: string;
-  allServices: string;
-  /** Already interpolated from COMPANY_STATS by the layout. */
-  trustLine: string;
-  /** "Member: Vancouver Construction Network" — the partner's reciprocal link. */
-  member: string;
-  freeQuote: string;
-  languages: string;
-  social: string;
-}
-
-interface FooterCompactProps {
-  company: Company;
-  socialLinks: SocialLink[];
-  services: Pick<Service, 'slug' | 'title'>[];
-  areas: Pick<ServiceArea, 'slug' | 'name'>[];
-  labels: FooterCompactLabels;
-}
-
-/** The six core services, in display order → their `services.<key>` message. */
-const CORE_SERVICES: ReadonlyArray<readonly [slug: string, messageKey: string]> = [
-  ['kitchen', 'kitchen'],
-  ['bathroom', 'bathroom'],
-  ['whole-house', 'wholeHouse'],
-  ['basement', 'basement'],
-  ['cabinet', 'cabinet'],
-  ['commercial', 'commercial'],
-];
-
-const PARTNER_URL = 'https://vancouverconstructionnetwork.com/directory/listing/reno-stars';
-const COMPACT_LINK = 'text-sm text-white/80 hover:text-white transition-colors';
-const COMPACT_HEADING = 'text-sm font-semibold uppercase tracking-wider mb-4';
-
-function FooterCompact({ company, socialLinks, services, areas, labels }: FooterCompactProps) {
-  const t = useTranslations();
-  const locale = useLocale() as Locale;
-  const pathname = usePathname();
-  const [wechatModalOpen, setWechatModalOpen] = useState(false);
-  const wechatTriggerRef = useRef<HTMLButtonElement>(null);
-  const toggleWechatModal = useCallback(() => setWechatModalOpen((prev) => !prev), []);
-
-  const coreServices = useMemo(() => {
-    const present = new Set(services.map((s) => s.slug));
-    return CORE_SERVICES
-      .filter(([slug]) => present.has(slug))
-      .map(([slug, key]) => ({ slug, title: t(`services.${key}.title`) }));
-  }, [services, t]);
-
-  const companyLinks = useMemo(() => [
-    { href: '/about', label: t('nav.about') },
-    { href: '/projects', label: t('nav.projects') },
-    { href: '/reviews', label: t('nav.reviews') },
-    { href: '/workflow', label: t('nav.process') },
-    { href: '/guides', label: t('nav.guides') },
-    { href: '/blog', label: t('nav.blogAndNews') },
-    ...(CAREERS_OPEN ? [{ href: '/careers', label: t('nav.careers') }] : []),
-  ], [t]);
-
-  const socialCount = socialLinks.filter((s) => socialIcons[s.platform]).length;
-
-  return (
-    <footer className="py-10" style={{ backgroundColor: NAVY }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
-          <div className="col-span-2 lg:col-span-1">
-            <OptimizedImage
-              src={company.logo}
-              alt={company.name}
-              width={160}
-              height={36}
-              placeholder="empty"
-              className="h-9 w-auto object-contain rounded bg-white/95 px-2 py-1 mb-3"
-            />
-            <p className="text-sm text-white/80 mb-2">{company.tagline}</p>
-            <p className="text-sm text-white/70">{labels.trustLine}</p>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h2 className={COMPACT_HEADING} style={{ color: GOLD }}>{t('nav.services')}</h2>
-            <ul className="space-y-2">
-              {coreServices.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}` as '/'} className={COMPACT_LINK}>{s.title}</Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/services" className={COMPACT_LINK}>{labels.allServices}</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h2 className={COMPACT_HEADING} style={{ color: GOLD }}>{labels.company}</h2>
-            <ul className="space-y-2">
-              {companyLinks.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href as '/'} className={COMPACT_LINK}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="col-span-2 lg:col-span-1">
-            <h2 className={COMPACT_HEADING} style={{ color: GOLD }}>{t('label.contact')}</h2>
-            <div className="space-y-3">
-              <PhoneLink
-                href={`tel:${company.phone}`}
-                phone={company.phone}
-                trackingLocation="footer"
-                className="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
-              >
-                <Phone className="w-4 h-4 shrink-0" style={{ color: GOLD }} />
-                {company.phone}
-              </PhoneLink>
-              <a
-                href={`mailto:${company.email}`}
-                className="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
-              >
-                <Mail className="w-4 h-4 shrink-0" style={{ color: GOLD }} />
-                {company.email}
-              </a>
-              <Link
-                href="/contact"
-                className="inline-block mt-1 px-4 py-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-90"
-                style={{ backgroundColor: GOLD, color: NAVY }}
-              >
-                {labels.freeQuote}
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Social icons — their own row, every platform kept. A grid whose
-            cells are at most 2.25rem (the legacy w-9) and shrink on narrow
-            phones, so all icons stay on one line at every width. */}
-        <nav aria-label={labels.social} className="mb-5">
-          <SocialIcons
-            socialLinks={socialLinks}
-            toggleWechatModal={toggleWechatModal}
-            wechatId={wechatId}
-            t={t}
-            wechatTriggerRef={wechatTriggerRef}
-            containerClassName="grid gap-1 sm:gap-2"
-            containerStyle={{ gridTemplateColumns: `repeat(${socialCount}, minmax(0, 2.25rem))` }}
-            itemClassName="aspect-square w-full rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group"
-            iconClassName="w-4 h-4 sm:w-5 sm:h-5 text-white/70 group-hover:text-white transition-colors"
-          />
-        </nav>
-
-        {/* Languages — names only. */}
-        <nav aria-label={labels.languages} className="mb-6">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1">
-            {locales.map((l) => (
-              <li key={l} className="whitespace-nowrap">
-                {l === locale ? (
-                  <span lang={l} aria-current="true" className="text-sm font-semibold text-white">
-                    {localeNames[l]}
-                  </span>
-                ) : (
-                  <Link href={pathname || '/'} locale={l} hrefLang={l} lang={l} className={COMPACT_LINK}>
-                    {localeNames[l]}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Service areas — one row; multi-word city names never wrap internally. */}
-        <div className="py-5 mb-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-          <h2 className="text-sm font-semibold text-white mb-2">{t('section.serviceAreas')}</h2>
-          <ul className="flex flex-wrap gap-x-3 gap-y-2">
-            {areas.map((area) => (
-              <li key={area.slug} className="whitespace-nowrap">
-                <Link href={`/areas/${area.slug}` as '/'} className={COMPACT_LINK}>
-                  {pickLocale(area.name, locale)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/70">
-          <p>&copy; {new Date().getFullYear()} {company.name}. {t('footer.allRights')}</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link href="/privacy" className="hover:text-white transition-colors">{t('footer.privacyPolicy')}</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">{t('footer.termsOfService')}</Link>
-            {/* Network Partner backlink — reciprocal footer link for the
-                Vancouver Construction Network partner program (added 2026-06-16). */}
-            <a
-              href={PARTNER_URL}
-              target="_blank"
-              rel="noopener"
-              className="hover:text-white transition-colors inline-flex items-center gap-1"
-            >
-              {labels.member}
-              <span aria-hidden="true" className="text-xs" style={{ color: GOLD }}>↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {wechatModalOpen && (
         <WechatModal onClose={() => { setWechatModalOpen(false); wechatTriggerRef.current?.focus(); }} />
       )}

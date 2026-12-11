@@ -21,8 +21,9 @@ vi.mock('@/navigation', () => ({
 }));
 
 import Footer from '@/components/Footer';
+import FooterCompact from '@/components/FooterCompact';
 import { locales } from '@/i18n/config';
-import type { FooterCompactLabels } from '@/components/Footer';
+import type { FooterCompactLabels } from '@/components/FooterCompact';
 import type { Company, SocialLink } from '@/lib/types';
 
 const company = {
@@ -50,11 +51,15 @@ const labels: FooterCompactLabels = {
   social: 'Social media',
 };
 
+// <Footer compact> renders <FooterCompact> through next/dynamic, which a static
+// render cannot resolve — so the compact markup is rendered directly here, and
+// the delegation is asserted from source below.
 function render(compact?: FooterCompactLabels): string {
-  return renderToStaticMarkup(
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Footer company={company} socialLinks={socialLinks} services={services as any} areas={areas as any} {...(compact ? { compact } : {})} />,
-  );
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  return renderToStaticMarkup(compact
+    ? <FooterCompact company={company} socialLinks={socialLinks} services={services as any} areas={areas as any} labels={compact} />
+    : <Footer company={company} socialLinks={socialLinks} services={services as any} areas={areas as any} />);
+  /* eslint-enable @typescript-eslint/no-explicit-any */
 }
 
 describe('compact footer (A-5)', () => {
@@ -118,6 +123,12 @@ describe('legacy footer (TEST A pages) is untouched', () => {
     expect(legacy).toContain('href="/showroom"');
     expect(legacy).toContain('href="/transparent-pricing"');
     expect(legacy).toContain('footer.licensedInsured');
+  });
+
+  it('<Footer> delegates to the dynamically loaded compact footer when `compact` is set', () => {
+    const src = readFileSync(path.join(process.cwd(), 'components/Footer.tsx'), 'utf8');
+    expect(src).toContain("const FooterCompact = dynamic(() => import('@/components/FooterCompact'));");
+    expect(src).toMatch(/if \(compact\) \{\s*return \(\s*<FooterCompact/);
   });
 
   it('the layout passes `compact` only off the TEST A paths', () => {
