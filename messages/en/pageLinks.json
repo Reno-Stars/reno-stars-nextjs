@@ -1,0 +1,36 @@
+{
+  "pageLinks": {
+    "transparentPricing": "How our itemized quotes and stage payments work →",
+    "planningGuides": {
+      "titleShort": "Renovation Planning Guides",
+      "titlePopular": "Popular Planning Guides",
+      "financingAlt": "Financing Your Reno",
+      "costGuide": "Renovation Cost Guide 2026"
+    },
+    "cityGuides": {
+      "title": "Renovation Guides by City"
+    },
+    "features": {
+      "cglInsurance": "CGL Insurance",
+      "fiveStarRating": "5-Star Rating"
+    },
+    "home": {
+      "heroImageAlt": "Vancouver home renovation by Reno Stars",
+      "heroSlides": "Hero slides",
+      "aboutDetails": "{title} details"
+    },
+    "serviceDetail": {
+      "moreResults": "Want more visual results?",
+      "inspirationPrompt": "Looking for inspiration?",
+      "designIdeas": "Browse our design ideas →"
+    },
+    "blogPost": {
+      "moreResults": "Want to see more renovation results?",
+      "beforeAfterLink": "Visit our before / after gallery →",
+      "designPrompt": "Looking for design inspiration?",
+      "authorBio": "Professional renovation company serving Metro Vancouver with {years}+ years of experience, {liability} CGL insurance, WCB coverage, and up to 3-year warranty.",
+      "reviewsCount": "Read what our {count}+ Vancouver clients say →",
+      "reviews": "Read what our Vancouver clients say →"
+    }
+  }
+}

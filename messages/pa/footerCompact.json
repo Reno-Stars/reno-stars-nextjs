@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "ਕੰਪਨੀ",
+    "allServices": "ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ →",
+    "trustLine": "ਲਾਇਸੰਸਸ਼ੁਦਾ · WCB · {liability} CGL · {projects} ਪ੍ਰੋਜੈਕਟ · {year} ਤੋਂ",
+    "member": "ਮੈਂਬਰ: {name}",
+    "languages": "ਭਾਸ਼ਾਵਾਂ",
+    "social": "ਸੋਸ਼ਲ ਮੀਡੀਆ"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "pa",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

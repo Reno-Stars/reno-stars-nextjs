@@ -9,6 +9,8 @@ interface AboutSectionProps {
     title: string;
     subtitle: string;
     learnMoreLink: string;
+    /** "{title} details" — the list's accessible name; {title} is the card title. */
+    detailsLabel: string;
   };
 }
 
@@ -27,7 +29,7 @@ export default function AboutSection({ items, translations: t }: AboutSectionPro
               <h3 className="text-base font-bold mb-1.5" style={{ color: TEXT }}>{item.title}</h3>
               <p className="text-base leading-relaxed mb-3" style={{ color: TEXT_MID }}>{item.text}</p>
               {item.bulletItems && item.bulletItems.length > 0 && (
-                <ul className="space-y-1 list-none p-0 pl-1" aria-label={item.title + ' details'}>
+                <ul className="space-y-1 list-none p-0 pl-1" aria-label={t.detailsLabel.replace('{title}', item.title)}>
                   {item.bulletItems.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-2 text-sm" style={{ color: TEXT_MID }}>
                       <span className="mt-1.5 w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: GOLD }} aria-hidden="true" />

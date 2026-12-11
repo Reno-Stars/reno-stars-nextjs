@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "Kumpanya",
+    "allServices": "Lahat ng serbisyo →",
+    "trustLine": "Lisensyado · WCB · {liability} CGL · {projects} na proyekto · Mula {year}",
+    "member": "Miyembro: {name}",
+    "languages": "Mga wika",
+    "social": "Social media"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "tl",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

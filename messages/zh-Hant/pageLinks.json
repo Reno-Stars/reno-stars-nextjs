@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "了解我們的分項報價和按階段付款方式 →",
+    "planningGuides": {
+      "titleShort": "裝修規劃指南",
+      "titlePopular": "熱門規劃指南",
+      "financingAlt": "裝修貸款",
+      "costGuide": "2026 裝修費用指南"
+    },
+    "cityGuides": {
+      "title": "各城市裝修指南"
+    },
+    "features": {
+      "cglInsurance": "CGL 保險",
+      "fiveStarRating": "五星評價"
+    },
+    "home": {
+      "heroImageAlt": "Reno Stars 溫哥華住宅裝修",
+      "heroSlides": "首屏輪播",
+      "aboutDetails": "{title}詳情"
+    },
+    "serviceDetail": {
+      "moreResults": "想看更多裝修效果？",
+      "inspirationPrompt": "在找靈感？",
+      "designIdeas": "瀏覽我們的設計靈感 →"
+    },
+    "blogPost": {
+      "moreResults": "想看更多裝修成果？",
+      "beforeAfterLink": "查看我們的裝修前後對比案例 →",
+      "designPrompt": "在找設計靈感？",
+      "authorBio": "大溫哥華地區專業裝修公司，{years}年以上經驗，{liability} CGL保險，WCB工傷保障，至多3年質保。",
+      "reviewsCount": "看看 {count}+ 位溫哥華客戶怎麼說 →",
+      "reviews": "看看溫哥華客戶怎麼說 →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "zh-Hant",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

@@ -403,7 +403,7 @@ export default async function Page({ params }: PageProps) {
   const shareUrl = buildAlternates(`/services/${serviceSlug}/`, locale).canonical;
 
   return (
-    <ClientMessages ns={['areas', 'costGuidesSection', 'cta', 'faq', 'lightbox', 'modal', 'projects', 'serviceBenefits', 'share', 'wholeHouse']}>
+    <ClientMessages ns={['areas', 'costGuidesSection', 'cta', 'faq', 'homeLinks', 'lightbox', 'modal', 'pageLinks', 'projects', 'serviceBenefits', 'share', 'wholeHouse']}>
       {/* No hand-written hero preload: OptimizedImage `priority` now emits the
           real <img> (srcset + fetchpriority=high) in the server HTML, and React
           hoists a matching high-priority preload into <head> from it. The old

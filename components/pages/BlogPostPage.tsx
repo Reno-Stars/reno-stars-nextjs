@@ -260,13 +260,13 @@ export default function BlogPostPage({ locale, post, company, services = [], are
                     conditional block (no related project = no visual-
                     follow-up needed). */}
                 <p className="text-sm mt-4" style={{ color: TEXT_MID }}>
-                  Want to see more renovation results?{' '}
+                  {t('pageLinks.blogPost.moreResults')}{' '}
                   <Link
                     href="/before-after"
                     className="font-semibold underline hover:no-underline"
                     style={{ color: GOLD }}
                   >
-                    Visit our before / after gallery →
+                    {t('pageLinks.blogPost.beforeAfterLink')}
                   </Link>
                 </p>
                 {/* /design/ inbound — CLOSES /design/ rollout 5/5
@@ -280,7 +280,7 @@ export default function BlogPostPage({ locale, post, company, services = [], are
                     the 9-of-9 closed internal-link rollouts on this
                     daily branch + PR #103 combined. */}
                 <p className="text-sm mt-2" style={{ color: TEXT_MID }}>
-                  Looking for design inspiration?{' '}
+                  {t('pageLinks.blogPost.designPrompt')}{' '}
                   <Link
                     href="/design"
                     className="font-semibold underline hover:no-underline"
@@ -303,10 +303,9 @@ export default function BlogPostPage({ locale, post, company, services = [], are
                 block is the right place to give readers a discoverable
                 hop into the full company profile.
 
-                Label is i18n-aware via t('blog.aboutAuthor', defaultValue)
-                fallback — keeps EN/ZH parity using the same locale-aware
-                paragraph above, falls back to English for the 12 locales
-                where the key isn't translated yet. */}
+                Bio and link text come from pageLinks.blogPost.authorBio and
+                cta.aboutTagline in every locale (site-polish A-5; they were
+                EN/ZH-only literals before). */}
             <div className="mt-10 pt-8 border-t" style={{ borderColor: `${TEXT}10` }}>
               <div className="flex gap-4 items-start rounded-xl p-5" style={{ backgroundColor: SURFACE_ALT }}>
                 <div className="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: NAVY }}>
@@ -315,9 +314,10 @@ export default function BlogPostPage({ locale, post, company, services = [], are
                 <div>
                   <p className="font-semibold text-sm" style={{ color: NAVY }}>{company.name}</p>
                   <p className="text-sm mt-1" style={{ color: TEXT_MID }}>
-                    {locale === 'zh'
-                      ? `大温哥华地区专业装修公司，${company.yearsExperience}年以上经验，${company.liabilityCoverage} CGL保险，WCB工伤保障，至多3年质保。`
-                      : `Professional renovation company serving Metro Vancouver with ${company.yearsExperience}+ years of experience, ${company.liabilityCoverage} CGL insurance, WCB coverage, and up to 3-year warranty.`}
+                    {t('pageLinks.blogPost.authorBio', {
+                      years: String(company.yearsExperience),
+                      liability: company.liabilityCoverage,
+                    })}
                   </p>
                   <p className="text-sm mt-2">
                     <Link
@@ -325,7 +325,7 @@ export default function BlogPostPage({ locale, post, company, services = [], are
                       className="font-semibold underline hover:no-underline"
                       style={{ color: GOLD }}
                     >
-                      {locale === 'zh' ? '了解更多关于我们 →' : 'Learn more about Reno Stars →'}
+                      {t('cta.aboutTagline')}
                     </Link>
                   </p>
                 </div>
@@ -522,8 +522,8 @@ export default function BlogPostPage({ locale, post, company, services = [], are
               style={{ color: NAVY }}
             >
               {flooredCount > 0
-                ? `Read what our ${flooredCount}+ Vancouver clients say →`
-                : 'Read what our Vancouver clients say →'}
+                ? t('pageLinks.blogPost.reviewsCount', { count: String(flooredCount) })
+                : t('pageLinks.blogPost.reviews')}
             </Link>
             <span aria-hidden="true" className="hidden sm:inline" style={{ color: TEXT_MUTED }}>·</span>
             <Link

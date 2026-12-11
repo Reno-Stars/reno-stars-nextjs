@@ -67,7 +67,7 @@ export default async function Page({ params }: PageProps) {
   ];
 
   return (
-    <ClientMessages ns={['areas', 'cta', 'projects']}>
+    <ClientMessages ns={['areas', 'cta', 'homeLinks', 'projects']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       <FAQSchema faqs={areasFaqs} locale={locale} />
       <AreasPage locale={locale as Locale} areas={areas.map((a) => ({ id: a.id, slug: a.slug, name: a.name, description: a.description && stripPriceDeep(a.description) }))} company={company} areasFaqs={areasFaqs} />

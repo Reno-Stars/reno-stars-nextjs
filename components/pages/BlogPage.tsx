@@ -22,6 +22,8 @@ interface BlogPageProps {
   totalPages?: number;
   totalCount?: number;
   perPage?: number;
+  /** service-area slug → localized name, for the city-guide pills. */
+  cityNames?: Record<string, string>;
 }
 
 export default function BlogPage({
@@ -32,8 +34,15 @@ export default function BlogPage({
   totalPages = 1,
   totalCount = 0,
   perPage = 10,
+  cityNames,
 }: BlogPageProps) {
   const t = useTranslations();
+  // Site-polish A-5: pill labels that were hardcoded English (EN unchanged).
+  const tGuides = useTranslations('homeLinks.planningGuides');
+  const tLinks = useTranslations('pageLinks');
+  // City pill labels use the service-area names from the DB (already localized
+  // for the Footer/areas pages); unknown slugs keep the English label.
+  const cityName = (slug: string, fallback: string) => cityNames?.[slug] || fallback;
   const localizedPosts = useMemo(() => blogPosts.map((p) => ({
     slug: p.slug,
     title: pickLocale(p.title, locale),
@@ -263,16 +272,16 @@ export default function BlogPage({
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 mb-3 justify-center">
             <BookOpen size={16} style={{ color: GOLD }} />
-            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: TEXT_MUTED }}>Popular Planning Guides</p>
+            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: TEXT_MUTED }}>{tLinks('planningGuides.titlePopular')}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
             {([
-              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: 'How to Choose a Contractor' },
-              { href: '/guides/whole-house-renovation-cost-vancouver', label: 'Renovation Costs 2026' },
-              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: 'Renovation Timeline' },
-              { href: '/blog/renovation-permits-bc-guide', label: 'BC Permits Guide' },
-              { href: '/blog/renovation-financing-vancouver-heloc', label: 'Financing Your Reno' },
-              { href: '/blog/strata-renovation-rules-vancouver', label: 'Strata Rules BC' },
+              { href: '/blog/how-to-choose-renovation-contractor-vancouver', label: tGuides('contractor') },
+              { href: '/guides/whole-house-renovation-cost-vancouver', label: tGuides('costs') },
+              { href: '/blog/renovation-timeline-how-long-does-each-project-take', label: tGuides('timeline') },
+              { href: '/blog/renovation-permits-bc-guide', label: tGuides('permits') },
+              { href: '/blog/renovation-financing-vancouver-heloc', label: tLinks('planningGuides.financingAlt') },
+              { href: '/blog/strata-renovation-rules-vancouver', label: tGuides('strata') },
             ] as const).map(({ href, label }) => (
               <Link
                 key={href}
@@ -294,20 +303,20 @@ export default function BlogPage({
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 mb-3 justify-center">
             <BookOpen size={16} style={{ color: GOLD }} />
-            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: TEXT_MUTED }}>Renovation Guides by City</p>
+            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: TEXT_MUTED }}>{tLinks('cityGuides.title')}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
             {([
-              { href: '/blog/vancouver-home-renovation-guide-2026', label: 'Vancouver' },
-              { href: '/blog/burnaby-home-renovation-guide-2026', label: 'Burnaby' },
-              { href: '/blog/richmond-home-renovation-guide-2026', label: 'Richmond' },
-              { href: '/blog/surrey-home-renovation-guide-2026', label: 'Surrey' },
-              { href: '/blog/north-vancouver-home-renovation-guide-2026', label: 'North Vancouver' },
-              { href: '/blog/coquitlam-home-renovation-guide-2026', label: 'Coquitlam' },
-              { href: '/blog/langley-home-renovation-guide-2026', label: 'Langley' },
-              { href: '/blog/delta-home-renovation-guide-2026', label: 'Delta' },
-              { href: '/blog/maple-ridge-home-renovation-guide-2026', label: 'Maple Ridge' },
-              { href: '/blog/west-vancouver-home-renovation-guide-2026', label: 'West Vancouver' },
+              { href: '/blog/vancouver-home-renovation-guide-2026', label: cityName('vancouver', 'Vancouver') },
+              { href: '/blog/burnaby-home-renovation-guide-2026', label: cityName('burnaby', 'Burnaby') },
+              { href: '/blog/richmond-home-renovation-guide-2026', label: cityName('richmond', 'Richmond') },
+              { href: '/blog/surrey-home-renovation-guide-2026', label: cityName('surrey', 'Surrey') },
+              { href: '/blog/north-vancouver-home-renovation-guide-2026', label: cityName('north-vancouver', 'North Vancouver') },
+              { href: '/blog/coquitlam-home-renovation-guide-2026', label: cityName('coquitlam', 'Coquitlam') },
+              { href: '/blog/langley-home-renovation-guide-2026', label: cityName('langley', 'Langley') },
+              { href: '/blog/delta-home-renovation-guide-2026', label: cityName('delta', 'Delta') },
+              { href: '/blog/maple-ridge-home-renovation-guide-2026', label: cityName('maple-ridge', 'Maple Ridge') },
+              { href: '/blog/west-vancouver-home-renovation-guide-2026', label: cityName('west-vancouver', 'West Vancouver') },
             ] as const).map(({ href, label }) => (
               <Link
                 key={href}

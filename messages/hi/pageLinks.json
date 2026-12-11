@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "हमारे मदवार कोटेशन और चरणबद्ध भुगतान कैसे काम करते हैं →",
+    "planningGuides": {
+      "titleShort": "रेनोवेशन योजना गाइड",
+      "titlePopular": "लोकप्रिय योजना गाइड",
+      "financingAlt": "अपने रेनोवेशन के लिए वित्तपोषण",
+      "costGuide": "रेनोवेशन लागत गाइड 2026"
+    },
+    "cityGuides": {
+      "title": "शहर के अनुसार रेनोवेशन गाइड"
+    },
+    "features": {
+      "cglInsurance": "CGL बीमा",
+      "fiveStarRating": "5-स्टार रेटिंग"
+    },
+    "home": {
+      "heroImageAlt": "Reno Stars द्वारा वैंकूवर में घर का रेनोवेशन",
+      "heroSlides": "स्लाइड",
+      "aboutDetails": "{title} का विवरण"
+    },
+    "serviceDetail": {
+      "moreResults": "और परिणाम देखना चाहते हैं?",
+      "inspirationPrompt": "प्रेरणा ढूँढ रहे हैं?",
+      "designIdeas": "हमारे डिज़ाइन विचार देखें →"
+    },
+    "blogPost": {
+      "moreResults": "रेनोवेशन के और परिणाम देखना चाहते हैं?",
+      "beforeAfterLink": "हमारी पहले और बाद की गैलरी देखें →",
+      "designPrompt": "डिज़ाइन के लिए प्रेरणा ढूँढ रहे हैं?",
+      "authorBio": "मेट्रो वैंकूवर में सेवा देने वाली पेशेवर रेनोवेशन कंपनी: {years}+ वर्षों का अनुभव, {liability} CGL बीमा, WCB कवरेज और 3 वर्ष तक की वारंटी।",
+      "reviewsCount": "पढ़ें हमारे {count}+ वैंकूवर ग्राहक क्या कहते हैं →",
+      "reviews": "पढ़ें हमारे वैंकूवर ग्राहक क्या कहते हैं →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

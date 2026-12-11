@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "ਸਾਡੀ ਵੇਰਵੇਵਾਰ ਕੋਟੇਸ਼ਨ ਅਤੇ ਪੜਾਅਵਾਰ ਭੁਗਤਾਨ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਨ →",
+    "planningGuides": {
+      "titleShort": "ਰੈਨੋਵੇਸ਼ਨ ਦੀ ਯੋਜਨਾ ਲਈ ਗਾਈਡਾਂ",
+      "titlePopular": "ਪ੍ਰਸਿੱਧ ਯੋਜਨਾ ਗਾਈਡਾਂ",
+      "financingAlt": "ਆਪਣੀ ਰੈਨੋਵੇਸ਼ਨ ਲਈ ਵਿੱਤ",
+      "costGuide": "ਰੈਨੋਵੇਸ਼ਨ ਲਾਗਤ ਗਾਈਡ 2026"
+    },
+    "cityGuides": {
+      "title": "ਸ਼ਹਿਰ ਅਨੁਸਾਰ ਰੈਨੋਵੇਸ਼ਨ ਗਾਈਡਾਂ"
+    },
+    "features": {
+      "cglInsurance": "CGL ਬੀਮਾ",
+      "fiveStarRating": "5-ਸਿਤਾਰਾ ਰੇਟਿੰਗ"
+    },
+    "home": {
+      "heroImageAlt": "Reno Stars ਵੱਲੋਂ ਵੈਨਕੂਵਰ ਵਿੱਚ ਘਰ ਦੀ ਰੈਨੋਵੇਸ਼ਨ",
+      "heroSlides": "ਸਲਾਈਡਾਂ",
+      "aboutDetails": "{title} ਦੇ ਵੇਰਵੇ"
+    },
+    "serviceDetail": {
+      "moreResults": "ਹੋਰ ਨਤੀਜੇ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+      "inspirationPrompt": "ਪ੍ਰੇਰਨਾ ਲੱਭ ਰਹੇ ਹੋ?",
+      "designIdeas": "ਸਾਡੇ ਡਿਜ਼ਾਈਨ ਵਿਚਾਰ ਦੇਖੋ →"
+    },
+    "blogPost": {
+      "moreResults": "ਰੈਨੋਵੇਸ਼ਨ ਦੇ ਹੋਰ ਨਤੀਜੇ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+      "beforeAfterLink": "ਸਾਡੀ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਦੀ ਗੈਲਰੀ ਦੇਖੋ →",
+      "designPrompt": "ਡਿਜ਼ਾਈਨ ਲਈ ਪ੍ਰੇਰਨਾ ਲੱਭ ਰਹੇ ਹੋ?",
+      "authorBio": "ਮੈਟਰੋ ਵੈਨਕੂਵਰ ਵਿੱਚ ਸੇਵਾ ਦੇਣ ਵਾਲੀ ਪੇਸ਼ੇਵਰ ਰੈਨੋਵੇਸ਼ਨ ਕੰਪਨੀ: {years}+ ਸਾਲਾਂ ਦਾ ਤਜਰਬਾ, {liability} CGL ਬੀਮਾ, WCB ਕਵਰੇਜ ਅਤੇ 3 ਸਾਲ ਤੱਕ ਦੀ ਵਾਰੰਟੀ।",
+      "reviewsCount": "ਪੜ੍ਹੋ ਸਾਡੇ ਵੈਨਕੂਵਰ ਦੇ {count}+ ਗਾਹਕ ਕੀ ਕਹਿੰਦੇ ਹਨ →",
+      "reviews": "ਪੜ੍ਹੋ ਸਾਡੇ ਵੈਨਕੂਵਰ ਦੇ ਗਾਹਕ ਕੀ ਕਹਿੰਦੇ ਹਨ →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "pa",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

@@ -68,7 +68,7 @@ export default async function Page({ params }: PageProps) {
   ];
 
   return (
-    <ClientMessages ns={['process']}>
+    <ClientMessages ns={['pageLinks', 'process']}>
       <BreadcrumbSchema items={breadcrumbs} locale={locale} />
       <FAQSchema faqs={faqs} locale={locale} />
       <ProcessPage company={company} locale={locale as Locale} googleRating={googleReviews.rating} />

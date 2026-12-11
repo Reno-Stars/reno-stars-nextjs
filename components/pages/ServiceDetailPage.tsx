@@ -257,18 +257,16 @@ export default function ServiceDetailPage({ locale, serviceSlug, company, servic
               process). ~126 surfaces (9 services × 14 locales) now
               pass body-content link equity to /workflow/.
 
-              Label is English-only — matches the precedent set by the
-              Related Services /about/ CTA below in the same file, and
-              the Cost-Guides section above. i18n keys not wired up;
-              URL routes to localized /[locale]/workflow/ via the
-              navigation Link helper. */}
+              Label: homeLinks.processStepByStep (translated in site-polish
+              A-5; it was an English literal). URL routes to localized
+              /[locale]/workflow/ via the navigation Link helper. */}
           <p className="text-center mt-8 text-sm" style={{ color: TEXT_MID }}>
             <Link
               href="/workflow"
               className="font-semibold underline hover:no-underline"
               style={{ color: GOLD }}
             >
-              See our renovation process step-by-step →
+              {t('homeLinks.processStepByStep')}
             </Link>
           </p>
 
@@ -299,13 +297,13 @@ export default function ServiceDetailPage({ locale, serviceSlug, company, servic
       <section className="py-6 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: SURFACE }}>
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm" style={{ color: TEXT_MID }}>
-            Want more visual results?{' '}
+            {t('pageLinks.serviceDetail.moreResults')}{' '}
             <Link
               href="/before-after"
               className="font-semibold underline hover:no-underline"
               style={{ color: GOLD }}
             >
-              See our before / after renovation gallery →
+              {t('homeLinks.beforeAfterGallery')}
             </Link>
           </p>
           {/* /design/ inbound — 3rd surface of /design/ rollout
@@ -316,13 +314,13 @@ export default function ServiceDetailPage({ locale, serviceSlug, company, servic
               naturally bounce between "what could it look like" (design)
               and "what does the finished result look like" (before/after). */}
           <p className="text-sm mt-2" style={{ color: TEXT_MID }}>
-            Looking for inspiration?{' '}
+            {t('pageLinks.serviceDetail.inspirationPrompt')}{' '}
             <Link
               href="/design"
               className="font-semibold underline hover:no-underline"
               style={{ color: GOLD }}
             >
-              Browse our design ideas →
+              {t('pageLinks.serviceDetail.designIdeas')}
             </Link>
           </p>
         </div>
@@ -482,7 +480,7 @@ export default function ServiceDetailPage({ locale, serviceSlug, company, servic
                 className="font-semibold underline hover:no-underline"
                 style={{ color: GOLD }}
               >
-                Learn more about Reno Stars →
+                {t('cta.aboutTagline')}
               </Link>
             </p>
           </div>
@@ -552,7 +550,7 @@ export default function ServiceDetailPage({ locale, serviceSlug, company, servic
                 className="font-semibold underline hover:no-underline"
                 style={{ color: GOLD }}
               >
-                See all service areas →
+                {t('cta.serviceAreasTagline')}
               </Link>
             </p>
             {/* 2026-06-02: featured-area cross-link, EN + bathroom-only for

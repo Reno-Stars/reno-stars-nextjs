@@ -52,6 +52,7 @@ export default function FinancingPage({ locale: _locale }: FinancingPageProps) {
     })),
   );
   const tCta = useTranslations("cta");
+  const tLinks = useTranslations("pageLinks");
 
   const financingOptions = [
     {
@@ -311,6 +312,17 @@ export default function FinancingPage({ locale: _locale }: FinancingPageProps) {
               style={{ color: GOLD }}
             >
               {tCta('serviceAreasTagline')}
+            </Link>
+          </p>
+          {/* Site-polish A-5: /transparent-pricing/ lost its footer link; this
+              and the /workflow/ step-3 link are its body inbound. */}
+          <p className="text-center mt-2 text-sm" style={{ color: TEXT_MID }}>
+            <Link
+              href="/transparent-pricing"
+              className="font-semibold underline hover:no-underline"
+              style={{ color: GOLD }}
+            >
+              {tLinks('transparentPricing')}
             </Link>
           </p>
         </div>

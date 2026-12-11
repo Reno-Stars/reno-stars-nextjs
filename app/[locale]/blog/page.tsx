@@ -5,7 +5,7 @@ import BlogPage from '@/components/pages/BlogPage';
 import FaqSection from '@/components/home/FaqSection';
 import { BreadcrumbSchema, BlogSchema, ItemListSchema, FAQSchema } from '@/components/structured-data';
 import { getBaseUrl, buildAlternates, buildOgImageUrl, SITE_NAME, buildAlternateLocales, pickLocale } from '@/lib/utils';
-import { getCompanyFromDb, getBlogPostsPaginatedFromDb, getBlogPostsFromDb, BLOG_POSTS_PER_PAGE } from '@/lib/db/queries';
+import { getCompanyFromDb, getBlogPostsPaginatedFromDb, getBlogPostsFromDb, getServiceAreasForNav, BLOG_POSTS_PER_PAGE } from '@/lib/db/queries';
 import ClientMessages from '@/components/ClientMessages';
 
 interface PageProps {
@@ -55,7 +55,7 @@ export default async function Page({ params, searchParams }: PageProps) {
 
   const currentPage = Math.max(1, parseInt(page || '1', 10) || 1);
 
-  const [t, mt, ft, bt, company, paginatedPosts, allPosts] = await Promise.all([
+  const [t, mt, ft, bt, company, paginatedPosts, allPosts, areas] = await Promise.all([
     getTranslations({ locale, namespace: 'nav' }),
     getTranslations({ locale, namespace: 'metadata.blog' }),
     getTranslations({ locale, namespace: 'faq' }),
@@ -63,7 +63,13 @@ export default async function Page({ params, searchParams }: PageProps) {
     getCompanyFromDb(),
     getBlogPostsPaginatedFromDb(currentPage, BLOG_POSTS_PER_PAGE),
     getBlogPostsFromDb(),
+    getServiceAreasForNav(),
   ]);
+  // City-guide pill labels in the reader's language (site-polish A-5). EN keeps
+  // the component's own English labels, so its output is unchanged.
+  const cityNames = locale === 'en'
+    ? undefined
+    : Object.fromEntries(areas.map((a) => [a.slug, pickLocale(a.name, locale as Locale)]));
   const breadcrumbs = [
     { name: t('home'), url: `/${locale}/` },
     { name: t('blog'), url: `/${locale}/blog/` },
@@ -90,7 +96,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   };
 
   return (
-    <ClientMessages ns={['areas', 'blog', 'cta', 'projects']}>
+    <ClientMessages ns={['areas', 'blog', 'cta', 'homeLinks', 'pageLinks', 'projects']}>
       {currentPage > 1 && (
         <link rel="prev" href={`${baseUrl}/${locale}/blog/${currentPage === 2 ? '' : `?page=${currentPage - 1}`}`} />
       )}
@@ -131,6 +137,7 @@ export default async function Page({ params, searchParams }: PageProps) {
         totalPages={paginatedPosts.totalPages}
         totalCount={paginatedPosts.totalCount}
         perPage={BLOG_POSTS_PER_PAGE}
+        cityNames={cityNames}
       />
       {/* Blog index FAQ accordion — source: on-page scanner finding on-page-3a8e1f2b3c4d (2026-08-05). */}
       {currentPage === 1 && (

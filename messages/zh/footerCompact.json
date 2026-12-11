@@ -1,0 +1,17 @@
+{
+  "footerCompact": {
+    "company": "公司",
+    "allServices": "全部服务 →",
+    "trustLine": "持牌经营 · WCB · {liability} CGL · {projects} 个项目 · 始于 {year} 年",
+    "member": "会员：{name}",
+    "languages": "语言",
+    "social": "社交媒体"
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "zh",
+    "tier": "hand-translation",
+    "note": "Compact footer labels (rendered server-side, passed as props)."
+  }
+}

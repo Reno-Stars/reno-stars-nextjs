@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "Paano gumagana ang aming itemized na quote at bayad ayon sa yugto →",
+    "planningGuides": {
+      "titleShort": "Gabay sa Pagpaplano ng Renovation",
+      "titlePopular": "Mga Sikat na Gabay sa Pagpaplano",
+      "financingAlt": "Pagpopondo ng Iyong Renovation",
+      "costGuide": "Gabay sa Gastos ng Renovation 2026"
+    },
+    "cityGuides": {
+      "title": "Mga Gabay sa Renovation ayon sa Lungsod"
+    },
+    "features": {
+      "cglInsurance": "CGL Insurance",
+      "fiveStarRating": "5-Star na Rating"
+    },
+    "home": {
+      "heroImageAlt": "Renovation ng bahay sa Vancouver ng Reno Stars",
+      "heroSlides": "Mga slide",
+      "aboutDetails": "Mga detalye ng {title}"
+    },
+    "serviceDetail": {
+      "moreResults": "Gusto mo bang makakita ng higit pang resulta?",
+      "inspirationPrompt": "Naghahanap ng inspirasyon?",
+      "designIdeas": "Tingnan ang aming mga ideya sa disenyo →"
+    },
+    "blogPost": {
+      "moreResults": "Gusto mo bang makakita ng higit pang resulta ng renovation?",
+      "beforeAfterLink": "Bisitahin ang aming gallery ng bago at pagkatapos →",
+      "designPrompt": "Naghahanap ng inspirasyon sa disenyo?",
+      "authorBio": "Propesyonal na kumpanya ng renovation sa Metro Vancouver na may {years}+ taong karanasan, {liability} CGL insurance, WCB coverage, at warranty na hanggang 3 taon.",
+      "reviewsCount": "Basahin ang sinasabi ng aming {count}+ kliyente sa Vancouver →",
+      "reviews": "Basahin ang sinasabi ng aming mga kliyente sa Vancouver →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "tl",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "pageLinks": {
+    "transparentPricing": "Как устроены наши детальные сметы и поэтапная оплата →",
+    "planningGuides": {
+      "titleShort": "Руководства по планированию ремонта",
+      "titlePopular": "Популярные руководства по планированию",
+      "financingAlt": "Как финансировать ремонт",
+      "costGuide": "Руководство по стоимости ремонта 2026"
+    },
+    "cityGuides": {
+      "title": "Руководства по ремонту по городам"
+    },
+    "features": {
+      "cglInsurance": "Страхование CGL",
+      "fiveStarRating": "Рейтинг 5 звёзд"
+    },
+    "home": {
+      "heroImageAlt": "Ремонт дома в Ванкувере от Reno Stars",
+      "heroSlides": "Слайды",
+      "aboutDetails": "{title}: подробнее"
+    },
+    "serviceDetail": {
+      "moreResults": "Хотите увидеть больше результатов?",
+      "inspirationPrompt": "Ищете вдохновение?",
+      "designIdeas": "Посмотреть наши дизайнерские идеи →"
+    },
+    "blogPost": {
+      "moreResults": "Хотите увидеть больше результатов ремонта?",
+      "beforeAfterLink": "Галерея «до и после» →",
+      "designPrompt": "Ищете идеи для дизайна?",
+      "authorBio": "Профессиональная ремонтная компания в Метро Ванкувере: опыт более {years} лет, страхование CGL на {liability}, покрытие WCB и гарантия до 3 лет.",
+      "reviewsCount": "Отзывы более {count} наших клиентов из Ванкувера →",
+      "reviews": "Отзывы наших клиентов из Ванкувера →"
+    }
+  },
+  "_translation_meta": {
+    "source": "hand-written (site-polish A-5, 2026-12-11)",
+    "source_lang": "en",
+    "target_lang": "ru",
+    "tier": "hand-translation",
+    "note": "Link and label strings moved out of page components; native review welcome."
+  }
+}

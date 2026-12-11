@@ -83,6 +83,13 @@ export default function AreasPage({ locale, areas, company, areasFaqs }: AreasPa
               </Link>
             ))}
           </div>
+          {/* Site-polish A-5: /renovation-near-me/ lost its footer link; keep a
+              body link from the areas hub (report.md §6.1). */}
+          <p className="text-center mt-8 text-sm">
+            <Link href="/renovation-near-me" className="font-semibold underline hover:no-underline" style={{ color: GOLD }}>
+              {t('homeLinks.nearMe')}
+            </Link>
+          </p>
         </div>
       </section>
 
