@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { renderToStaticMarkup } from 'react-dom/server';
 import TrustBadgesSection, { trustBadgeGridClass } from '@/components/home/TrustBadgesSection';
 import { TEST_A_FROZEN_MESSAGES, withTestAFrozenMessages } from '@/lib/seo/test-a';
@@ -60,10 +59,12 @@ describe('TEST A keeps the pre-change basement copy in the shell payload', () =>
     expect(withTestAFrozenMessages(m)).toBe(m);
   });
 
-  it('freezes the exact strings main shipped (so the 14 pages stay byte-identical)', () => {
-    const main = JSON.parse(execFileSync('git', ['show', '4eb0be13:messages/en/services.json'], { encoding: 'utf8' }));
-    expect(TEST_A_FROZEN_MESSAGES['services.basement.description']).toBe(main.services.basement.description);
-    expect(TEST_A_FROZEN_MESSAGES['services.basement.longDescription']).toBe(main.services.basement.longDescription);
+  it('freezes the exact strings main (4eb0be13) shipped, so the 14 pages stay byte-identical', () => {
+    // Literal copies: CI clones with depth 1, so main's file cannot be read via git here.
+    expect(TEST_A_FROZEN_MESSAGES['services.basement.description']).toBe(
+      'Convert your basement into functional living space. Ranked 3rd in Best of Vancouver.');
+    expect(TEST_A_FROZEN_MESSAGES['services.basement.longDescription']).toBe(
+      'Unlock the full potential of your home with our award-winning basement remodeling services. Whether you want a home theater, gym, guest suite, or home office, we transform underutilized basements into beautiful, functional living spaces.');
   });
 });
 
