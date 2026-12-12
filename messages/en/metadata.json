@@ -3,8 +3,8 @@
     "home": {
       "title": "Vancouver Renovation Contractor | Reno Stars",
       "titleRated": "{rating}-Star Vancouver Renovation Contractor | Reno Stars",
-      "description": "Kitchen, bathroom, basement and whole-home renovations across Metro Vancouver. {years}+ years, $5M CGL insured, 3-year warranty. Free quote in 24 hours.",
-      "descriptionRated": "Rated {rating}/5 from {reviewCount} Google reviews. Kitchen, bathroom, basement and whole-home renovations across Metro Vancouver. Free quote in 24 hours."
+      "description": "Kitchen, bathroom, basement and whole-home renovations across Metro Vancouver. {years}+ years, $5M CGL insured, 3-year warranty. Free quotes.",
+      "descriptionRated": "Rated {rating}/5 from {reviewCount} Google reviews. Kitchen, bathroom, basement and whole-home renovations across Metro Vancouver. Free quotes."
     },
     "services": {
       "title": "Vancouver Renovation Services — $5M Insured | Reno Stars",
@@ -47,8 +47,8 @@
       "description": "Expert {service} in {area} by Reno Stars. {years}+ years experience, $5M CGL insurance, active WCB coverage, up to 3 years warranty. Free quote today."
     },
     "areas": {
-      "title": "Renovation Near You | 17 Metro Vancouver Areas | Reno Stars",
-      "description": "Reno Stars serves 17 communities across Metro Vancouver and the Fraser Valley. Find renovation services in your city and get a free quote."
+      "title": "Renovation Near You | 15 Metro Vancouver Areas | Reno Stars",
+      "description": "Reno Stars serves 15 communities across Metro Vancouver and the Fraser Valley. Find renovation services in your city and get a free quote."
     },
     "area": {
       "title": "{area} Renovation Contractor | Reno Stars",
@@ -124,11 +124,11 @@
     },
     "features": {
       "title": "$5M Insured, 3-Year Warranty | Why Reno Stars",
-      "description": "What makes Reno Stars different: $5M CGL insurance, WCB coverage, 3-year workmanship warranty, bilingual team, five-star Google reviews. Vancouver."
+      "description": "What makes Reno Stars different: $5M CGL insurance, WCB coverage, up to 3-year warranty on plumbing & electrical, bilingual team, five-star Google reviews. Vancouver."
     },
     "nearMe": {
       "title": "Home Renovation Near Me | Metro Vancouver | Reno Stars",
-      "description": "Top-rated renovation company near you in Vancouver, Richmond, Burnaby, Surrey + 14 Metro Vancouver cities. 5-Star Google-rated, 20+ yrs, $5M insured."
+      "description": "Top-rated renovation company near you in Vancouver, Richmond, Burnaby, Surrey + 11 more Metro Vancouver cities. 5-Star Google-rated, 20+ yrs, $5M insured."
     },
     "localBusinessDescription": "Professional home renovation services in Metro Vancouver. Kitchen, bathroom, whole house renovations. Licensed, insured with up to $5M CGL insurance, active WCB coverage, and up to 3 years warranty.",
     "careers": {

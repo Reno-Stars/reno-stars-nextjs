@@ -30,7 +30,7 @@
     "success": "谢谢你！您的消息已成功发送。",
     "successTitle": "消息已发送！",
     "error": "出了点问题。请再试一次。",
-    "responsePromise": "我们会在 24 小时内回复并提供详细的估价。"
+    "responsePromise": "我们会在 24 小时内回复。"
   },
   "_translation_meta": {
     "source": "translate.googleapis.com (free, no API key)",

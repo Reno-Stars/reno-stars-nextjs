@@ -76,12 +76,12 @@ async function seed() {
         slug: 'basement',
         titleEn: 'Basement Remodeling',
         titleZh: '地下室改造',
-        descriptionEn: 'Convert your basement into functional living space. Ranked 3rd in Best of Vancouver.',
-        descriptionZh: '将地下室改造为功能性生活空间。温哥华最佳排名第三。',
+        descriptionEn: 'Convert your basement into functional living space.',
+        descriptionZh: '将地下室改造为功能性生活空间。',
         longDescriptionEn:
-          'Unlock the full potential of your home with our award-winning basement remodeling services. Whether you want a home theater, gym, guest suite, or home office, we transform underutilized basements into beautiful, functional living spaces.',
+          'Unlock the full potential of your home with our basement remodeling services. Whether you want a home theater, gym, guest suite, or home office, we transform underutilized basements into beautiful, functional living spaces.',
         longDescriptionZh:
-          '通过我们屡获殊荣的地下室改造服务，释放您家的全部潜力。无论您想要家庭影院、健身房、客房套间还是家庭办公室，我们都能将闲置的地下室改造成美丽实用的生活空间。',
+          '通过我们的地下室改造服务，释放您家的全部潜力。无论您想要家庭影院、健身房、客房套间还是家庭办公室，我们都能将闲置的地下室改造成美丽实用的生活空间。',
         iconName: 'ArrowDown',
         iconUrl: '/icons/services/arrow-down.svg',
         displayOrder: 4,
@@ -279,16 +279,9 @@ async function seed() {
   await db
     .insert(trustBadges)
     .values([
-      {
-        badgeEn: 'Ranking 3rd in Best of Vancouver',
-        badgeZh: '温哥华最佳排名第三',
-        displayOrder: 1,
-      },
-      {
-        badgeEn: '3 Best Basement Remodeling Companies',
-        badgeZh: '三大最佳地下室改造公司',
-        displayOrder: 2,
-      },
+      // 2026-12-12: the 'Ranking 3rd in Best of Vancouver' and
+      // '3 Best Basement Remodeling Companies' badges were withdrawn by owner
+      // decision (B-class facts PR). Do not re-add them.
       {
         badgeEn: '5-Star Google Rating',
         badgeZh: 'Google 五星好评',

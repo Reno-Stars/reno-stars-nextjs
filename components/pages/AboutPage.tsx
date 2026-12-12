@@ -278,7 +278,7 @@ export default function AboutPage({ locale, company, badges }: AboutPageProps) {
 
           {/* Badges */}
           {badges.length > 0 && (
-            <div className="grid sm:grid-cols-3 gap-3">
+            <div className={badges.length >= 3 ? 'grid sm:grid-cols-3 gap-3' : badges.length === 2 ? 'grid sm:grid-cols-2 gap-3' : 'grid gap-3 max-w-md'}>
               {badges.map((badge) => (
                 <div key={badge.en} className="flex items-center gap-2 p-3 rounded-lg text-sm font-medium" style={{ backgroundColor: GOLD_PALE, color: NAVY }}>
                   <Award size={16} className="flex-shrink-0" style={{ color: GOLD }} />
