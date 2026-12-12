@@ -20,11 +20,11 @@
         },
         "included": {
           "title": "Main-d'œuvre, matériaux, gestion, nettoyage",
-          "body": "Les devis couvrent la main-d'œuvre, les matériaux, la gestion de projet et le nettoyage. Les permis sont inclus lorsqu'ils s'appliquent à votre projet."
+          "body": "Les devis couvrent la main-d'œuvre, les matériaux, la gestion de projet et le nettoyage. L'inclusion des permis et des frais de permis municipaux dépend du projet et est précisée dans votre devis et votre contrat."
         },
         "exclusions": {
           "title": "Les exclusions sont écrites, pas dissimulées",
-          "body": "Un devis peut exclure les frais de permis et d'inspection municipale, ainsi que les coûts liés aux conditions cachées découvertes une fois les murs ouverts : dommages structurels, câblage ou plomberie vétustes. Le cas échéant, c'est indiqué sur le devis."
+          "body": "L'inclusion des permis et des frais de permis municipaux dépend du projet et est précisée dans votre devis et votre contrat. Un devis peut exclure les coûts liés aux conditions cachées découvertes une fois les murs ouverts : dommages structurels, câblage ou plomberie vétustes. Le cas échéant, c'est indiqué sur le devis."
         }
       }
     },
@@ -38,7 +38,7 @@
         "s4": "Au deuxième jalon du chantier",
         "s5": "Après la réception finale"
       },
-      "note": "L'échéancier en cinq étapes ci-dessous est celui que nous utilisons le plus souvent. Les étapes applicables à votre projet et le déclencheur de chaque versement figurent dans votre contrat : vous savez donc ce qui libère chaque paiement avant de signer.",
+      "note": "L'échéancier en cinq étapes ci-dessous est celui que nous utilisons le plus souvent. Les étapes applicables à votre projet et le déclencheur de chaque versement figurent dans votre contrat : vous savez donc ce qui libère chaque paiement avant de signer. L'échéancier peut varier selon la taille du projet.",
       "methods": "Nous acceptons le virement Interac, le chèque certifié et la carte de crédit.",
       "percentages": {
         "s1": "10",
@@ -58,7 +58,7 @@
         },
         "s2": {
           "title": "Devis écrit et détaillé",
-          "body": "Vous recevez le devis écrit, généralement dans les 2 à 3 jours ouvrables suivant la visite. Sauf mention écrite contraire, il reste valable 30 jours."
+          "body": "Vous recevez le devis écrit, généralement dans les 2 à 7 jours ouvrables suivant la visite, selon la taille du projet. Sauf mention écrite contraire, il reste valable 30 jours."
         },
         "s3": {
           "title": "Lisez-le ligne par ligne",
@@ -73,7 +73,7 @@
       "q1": "La consultation et le devis sont-ils gratuits ?",
       "a1": "Oui. Les consultations à domicile et les estimations écrites de rénovation sont gratuites, et aucun acompte n'est exigé pour recevoir un devis.",
       "q2": "Qu'est-ce qui est compris dans le prix, et qu'est-ce qui ne l'est pas ?",
-      "a2": "Les devis couvrent la main-d'œuvre, les matériaux, la gestion de projet et le nettoyage, permis compris lorsqu'ils s'appliquent. Un devis peut exclure les frais de permis et d'inspection municipale, ainsi que les coûts liés aux conditions cachées découvertes pendant les travaux, comme des dommages structurels ou une plomberie et un câblage vétustes. Toute exclusion est inscrite sur le devis lui-même.",
+      "a2": "Les devis couvrent la main-d'œuvre, les matériaux, la gestion de projet et le nettoyage. L'inclusion des permis et des frais de permis municipaux dépend du projet et est précisée dans votre devis et votre contrat. Un devis peut exclure les coûts liés aux conditions cachées découvertes pendant les travaux, comme des dommages structurels ou une plomberie et un câblage vétustes. Toute exclusion est inscrite sur le devis lui-même.",
       "q3": "Combien de temps un devis reste-t-il valable ?",
       "a3": "Sauf mention écrite contraire, un devis est valable 30 jours à compter de sa date d'émission. Le prix définitif est établi à la signature du contrat de projet.",
       "q4": "Que se passe-t-il si l'étendue des travaux change en cours de chantier ?",

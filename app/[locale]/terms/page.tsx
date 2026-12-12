@@ -46,7 +46,7 @@ export default async function TermsPage({ params }: PageProps) {
           <div className="prose prose-lg max-w-none" style={{ color: TEXT_MID }}>
             {isZh ? (
               <>
-                <p><strong>最后更新：</strong>2026年4月27日</p>
+                <p><strong>最后更新：</strong>2026年12月12日</p>
                 <p>欢迎访问 {company.name}（以下简称&ldquo;公司&rdquo;、&ldquo;我们&rdquo;）。本服务条款（&ldquo;条款&rdquo;）规定了您使用我们的网站 www.reno-stars.com 以及我们提供的装修服务的相关条件。访问或使用本网站即表示您同意受本条款约束。</p>
 
                 <h2 style={{ color: NAVY }}>1. 接受条款</h2>
@@ -65,7 +65,7 @@ export default async function TermsPage({ params }: PageProps) {
                 <p>每个项目的预计时间表将在合同中说明。我们将尽合理努力按时完成工作。但因业主决策延迟、材料供应中断、政府检查延误或不可抗力（包括但不限于极端天气、自然灾害、流行病）造成的延期不视为违约。</p>
 
                 <h2 style={{ color: NAVY }}>6. 保修</h2>
-                <p>我们对所有施工提供最长 3 年的工艺质保（具体期限以合同为准）。质保涵盖工艺缺陷，但不包括：(a) 正常磨损；(b) 业主或第三方造成的损坏；(c) 业主提供的材料或设备的制造商缺陷（这些应由制造商保修）；(d) 未按我们指引进行保养或使用造成的问题。</p>
+                <p>住宅水电工程最长 3 年保修，具体期限以项目合同为准。保修涵盖上述工程的施工缺陷，但不包括：(a) 正常磨损；(b) 业主或第三方造成的损坏；(c) 业主提供的材料或设备的制造商缺陷（这些应由制造商保修）；(d) 未按我们指引进行保养或使用造成的问题。</p>
 
                 <h2 style={{ color: NAVY }}>7. 取消与变更</h2>
                 <p>合同签订后取消项目可能产生已发生的设计、采购、人工成本费用。施工过程中的范围变更（&ldquo;变更单&rdquo;）须经双方书面同意，并可能影响项目价格和时间表。</p>
@@ -98,7 +98,7 @@ export default async function TermsPage({ params }: PageProps) {
               </>
             ) : (
               <>
-                <p><strong>Last Updated:</strong> April 27, 2026</p>
+                <p><strong>Last Updated:</strong> December 12, 2026</p>
                 <p>Welcome to {company.name} (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). These Terms of Service (&quot;Terms&quot;) govern your use of our website at www.reno-stars.com and the renovation services we provide. By accessing this site or engaging our services, you agree to these Terms.</p>
 
                 <h2 style={{ color: NAVY }}>1. Acceptance of Terms</h2>
@@ -117,7 +117,7 @@ export default async function TermsPage({ params }: PageProps) {
                 <p>Each project contract includes an estimated timeline. We will use commercially reasonable efforts to complete work on schedule. Delays caused by client decision-making, material supply disruptions, government inspection delays, or events of force majeure (including extreme weather, natural disasters, pandemics) shall not constitute breach of contract.</p>
 
                 <h2 style={{ color: NAVY }}>6. Warranty</h2>
-                <p>We provide up to a 3-year workmanship warranty on our construction work, with the exact term specified in each project contract. This warranty covers defects in workmanship but does not cover: (a) ordinary wear and tear; (b) damage caused by the client or third parties; (c) defects in client-supplied materials or appliances (which remain the responsibility of their respective manufacturers); or (d) issues resulting from failure to follow our care or usage instructions.</p>
+                <p>Residential plumbing and electrical work carries a warranty of up to 3 years; the exact term is set out in each project contract. This warranty covers defects in that work but does not cover: (a) ordinary wear and tear; (b) damage caused by the client or third parties; (c) defects in client-supplied materials or appliances (which remain the responsibility of their respective manufacturers); or (d) issues resulting from failure to follow our care or usage instructions.</p>
 
                 <h2 style={{ color: NAVY }}>7. Cancellation and Changes</h2>
                 <p>Cancellation of a signed contract may incur charges for design, procurement, and labor costs already incurred. Mid-project scope changes (&quot;change orders&quot;) require written agreement from both parties and may affect both project price and timeline.</p>

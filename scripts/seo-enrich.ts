@@ -31,7 +31,7 @@ function enParagraphs(city: string, svc: string): string[] {
     basement: [
       `\n\nThis ${city} basement renovation transformed underutilized space into a fully functional living area adding significant home value. Our team addressed moisture management, insulation, and building code compliance to create a comfortable, safe environment.`,
       `\n\nThe scope included professional framing, electrical upgrades, high-efficiency insulation, and premium finishing materials. We installed recessed LED lighting and selected durable, moisture-resistant flooring suitable for below-grade applications.`,
-      `\n\nRanked 3rd in Best of Vancouver for basement renovations, Reno Stars brings specialized expertise to every basement project in ${city}. We handle all permit applications, inspections, material procurement, and manage the entire construction process.`,
+      `\n\nReno Stars brings specialized expertise to every basement project in ${city}. We handle all permit applications, inspections, material procurement, and manage the entire construction process.`,
       `\n\nWhether you envision a home theater, guest suite, home office, or recreation room, our ${city} basement renovation team delivers exceptional results. Contact Reno Stars for a free in-home consultation.`,
     ],
   };
@@ -60,7 +60,7 @@ function zhParagraphs(city: string, svc: string): string[] {
     basement: [
       `\n\n这个${city}地下室装修将闲置空间转化为功能齐全的生活区域，显著提升房屋价值。团队妥善解决防潮、保温和建筑规范合规等挑战。`,
       `\n\n装修范围包括专业框架、电气升级、高效隔热和优质饰面材料。嵌入式LED照明提升亮度，耐潮地板适合地下环境。`,
-      `\n\n温哥华地下室装修排名第三，Reno Stars为${city}每个项目带来专业技术。负责许可证申请、检查、材料采购和全程施工管理。`,
+      `\n\nReno Stars为${city}每个项目带来专业技术。负责许可证申请、检查、材料采购和全程施工管理。`,
       `\n\n无论家庭影院、客房、办公室或娱乐室，我们的${city}团队都能交付出色成果。联系Reno Stars预约免费上门咨询。`,
     ],
   };

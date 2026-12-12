@@ -24,7 +24,7 @@ import { getGoogleReviews } from '@/lib/google-reviews';
 import { ASSET_ORIGIN } from '@/lib/storage';
 import { NAVY } from '@/lib/theme';
 import { minimalLocalized } from '@/lib/utils';
-import { isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts } from '@/lib/seo/test-a';
+import { isTestAPath, TEST_A_FROZEN_FACTS, withTestAFrozenFacts, withTestAFrozenMessages } from '@/lib/seo/test-a';
 import { CAREERS_OPEN } from '@/lib/careers';
 import { PATHNAME_HEADER } from '@/lib/seo/pathname-header';
 import { COMPANY_STATS } from '@/lib/company-config';
@@ -77,6 +77,9 @@ export default async function LocaleLayout({
   const testA = isTestAPath(requestHeaders.get(PATHNAME_HEADER));
   const company = testA ? withTestAFrozenFacts(navCompany) : navCompany;
   const localBusinessDescription = t('localBusinessDescription');
+  // TEST A pages also keep the pre-2026-12-12 basement copy in the shell payload.
+  const shellPicked = pickMessages(messages as Record<string, unknown>, SHELL_NAMESPACES);
+  const shellMessages = testA ? withTestAFrozenMessages(shellPicked) : shellPicked;
 
   // Strip the rich, all-locale Service/ServiceArea objects down to the minimal
   // { slug, title|name } shape the CLIENT Navbar/Footer actually render. The
@@ -158,7 +161,7 @@ export default async function LocaleLayout({
         {/* Only SHELL_NAMESPACES ship on every page. Everything else is
             scoped to the route that renders it, via <ClientMessages>. See
             i18n/clientNamespaces.ts. */}
-        <NextIntlClientProvider messages={pickMessages(messages as Record<string, unknown>, SHELL_NAMESPACES)}>
+        <NextIntlClientProvider messages={shellMessages}>
 
           <WebSiteSchema locale={locale} />
           <LocalBusinessSchema

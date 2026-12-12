@@ -48,3 +48,64 @@ export function withTestAFrozenFacts<T extends { foundingYear: number; projectsC
     projectsCompleted: TEST_A_FROZEN_FACTS.projectsCompleted,
   };
 }
+
+/**
+ * Shell-namespace strings whose 2026-12-12 B-class rewrite must not reach the
+ * TEST A pages. `services` is a SHELL namespace, so `services.basement.*` is
+ * serialized into every page's flight payload — the TEST A pages included —
+ * even where nothing renders it. The award claim was removed everywhere else;
+ * these 14 pages keep the old EN strings until the test is read out
+ * (2027-02-04), then this map is deleted.
+ */
+export const TEST_A_FROZEN_MESSAGES: Readonly<Record<string, string>> = {
+  'services.basement.description':
+    'Convert your basement into functional living space. Ranked 3rd in Best of Vancouver.',
+  'services.basement.longDescription':
+    'Unlock the full potential of your home with our award-winning basement remodeling services. Whether you want a home theater, gym, guest suite, or home office, we transform underutilized basements into beautiful, functional living spaces.',
+};
+
+/**
+ * The message tree with TEST_A_FROZEN_MESSAGES swapped back in place. Only the
+ * objects on each frozen path are copied (spread keeps key order), so the
+ * serialized payload carries the pre-change strings. A path that is absent from
+ * `messages` (namespace not picked) is left absent.
+ *
+ * Identity matters: the layout's provider and the service×city page's
+ * <ClientMessages> both serialize the same `services` namespace, and the RSC
+ * flight serializer writes the second one as a back-reference
+ * (`"$…:props:messages:services"`) only when it is the SAME object. So the
+ * frozen copy of a namespace is memoized per source object — both call sites get
+ * one object and the HTML stays byte-identical to main.
+ */
+export function withTestAFrozenMessages<T extends Record<string, unknown>>(messages: T): T {
+  let out: Record<string, unknown> = messages;
+  for (const ns of new Set(Object.keys(TEST_A_FROZEN_MESSAGES).map((p) => p.split('.')[0]))) {
+    const src = messages[ns];
+    if (!src || typeof src !== 'object') continue;
+    out = { ...out, [ns]: frozenNamespace(ns, src as Record<string, unknown>) };
+  }
+  return out as T;
+}
+
+const frozenNamespaceCache = new WeakMap<object, Record<string, unknown>>();
+
+function frozenNamespace(ns: string, src: Record<string, unknown>): Record<string, unknown> {
+  const hit = frozenNamespaceCache.get(src);
+  if (hit) return hit;
+  let node = src;
+  for (const [path, value] of Object.entries(TEST_A_FROZEN_MESSAGES)) {
+    const [head, ...rest] = path.split('.');
+    if (head === ns) node = setIfPresent(node, rest, value);
+  }
+  frozenNamespaceCache.set(src, node);
+  return node;
+}
+
+function setIfPresent(node: Record<string, unknown>, keys: string[], value: string): Record<string, unknown> {
+  const [head, ...rest] = keys;
+  if (!(head in node)) return node;
+  if (rest.length === 0) return { ...node, [head]: value };
+  const child = node[head];
+  if (!child || typeof child !== 'object') return node;
+  return { ...node, [head]: setIfPresent(child as Record<string, unknown>, rest, value) };
+}

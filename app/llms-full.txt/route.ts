@@ -6,7 +6,7 @@ import {
   getBlogPostsFromDb,
 } from '@/lib/db/queries';
 import { COMPANY_STATS, getYearsExperience } from '@/lib/company-config';
-import { buildCompanyFactLines } from '@/lib/seo/llms-shared';
+import { buildCompanyFactLines, SERVED_CITIES_WITHOUT_AREA_PAGE, servedCityNames } from '@/lib/seo/llms-shared';
 import { getGoogleReviews } from '@/lib/google-reviews';
 import { COST_GUIDES } from '@/lib/seo/cost-guides';
 import { BLOG_SLUGS_REDIRECTED_TO_GUIDES } from '@/lib/seo/blog-guide-redirects';
@@ -61,13 +61,16 @@ export async function GET(): Promise<Response> {
 
   const years = getYearsExperience();
   const en = base + '/en';
+  const areaNames = areas.map((a) => clean(a.name?.en) || a.slug);
+  const servedCount = servedCityNames(areaNames).length;
+  const unpagedCities = SERVED_CITIES_WITHOUT_AREA_PAGE.filter((c) => !areaNames.includes(c));
 
   const header = [
     `# ${SITE_NAME} Construction Inc. — Full Reference`,
     `> Comprehensive machine-readable reference for ${SITE_NAME}, a Metro Vancouver renovation contractor. Founded ${COMPANY_STATS.companyFoundingYear}; team brings ${years}+ years of prior renovation industry experience. This is the full companion to /llms.txt.`,
     '',
     '## Company',
-    ...buildCompanyFactLines(company, areas.length, googleRating, base),
+    ...buildCompanyFactLines(company, servedCount, googleRating, base),
   ].join('\n');
 
   const serviceBlock = [
@@ -83,8 +86,9 @@ export async function GET(): Promise<Response> {
 
   const areaBlock = [
     '',
-    `## Service Areas (${areas.length})`,
+    `## Service Areas (${servedCount})`,
     ...areas.map((a) => `- ${clean(a.name?.en) || a.slug}: ${en}/areas/${a.slug}/`),
+    ...unpagedCities.map((c) => `- ${c} (served; no dedicated area page)`),
   ].join('\n');
 
   const guideBlock = [

@@ -4,7 +4,7 @@
     "hero": {
       "eyebrow": "Au service de la région métropolitaine de Vancouver depuis 2021",
       "h1": "Vous recherchez une entreprise de rénovation près de chez vous ?",
-      "subtitle": "Reno Stars dessert Vancouver et 14 villes métropolitaines de Vancouver avec des équipes de rénovation domiciliaire agréées et assurées. Rénovations de cuisines, de salles de bains, de sous-sols et de toute la maison : une équipe locale de la conception à la remise, pas un marché.",
+      "subtitle": "Reno Stars dessert 15 villes de la région métropolitaine de Vancouver, dont Vancouver, avec des équipes de rénovation domiciliaire agréées et assurées. Rénovations de cuisines, de salles de bains, de sous-sols et de toute la maison : une équipe locale de la conception à la remise, pas un marché.",
       "ctaPrimary": "Obtenez mon devis gratuit"
     },
     "trust": {
@@ -21,7 +21,7 @@
         "label": "Années à Vancouver"
       },
       "coverage": {
-        "stat": "14",
+        "stat": "15",
         "label": "Villes de la région métropolitaine de Vancouver"
       }
     },
@@ -91,13 +91,13 @@
       "q4": "Gérez-vous les permis de rénovation près de chez moi ?",
       "a4": "Oui. Pour tout travail impliquant le déplacement de murs, de plomberie ou d'électricité, nous obtenons des permis auprès de la municipalité appropriée (Vancouver, Richmond, Burnaby, Surrey, etc.). Les travaux cosmétiques comme la peinture, les revêtements de sol et la rénovation d'armoires ne nécessitent généralement pas de permis – nous vous donnons la réponse honnête avant de vous proposer un devis.",
       "q5": "Proposez-vous des estimations gratuites près de chez moi ?",
-      "a5": "Oui – consultation gratuite à domicile et devis écrit dans les 14 villes de la région métropolitaine de Vancouver que nous servons. Nous mesurerons, discuterons des matériaux, examinerons la portée et enverrons un devis détaillé dans un délai de 2 à 3 jours ouvrables. Aucun dépôt requis pour devis.",
+      "a5": "Oui – consultation gratuite à domicile et devis écrit dans les 15 villes de la région métropolitaine de Vancouver que nous servons. Nous mesurerons, discuterons des matériaux, examinerons la portée et enverrons un devis détaillé dans un délai de 2 à 7 jours ouvrables, selon la taille du projet. Aucun dépôt requis pour devis.",
       "q6": "Quels quartiers desservez-vous ?",
       "a6": "Nous sommes basés à Richmond en Colombie-Britannique et desservons Vancouver, Burnaby, Richmond, Surrey, Coquitlam, Port Coquitlam, Port Moody, North Vancouver, West Vancouver, Langley, Delta, Tsawwassen, Maple Ridge, New Westminster et White Rock. Si vous êtes en dehors de ce rayon, renseignez-vous : nous voyageons occasionnellement pour des projets dans toute la maison."
     },
     "finalCta": {
       "heading": "Prêt à trouver une équipe de rénovation près de chez vous ?",
-      "subtitle": "Consultation gratuite à domicile, devis détaillé écrit en 2-3 jours ouvrables. Aucun dépôt requis pour devis.",
+      "subtitle": "Consultation gratuite à domicile, devis détaillé écrit en 2 à 7 jours ouvrables, selon la taille du projet. Aucun dépôt requis pour devis.",
       "quote": "Obtenez mon devis gratuit",
       "call": "Appelez le 778-960-7999"
     },
