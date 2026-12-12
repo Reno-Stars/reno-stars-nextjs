@@ -67,15 +67,38 @@ export const TEST_A_FROZEN_MESSAGES: Readonly<Record<string, string>> = {
 /**
  * The message tree with TEST_A_FROZEN_MESSAGES swapped back in place. Only the
  * objects on each frozen path are copied (spread keeps key order), so the
- * serialized payload is byte-identical to the pre-change one. A path that is
- * absent from `messages` (namespace not picked) is left absent.
+ * serialized payload carries the pre-change strings. A path that is absent from
+ * `messages` (namespace not picked) is left absent.
+ *
+ * Identity matters: the layout's provider and the service×city page's
+ * <ClientMessages> both serialize the same `services` namespace, and the RSC
+ * flight serializer writes the second one as a back-reference
+ * (`"$…:props:messages:services"`) only when it is the SAME object. So the
+ * frozen copy of a namespace is memoized per source object — both call sites get
+ * one object and the HTML stays byte-identical to main.
  */
 export function withTestAFrozenMessages<T extends Record<string, unknown>>(messages: T): T {
   let out: Record<string, unknown> = messages;
-  for (const [path, value] of Object.entries(TEST_A_FROZEN_MESSAGES)) {
-    out = setIfPresent(out, path.split('.'), value);
+  for (const ns of new Set(Object.keys(TEST_A_FROZEN_MESSAGES).map((p) => p.split('.')[0]))) {
+    const src = messages[ns];
+    if (!src || typeof src !== 'object') continue;
+    out = { ...out, [ns]: frozenNamespace(ns, src as Record<string, unknown>) };
   }
   return out as T;
+}
+
+const frozenNamespaceCache = new WeakMap<object, Record<string, unknown>>();
+
+function frozenNamespace(ns: string, src: Record<string, unknown>): Record<string, unknown> {
+  const hit = frozenNamespaceCache.get(src);
+  if (hit) return hit;
+  let node = src;
+  for (const [path, value] of Object.entries(TEST_A_FROZEN_MESSAGES)) {
+    const [head, ...rest] = path.split('.');
+    if (head === ns) node = setIfPresent(node, rest, value);
+  }
+  frozenNamespaceCache.set(src, node);
+  return node;
 }
 
 function setIfPresent(node: Record<string, unknown>, keys: string[], value: string): Record<string, unknown> {

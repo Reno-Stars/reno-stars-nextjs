@@ -46,6 +46,15 @@ describe('TEST A keeps the pre-change basement copy in the shell payload', () =>
     expect(before.services.basement.description).toBe('new');
   });
 
+  it('returns the SAME frozen namespace object for the same source (RSC back-reference stays intact)', () => {
+    const all = shell();
+    const layoutPicked = { common: all.common, services: all.services, stats: all.stats };
+    const a = withTestAFrozenMessages(layoutPicked);
+    const b = withTestAFrozenMessages(all);
+    expect(a.services).toBe(b.services);
+    expect((a.services as typeof all.services).kitchen).toBe(all.services.kitchen);
+  });
+
   it('leaves a tree without the namespace untouched', () => {
     const m = { common: { a: 1 } };
     expect(withTestAFrozenMessages(m)).toBe(m);
