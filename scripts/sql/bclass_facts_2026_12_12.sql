@@ -203,7 +203,7 @@ SELECT c.tbl, c.slug, c.col, left(regexp_replace(c.val, '\s+', ' ', 'g'), 160) A
 -- 3) APPLY — one transaction (opened in section 1)
 DO $$
 DECLARE
-  e record; h record; n int; bad int;
+  vh record; n int; bad int;
 BEGIN
   -- guards: every edit found, never ambiguous, new text not already there
   SELECT count(*) INTO bad FROM (
@@ -211,17 +211,17 @@ BEGIN
      GROUP BY e.i HAVING count(h.id) = 0 OR max(h.hits) > 1 OR bool_or(h.new_already_present)) x;
   IF bad > 0 THEN RAISE EXCEPTION 'bclass: % edit(s) not found, ambiguous or already applied — see 2b', bad; END IF;
 
-  FOR h IN SELECT x.*, e.a, e.b FROM bclass_hits x JOIN bclass_edits e ON e.i = x.i ORDER BY x.i, x.tbl, x.col LOOP
-    IF h.col LIKE 'loc.%' THEN
-      EXECUTE format('UPDATE %I SET localizations = jsonb_set(localizations, ARRAY[$1], to_jsonb(replace(localizations->>$1, $2, $3))) WHERE id = $4', h.tbl)
-        USING substr(h.col, 5), h.a, h.b, h.id;
-    ELSIF h.col = 'dynamic_blocks' THEN
-      EXECUTE 'UPDATE services SET dynamic_blocks = replace(dynamic_blocks::text, $1, $2)::jsonb WHERE id = $3' USING h.a, h.b, h.id;
+  FOR vh IN SELECT x.*, e.a, e.b FROM bclass_hits x JOIN bclass_edits e ON e.i = x.i ORDER BY x.i, x.tbl, x.col LOOP
+    IF vh.col LIKE 'loc.%' THEN
+      EXECUTE format('UPDATE %I SET localizations = jsonb_set(localizations, ARRAY[$1], to_jsonb(replace(localizations->>$1, $2, $3))) WHERE id = $4', vh.tbl)
+        USING substr(vh.col, 5), vh.a, vh.b, vh.id;
+    ELSIF vh.col = 'dynamic_blocks' THEN
+      EXECUTE 'UPDATE services SET dynamic_blocks = replace(dynamic_blocks::text, $1, $2)::jsonb WHERE id = $3' USING vh.a, vh.b, vh.id;
     ELSE
-      EXECUTE format('UPDATE %I SET %I = replace(%I, $1, $2) WHERE id = $3', h.tbl, h.col, h.col) USING h.a, h.b, h.id;
+      EXECUTE format('UPDATE %I SET %I = replace(%I, $1, $2) WHERE id = $3', vh.tbl, vh.col, vh.col) USING vh.a, vh.b, vh.id;
     END IF;
     GET DIAGNOSTICS n = ROW_COUNT;
-    IF n <> 1 THEN RAISE EXCEPTION 'bclass: edit % (% %.%) updated % rows', h.i, h.tbl, h.id, h.col, n; END IF;
+    IF n <> 1 THEN RAISE EXCEPTION 'bclass: edit % (% %.%) updated % rows', vh.i, vh.tbl, vh.id, vh.col, n; END IF;
   END LOOP;
 
   UPDATE trust_badges SET is_active = false

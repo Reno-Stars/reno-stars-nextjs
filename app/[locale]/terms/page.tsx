@@ -46,7 +46,7 @@ export default async function TermsPage({ params }: PageProps) {
           <div className="prose prose-lg max-w-none" style={{ color: TEXT_MID }}>
             {isZh ? (
               <>
-                <p><strong>最后更新：</strong>2026年4月27日</p>
+                <p><strong>最后更新：</strong>2026年12月12日</p>
                 <p>欢迎访问 {company.name}（以下简称&ldquo;公司&rdquo;、&ldquo;我们&rdquo;）。本服务条款（&ldquo;条款&rdquo;）规定了您使用我们的网站 www.reno-stars.com 以及我们提供的装修服务的相关条件。访问或使用本网站即表示您同意受本条款约束。</p>
 
                 <h2 style={{ color: NAVY }}>1. 接受条款</h2>
@@ -98,7 +98,7 @@ export default async function TermsPage({ params }: PageProps) {
               </>
             ) : (
               <>
-                <p><strong>Last Updated:</strong> April 27, 2026</p>
+                <p><strong>Last Updated:</strong> December 12, 2026</p>
                 <p>Welcome to {company.name} (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). These Terms of Service (&quot;Terms&quot;) govern your use of our website at www.reno-stars.com and the renovation services we provide. By accessing this site or engaging our services, you agree to these Terms.</p>
 
                 <h2 style={{ color: NAVY }}>1. Acceptance of Terms</h2>
