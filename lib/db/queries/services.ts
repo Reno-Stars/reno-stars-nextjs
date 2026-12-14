@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { asc, eq, inArray } from 'drizzle-orm';
+import type { SQL } from 'drizzle-orm';
 import { db } from '../index';
 import { safeQuery } from '../cache-fallback';
 import { cachedQuery, cachedQueryPerSlug } from '../cache';
@@ -15,6 +16,23 @@ import { buildLocalized, buildLocalizedOptional } from '../../utils';
 import type { Service } from '../../types';
 
 /**
+ * Deterministic order for every service LIST (nav, footer, /services, city pages, admin).
+ *
+ * `display_order` alone is not unique — basement and commercial both carry 6
+ * (scripts/add-basement-service.ts: "display_order 6 = after commercial"). With a
+ * tie Postgres returns the rows in whatever physical order the heap/plan yields, so
+ * an UPDATE of one of them (#431, 2026-12-14) silently swapped the two in the nav and
+ * footer of every page. `id` is a random uuid, so it cannot stand for insertion
+ * order: `created_at` breaks the tie (commercial 2026-02-04 seed < basement
+ * 2026-03-30), and `id` makes the order total even for rows inserted in one batch.
+ */
+export const SERVICE_LIST_ORDER: SQL[] = [
+  asc(servicesTable.displayOrder),
+  asc(servicesTable.createdAt),
+  asc(servicesTable.id),
+];
+
+/**
  * Fetch services from DB, mapped to the `Service` type with bilingual content.
  */
 const fetchServices = async (): Promise<Service[]> => {
@@ -22,7 +40,7 @@ const fetchServices = async (): Promise<Service[]> => {
   const rows = await db
     .select()
     .from(servicesTable)
-    .orderBy(asc(servicesTable.displayOrder));
+    .orderBy(...SERVICE_LIST_ORDER);
 
   // Batch-fetch all tags and benefits for all services
   const serviceIds = rows.map((r: typeof servicesTable.$inferSelect) => r.id);
@@ -141,7 +159,7 @@ export const getCategorySlugs = cache(async (): Promise<string[]> => {
 
 /** Fetch all services (admin — includes all fields + tags). */
 export async function getAllServicesAdmin() {
-  const rows = await db.select().from(servicesTable).orderBy(asc(servicesTable.displayOrder));
+  const rows = await db.select().from(servicesTable).orderBy(...SERVICE_LIST_ORDER);
   const serviceIds = rows.map((r: typeof servicesTable.$inferSelect) => r.id);
   const allTags = serviceIds.length > 0
     ? await db.select().from(serviceTagsTable).where(inArray(serviceTagsTable.serviceId, serviceIds))
