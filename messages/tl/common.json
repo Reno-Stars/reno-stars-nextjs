@@ -5,6 +5,11 @@
     "notFound": "Hindi nahanap ang pahina",
     "notFoundDescription": "Ang pahinang hinahanap mo ay hindi umiiral o inilipat na.",
     "backToHome": "Bumalik sa Home",
-    "tryAgain": "Subukan Muli"
+    "tryAgain": "Subukan Muli",
+    "langNotice": {
+      "title": "Mga wikang ginagamit namin",
+      "text": "Awtomatikong isinalin ang pahinang ito para mas madali ninyong makita ang aming mga proyekto. Makakausap ninyo ang aming team sa English, Mandarin at Cantonese.",
+      "close": "Isara"
+    }
   }
 }

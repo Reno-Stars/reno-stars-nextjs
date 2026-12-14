@@ -2,7 +2,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
-import { locales, type Locale, isRtl } from '@/i18n/config';
+import { locales, type Locale, isRtl, hasNativeSupport } from '@/i18n/config';
 import { SHELL_NAMESPACES } from '@/i18n/clientNamespaces';
 import { pickMessages } from '@/i18n/pickMessages';
 import { LocalBusinessSchema, WebSiteSchema } from '@/components/structured-data';
@@ -14,6 +14,7 @@ import GoogleAdsConversion from '@/components/GoogleAdsConversion';
 import Navbar from '@/components/Navbar';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
+import LanguageSupportNotice, { LANG_NOTICE_HIDE_CSS, LANG_NOTICE_PREPAINT_SCRIPT } from '@/components/LanguageSupportNotice';
 // Nav-scoped reads (tag `nav:globals`, ≤24h TTL): the footer/nav shows globals on
 // EVERY page, so reading the per-content tags (company/services/service-areas/
 // social-links) here meant any global edit regenerated all ~13k pages. These
@@ -180,7 +181,22 @@ export default async function LocaleLayout({
           >
             {locale === 'zh' ? '跳到主要内容' : locale === 'zh-Hant' ? '跳到主要內容' : 'Skip to main content'}
           </a>
-          <ScrollToTop />
+          {/* CAP-64: translated-page language bar, ONLY on the 11 locales without
+              native support. On en/zh/zh-Hant this slot is exactly the old ScrollToTop
+              child — NOT `cond && …`, whose `false` would still be
+              serialized into every page's RSC payload and change the 14 TEST A
+              pages. The hide rule and the inline script both come before the bar,
+              so a visitor who dismissed it (30 days) never sees it flash. */}
+          {hasNativeSupport(loc) ? (
+            <ScrollToTop />
+          ) : (
+            <>
+              <ScrollToTop />
+              <style dangerouslySetInnerHTML={{ __html: LANG_NOTICE_HIDE_CSS }} />
+              <script dangerouslySetInnerHTML={{ __html: LANG_NOTICE_PREPAINT_SCRIPT }} />
+              <LanguageSupportNotice locale={loc} variant="bar" />
+            </>
+          )}
           <Navbar company={company} services={navServices} />
           <main id="main-content">
             {children}
