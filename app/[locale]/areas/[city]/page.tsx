@@ -195,7 +195,7 @@ function getEnAreaOverrides(): Record<string, { title: string; description: stri
   'port-moody': {
     title: 'Port Moody Renovations (2026) | Heritage Mountain | Reno Stars',
     description:
-      'Port Moody home renovations — Heritage Mountain, Ioco, Newport. Kitchens, bathrooms & whole-house. 20+ yrs, $5M insured, 3-yr warranty. Free quote in 24h.',
+      'Port Moody home renovations — Heritage Mountain, Ioco, Newport. Kitchens, bathrooms & whole-house. 20+ yrs, $5M insured, 3-yr warranty. Free quote.',
   },
   // 2026-05-15 GSC retune: page sat at pos 19.0 / 394 imp for 7d.
   // Top non-brand query is "home renovations white rock" (86 imp pos 17.3) —

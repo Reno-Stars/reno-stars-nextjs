@@ -22,7 +22,7 @@ export const COMPANY_STATS = {
   /** Company-wide completed-project count (900+ since 2026-12-08; was 700+ —
    *  TEST A pages keep 700+, see lib/seo/test-a.ts). */
   projectsCompleted: "900+",
-  /** Up to N-year workmanship warranty ("up to 3 years workmanship warranty") */
+  /** Up to N-year warranty on residential plumbing and electrical work (term set by each project contract) */
   warrantyYears: 3,
   /** Dollar amount with "Up to" qualifier — full label comes from translations */
   liabilityCoverage: "$5M",

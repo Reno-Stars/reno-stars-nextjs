@@ -3,8 +3,8 @@
     "home": {
       "title": "Nhà Thầu Cải Tạo Vancouver | Reno Stars",
       "titleRated": "Nhà Thầu Cải Tạo Vancouver {rating}/5 | Reno Stars",
-      "description": "Cải tạo bếp, phòng tắm và toàn bộ nhà khắp Metro Vancouver. Hơn {years} năm kinh nghiệm, bảo hiểm $5M CGL, bảo hành 3 năm. Báo giá miễn phí trong 24h.",
-      "descriptionRated": "Đánh giá {rating}/5 từ {reviewCount} nhận xét Google. Cải tạo bếp, phòng tắm, tầng hầm và toàn bộ nhà khắp Metro Vancouver. Báo giá miễn phí trong 24h."
+      "description": "Cải tạo bếp, phòng tắm và toàn bộ nhà khắp Metro Vancouver. Hơn {years} năm kinh nghiệm, bảo hiểm $5M CGL, bảo hành 3 năm. Báo giá miễn phí.",
+      "descriptionRated": "Đánh giá {rating}/5 từ {reviewCount} nhận xét Google. Cải tạo bếp, phòng tắm, tầng hầm và toàn bộ nhà khắp Metro Vancouver. Báo giá miễn phí."
     },
     "services": {
       "title": "Dịch Vụ Cải Tạo Vancouver — Bảo Hiểm $5M | Reno Stars",
@@ -47,8 +47,8 @@
       "description": "{service} chuyên nghiệp tại {area} bởi Reno Stars. Hơn {years} năm kinh nghiệm, bảo hiểm $5M CGL, bảo hiểm WCB đang hiệu lực, bảo hành lên đến 3 năm. Xem các dự án địa phương và nhận báo giá miễn phí ngay hôm nay."
     },
     "areas": {
-      "title": "Cải Tạo Gần Bạn | 17 Khu Vực Metro Vancouver | Reno Stars",
-      "description": "Reno Stars phục vụ 17 cộng đồng khắp Metro Vancouver và Fraser Valley. Tìm dịch vụ cải tạo trong thành phố của bạn và nhận báo giá miễn phí."
+      "title": "Cải Tạo Gần Bạn | 15 Khu Vực Metro Vancouver | Reno Stars",
+      "description": "Reno Stars phục vụ 15 cộng đồng khắp Metro Vancouver và Fraser Valley. Tìm dịch vụ cải tạo trong thành phố của bạn và nhận báo giá miễn phí."
     },
     "area": {
       "title": "Nhà Thầu Cải Tạo Tại {area} | Reno Stars",
@@ -124,11 +124,11 @@
     },
     "features": {
       "title": "Bảo Hiểm $5M, Bảo Hành 3 Năm | Reno Stars",
-      "description": "Điều làm Reno Stars khác biệt: bảo hiểm $5M CGL, bảo hiểm WCB, bảo hành tay nghề 3 năm, đội ngũ song ngữ, đánh giá năm sao trên Google. Vancouver."
+      "description": "Điều làm Reno Stars khác biệt: bảo hiểm $5M CGL, bảo hiểm WCB, bảo hành điện nước lên đến 3 năm, đội ngũ song ngữ, đánh giá năm sao trên Google. Vancouver."
     },
     "nearMe": {
       "title": "Cải Tạo Nhà Gần Tôi | Vancouver Metro | Reno Stars",
-      "description": "Công ty cải tạo nhà được đánh giá cao gần bạn tại Vancouver, Richmond, Burnaby, Surrey & 14 thành phố Metro Vancouver. Google 5 sao, hơn 20 năm, bảo hiểm $5M. Báo giá miễn phí."
+      "description": "Công ty cải tạo nhà được đánh giá cao gần bạn tại Vancouver, Richmond, Burnaby, Surrey & 11 thành phố Metro Vancouver khác. Google 5 sao, hơn 20 năm, bảo hiểm $5M. Báo giá miễn phí."
     },
     "localBusinessDescription": "Dịch vụ cải tạo nhà chuyên nghiệp tại Metro Vancouver. Cải tạo phòng bếp, phòng tắm, toàn bộ nhà. Có giấy phép, bảo hiểm với bảo hiểm CGL lên đến $5M, bảo hiểm WCB đang hiệu lực và bảo hành lên đến 3 năm.",
     "careers": {

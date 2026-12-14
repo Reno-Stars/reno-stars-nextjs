@@ -20,11 +20,11 @@
         },
         "included": {
           "title": "Paggawa, materyales, pamamahala, paglilinis",
-          "body": "Saklaw ng quote ang paggawa, materyales, pamamahala ng proyekto at paglilinis. Kasama ang permit kung kailangan ito ng inyong proyekto."
+          "body": "Saklaw ng quote ang paggawa, materyales, pamamahala ng proyekto at paglilinis. Kung kasama ang permit at ang bayad sa permit ng munisipyo ay nakadepende sa proyekto at nakasaad sa inyong quote at kontrata."
         },
         "exclusions": {
           "title": "Nakasulat ang hindi kasama, hindi itinatago",
-          "body": "Maaaring hindi kasama sa quote ang bayad sa permit at inspeksiyon ng munisipyo, at ang gastos sa mga natatagong problemang lalabas lamang kapag binuksan na ang pader — sirang istruktura, o lumang kableng elektrikal at tubo. Kung ganoon ang kaso, nakasulat iyon sa quote."
+          "body": "Kung kasama ang permit at ang bayad sa permit ng munisipyo ay nakadepende sa proyekto at nakasaad sa inyong quote at kontrata. Maaaring hindi kasama sa quote ang gastos sa mga natatagong problemang lalabas lamang kapag binuksan na ang pader — sirang istruktura, o lumang kableng elektrikal at tubo. Kung ganoon ang kaso, nakasulat iyon sa quote."
         }
       }
     },
@@ -38,7 +38,7 @@
         "s4": "Sa ikalawang milestone",
         "s5": "Pagkatapos ng huling inspeksyon"
       },
-      "note": "Ang limang-yugtong iskedyul sa ibaba ang pinakamadalas naming gamitin. Nakasaad sa inyong kontrata ang mga yugtong akma sa inyong proyekto at kung ano ang nagpapasimula ng bawat bayad, kaya alam ninyo ito bago pumirma.",
+      "note": "Ang limang-yugtong iskedyul sa ibaba ang pinakamadalas naming gamitin. Nakasaad sa inyong kontrata ang mga yugtong akma sa inyong proyekto at kung ano ang nagpapasimula ng bawat bayad, kaya alam ninyo ito bago pumirma. Maaaring mag-iba ang iskedyul depende sa laki ng proyekto.",
       "methods": "Tumatanggap kami ng Interac e-transfer, certified cheque at credit card.",
       "percentages": {
         "s1": "10",
@@ -58,7 +58,7 @@
         },
         "s2": {
           "title": "Nakasulat at detalyadong quote",
-          "body": "Matatanggap ninyo ang nakasulat na quote, karaniwan sa loob ng 2–3 araw ng trabaho pagkatapos ng pagbisita. Maliban kung may ibang nakasulat kaming sabi, may bisa ito nang 30 araw."
+          "body": "Matatanggap ninyo ang nakasulat na quote, karaniwan sa loob ng 2–7 araw ng trabaho pagkatapos ng pagbisita, depende sa laki ng proyekto. Maliban kung may ibang nakasulat kaming sabi, may bisa ito nang 30 araw."
         },
         "s3": {
           "title": "Basahin ito linya bawat linya",
@@ -73,7 +73,7 @@
       "q1": "Libre ba ang konsultasyon at ang quote?",
       "a1": "Oo. Libre ang konsultasyon sa inyong bahay at ang nakasulat na estimate para sa renovation, at walang deposit na kailangan para matanggap ang quote.",
       "q2": "Ano ang kasama sa presyo at ano ang hindi?",
-      "a2": "Saklaw ng quote ang paggawa, materyales, pamamahala ng proyekto at paglilinis, kasama ang permit kung kailangan. Maaaring hindi kasama ang bayad sa permit at inspeksiyon ng munisipyo, at ang gastos sa mga natatagong problemang natuklasan habang nagtatrabaho gaya ng sirang istruktura o lumang kableng elektrikal at tubo. Ang lahat ng hindi kasama ay nakasulat mismo sa quote.",
+      "a2": "Saklaw ng quote ang paggawa, materyales, pamamahala ng proyekto at paglilinis. Kung kasama ang permit at ang bayad sa permit ng munisipyo ay nakadepende sa proyekto at nakasaad sa inyong quote at kontrata. Maaaring hindi kasama ang gastos sa mga natatagong problemang natuklasan habang nagtatrabaho gaya ng sirang istruktura o lumang kableng elektrikal at tubo. Ang lahat ng hindi kasama ay nakasulat mismo sa quote.",
       "q3": "Gaano katagal ang bisa ng isang quote?",
       "a3": "Maliban kung may ibang nakasulat kaming sabi, may bisa ang quote nang 30 araw mula sa petsa ng pag-isyu. Naitatakda ang huling presyo kapag nilagdaan na ang kontrata ng proyekto.",
       "q4": "Paano kung magbago ang saklaw sa gitna ng proyekto?",

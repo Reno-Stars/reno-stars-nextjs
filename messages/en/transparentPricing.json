@@ -20,11 +20,11 @@
         },
         "included": {
           "title": "Labour, materials, management, cleanup",
-          "body": "Quotes cover labour, materials, project management and cleanup. Permits are included where they apply to your project."
+          "body": "Quotes cover labour, materials, project management and cleanup. Whether permits and municipal permit fees are included depends on the project and is stated in your quote and contract."
         },
         "exclusions": {
           "title": "Exclusions written down, not hidden",
-          "body": "A quote may exclude permit and municipal inspection fees and the cost of concealed conditions found once walls are opened, such as structural damage or outdated wiring and plumbing. Any such exclusion is stated on the quote."
+          "body": "Whether permits and municipal permit fees are included depends on the project and is stated in your quote and contract. A quote may exclude the cost of concealed conditions found once walls are opened, such as structural damage or outdated wiring and plumbing. Any such exclusion is stated on the quote."
         }
       }
     },
@@ -38,7 +38,7 @@
         "s4": "At the second build milestone",
         "s5": "After the final walkthrough"
       },
-      "note": "The five-stage schedule below is the one we use most often. The stages that apply to your project, and the trigger for each, are named in your contract — so you can see what releases every payment before you sign.",
+      "note": "The five-stage schedule below is the one we use most often. The stages that apply to your project, and the trigger for each, are named in your contract — so you can see what releases every payment before you sign. The schedule may vary depending on project size.",
       "methods": "We accept e-transfer, certified cheque and credit card.",
       "percentages": {
         "s1": "10",
@@ -58,7 +58,7 @@
         },
         "s2": {
           "title": "Written itemized quote",
-          "body": "You receive the written estimate, typically within 2–3 business days of the visit. Unless we state otherwise in writing, it holds for 30 days."
+          "body": "You receive the written estimate, typically within 2–7 business days of the visit, depending on project size. Unless we state otherwise in writing, it holds for 30 days."
         },
         "s3": {
           "title": "Read it line by line",
@@ -73,7 +73,7 @@
       "q1": "Are the consultation and quote free?",
       "a1": "Yes. In-home consultations and written renovation estimates are free, and no deposit is required to receive a quote.",
       "q2": "What is included in the price, and what is not?",
-      "a2": "Quotes cover labour, materials, project management and cleanup, with permits included where they apply. A quote may exclude permit and municipal inspection fees, and costs for hidden conditions discovered during construction such as structural damage or outdated wiring and plumbing. Anything excluded is written on the quote itself.",
+      "a2": "Quotes cover labour, materials, project management and cleanup. Whether permits and municipal permit fees are included depends on the project and is stated in your quote and contract. A quote may exclude costs for hidden conditions discovered during construction such as structural damage or outdated wiring and plumbing. Anything excluded is written on the quote itself.",
       "q3": "How long is a quote valid?",
       "a3": "Unless we state otherwise in writing, a quote is valid for 30 days from the date it is issued. Final pricing is established when the project contract is signed.",
       "q4": "What happens if the scope changes mid-project?",

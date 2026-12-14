@@ -5,7 +5,7 @@ import {
   getSocialLinksFromDb,
 } from '@/lib/db/queries';
 import { COMPANY_STATS, getYearsExperience } from '@/lib/company-config';
-import { buildCompanyFactLines, legalName as buildLegalName } from '@/lib/seo/llms-shared';
+import { buildCompanyFactLines, legalName as buildLegalName, servedCityNames } from '@/lib/seo/llms-shared';
 import { getGoogleReviews } from '@/lib/google-reviews';
 import { COST_GUIDES } from '@/lib/seo/cost-guides';
 
@@ -49,6 +49,7 @@ export async function GET(): Promise<Response> {
   const en = base + '/en';
   const legalName = buildLegalName();
   const areaNames = areas.map((a) => a.name.en || a.slug);
+  const servedCities = servedCityNames(areaNames);
 
   const header = [
     `# ${legalName}`,
@@ -59,7 +60,7 @@ export async function GET(): Promise<Response> {
   const companyBlock = [
     '',
     '## Company Info',
-    ...buildCompanyFactLines(company, areas.length, googleRating, base),
+    ...buildCompanyFactLines(company, servedCities.length, googleRating, base),
   ].join('\n');
 
   // Hand-written price ranges — no DB source for per-service pricing (kept verbatim).
@@ -78,8 +79,8 @@ export async function GET(): Promise<Response> {
 
   const areasBlock = [
     '',
-    `## Service Areas (${areas.length})`,
-    areaNames.join(', '),
+    `## Service Areas (${servedCities.length})`,
+    servedCities.join(', '),
   ].join('\n');
 
   const keyPagesBlock = [
@@ -133,16 +134,16 @@ export async function GET(): Promise<Response> {
     'Whole-house renovations in Metro Vancouver run $50,000 to $200,000+ depending on scope. A cosmetic refresh (paint, flooring, hardware) is $50K-$100K. Mid-scope (kitchen + baths + flooring): $100K-$200K. Full structural with kitchen, bathrooms, and layout changes: $200K-$400K+.',
     '',
     '### Are you licensed and insured?',
-    `Yes. ${SITE_NAME} carries up to ${COMPANY_STATS.liabilityCoverage} in CGL (Commercial General Liability) insurance and active WCB (WorkSafeBC) coverage on every job. We can share certificates before work begins. We also offer up to a ${COMPANY_STATS.warrantyYears}-year workmanship warranty.`,
+    `Yes. ${SITE_NAME} carries up to ${COMPANY_STATS.liabilityCoverage} in CGL (Commercial General Liability) insurance and active WCB (WorkSafeBC) coverage on every job. We can share certificates before work begins. We also offer up to a ${COMPANY_STATS.warrantyYears}-year warranty on residential plumbing and electrical work; the term is set in each project contract.`,
     '',
     `### What areas does ${SITE_NAME} serve?`,
-    `${SITE_NAME} serves all of Metro Vancouver and the Fraser Valley: ${areaNames.join(', ')}.`,
+    `${SITE_NAME} serves ${servedCities.length} cities across Metro Vancouver and the Fraser Valley: ${servedCities.join(', ')}.`,
     '',
     '### How long does a typical renovation take?',
     'Bathrooms: 3-6 weeks demo to handover. Kitchens: 4-8 weeks. Cabinet refacing: 1-2 weeks. Whole-house: 2-6 months depending on scope. Basement suite conversions: 10-16 weeks including permits. We provide a week-by-week schedule at contract signing.',
     '',
     '### Do you offer free estimates?',
-    `Yes — free in-home consultation and itemized written quote within 2-3 business days across all ${areas.length} Metro Vancouver cities we serve. No deposit required to quote.`,
+    `Yes — free in-home consultation across all ${servedCities.length} Metro Vancouver cities we serve. We reply within 24 hours; the itemized written quote follows within 2–7 business days, depending on project size. No deposit required to quote.`,
     '',
     `### Does ${SITE_NAME} build legal basement suites in Vancouver?`,
     'Yes. Legal secondary suite conversions in Metro Vancouver typically cost $60,000-$150,000 including permits, separate entrance, fire separation, egress windows, kitchen, bathroom, and inspections.',

@@ -51,7 +51,7 @@ export function serviceCityOverrides(years: number | string): {
     // Highest-volume term, currently rank ~15 (page 2) with +5 weekly trend.
     'whole-house/vancouver': {
       title: 'Home Renovations Vancouver: Real Projects & Costs (2026)',
-      description: `Home renovations in Vancouver BC with real project pricing from $50K to $200K+. ${years}+ years experience, $5M CGL insurance, 3-year workmanship warranty. See completed Vancouver projects + get a free quote.`,
+      description: `Home renovations in Vancouver BC with real project pricing from $50K to $200K+. ${years}+ years experience, $5M CGL insurance, up to 3-year warranty on plumbing & electrical. See completed Vancouver projects + get a free quote.`,
     },
     // Currently NOT RANKING in Local Finder for "Coquitlam Home renovation company".
     'whole-house/coquitlam': {

@@ -20,11 +20,11 @@
         },
         "included": {
           "title": "Nhân công, vật tư, quản lý, dọn dẹp",
-          "body": "Báo giá bao gồm nhân công, vật tư, quản lý dự án và dọn dẹp. Giấy phép được tính vào khi dự án của quý vị cần đến."
+          "body": "Báo giá bao gồm nhân công, vật tư, quản lý dự án và dọn dẹp. Việc báo giá có bao gồm giấy phép và phí giấy phép của thành phố hay không tùy thuộc vào dự án và được ghi rõ trong báo giá và hợp đồng của quý vị."
         },
         "exclusions": {
           "title": "Phần loại trừ được ghi rõ, không giấu",
-          "body": "Báo giá có thể không bao gồm phí giấy phép và phí kiểm định của thành phố, cũng như chi phí cho những hư hỏng ẩn chỉ lộ ra khi mở tường — hư hại kết cấu, dây điện hoặc đường ống cũ. Nếu có, điều đó được ghi ngay trên báo giá."
+          "body": "Việc báo giá có bao gồm giấy phép và phí giấy phép của thành phố hay không tùy thuộc vào dự án và được ghi rõ trong báo giá và hợp đồng của quý vị. Báo giá có thể không bao gồm chi phí cho những hư hỏng ẩn chỉ lộ ra khi mở tường — hư hại kết cấu, dây điện hoặc đường ống cũ. Nếu có, điều đó được ghi ngay trên báo giá."
         }
       }
     },
@@ -38,7 +38,7 @@
         "s4": "Tại mốc thi công thứ hai",
         "s5": "Sau nghiệm thu cuối cùng"
       },
-      "note": "Lịch thanh toán năm giai đoạn dưới đây là phương án chúng tôi dùng nhiều nhất. Các giai đoạn áp dụng cho dự án của bạn và điều kiện của từng lần thanh toán đều được ghi trong hợp đồng, để bạn biết rõ trước khi ký.",
+      "note": "Lịch thanh toán năm giai đoạn dưới đây là phương án chúng tôi dùng nhiều nhất. Các giai đoạn áp dụng cho dự án của bạn và điều kiện của từng lần thanh toán đều được ghi trong hợp đồng, để bạn biết rõ trước khi ký. Lịch thanh toán có thể thay đổi tùy theo quy mô dự án.",
       "methods": "Chúng tôi nhận chuyển khoản Interac, séc bảo chi và thẻ tín dụng.",
       "percentages": {
         "s1": "10",
@@ -58,7 +58,7 @@
         },
         "s2": {
           "title": "Báo giá bằng văn bản, chi tiết từng hạng mục",
-          "body": "Quý vị nhận báo giá bằng văn bản, thường trong vòng 2–3 ngày làm việc sau buổi khảo sát. Trừ khi chúng tôi ghi khác bằng văn bản, báo giá có giá trị 30 ngày."
+          "body": "Quý vị nhận báo giá bằng văn bản, thường trong vòng 2–7 ngày làm việc sau buổi khảo sát, tùy quy mô dự án. Trừ khi chúng tôi ghi khác bằng văn bản, báo giá có giá trị 30 ngày."
         },
         "s3": {
           "title": "Đọc từng dòng một",
@@ -73,7 +73,7 @@
       "q1": "Khảo sát và báo giá có miễn phí không?",
       "a1": "Có. Khảo sát tận nhà và báo giá cải tạo bằng văn bản đều miễn phí, và không cần đặt cọc để nhận báo giá.",
       "q2": "Giá bao gồm những gì và không bao gồm những gì?",
-      "a2": "Báo giá bao gồm nhân công, vật tư, quản lý dự án và dọn dẹp, kèm giấy phép khi dự án cần đến. Báo giá có thể không bao gồm phí giấy phép và phí kiểm định của thành phố, cũng như chi phí cho những hư hỏng ẩn phát hiện trong quá trình thi công như hư hại kết cấu hoặc dây điện, đường ống cũ. Mọi phần loại trừ đều được ghi ngay trên báo giá.",
+      "a2": "Báo giá bao gồm nhân công, vật tư, quản lý dự án và dọn dẹp. Việc báo giá có bao gồm giấy phép và phí giấy phép của thành phố hay không tùy thuộc vào dự án và được ghi rõ trong báo giá và hợp đồng của quý vị. Báo giá có thể không bao gồm chi phí cho những hư hỏng ẩn phát hiện trong quá trình thi công như hư hại kết cấu hoặc dây điện, đường ống cũ. Mọi phần loại trừ đều được ghi ngay trên báo giá.",
       "q3": "Báo giá có giá trị trong bao lâu?",
       "a3": "Trừ khi chúng tôi ghi khác bằng văn bản, báo giá có giá trị 30 ngày kể từ ngày phát hành. Giá cuối cùng được chốt khi ký hợp đồng thi công.",
       "q4": "Nếu phạm vi công việc thay đổi giữa chừng thì sao?",

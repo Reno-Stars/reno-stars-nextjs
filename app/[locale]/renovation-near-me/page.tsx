@@ -89,8 +89,8 @@ export default async function Page({ params }: PageProps) {
   const isZh = locale === 'zh';
   const serviceName = isZh ? '家居装修' : 'Home Renovation';
   const serviceDescription = isZh
-    ? `大温哥华附近全屋家居装修：厨房、卫浴、地下室、整屋翻新，服务覆盖17个城市。`
-    : `Home renovation across Metro Vancouver — kitchen, bathroom, basement, whole-house — across 17 service areas.`;
+    ? `大温哥华附近全屋家居装修：厨房、卫浴、地下室、整屋翻新，服务覆盖15个城市。`
+    : `Home renovation across Metro Vancouver — kitchen, bathroom, basement, whole-house — across 15 service areas.`;
 
   // Share URL is DERIVED from the canonical this page declares (the same
   // CANONICAL_PATH generateMetadata passes to buildAlternates) rather than

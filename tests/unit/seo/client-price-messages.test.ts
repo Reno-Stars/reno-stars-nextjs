@@ -127,7 +127,8 @@ describe('price-keeping routes are exactly blog, guides and test A', () => {
     const users = routes('app/[locale]').filter((p) => readFileSync(p, 'utf8').includes('keepPrices'));
     expect(users).toEqual(['app/[locale]/services/[service-slug]/[city]/page.tsx']);
     const s = readFileSync(users[0], 'utf8');
-    expect(s).toMatch(/<ClientMessages ns=\{\[[^\]]*\]\} keepPrices=\{!stripPrices\}>/);
+    // frozenTestA (B-class 2026-12-12): same TEST A condition re-serializes the frozen shell strings.
+    expect(s).toMatch(/<ClientMessages ns=\{\[[^\]]*\]\} keepPrices=\{!stripPrices\} frozenTestA=\{!stripPrices\}>/);
     expect(s).toContain('const stripPrices = !isTestA(locale, serviceSlug, city);');
   });
 });

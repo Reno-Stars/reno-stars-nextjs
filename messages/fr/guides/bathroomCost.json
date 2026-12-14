@@ -30,7 +30,7 @@
     },
     "inlineCta": {
       "heading": "Prêt à planifier la rénovation de votre salle de bain ?",
-      "sub": "Devis gratuit et détaillé sous 48 heures, sans engagement.",
+      "sub": "Devis gratuit et détaillé sous 2 à 7 jours ouvrables selon la taille du projet, sans engagement.",
       "button": "Obtenez un devis gratuit →"
     },
     "factors": {
@@ -180,7 +180,7 @@
         "description": "Certaines entreprises confient l’intégralité du travail à une équipe tierce que vous ne rencontrez jamais. Demandez si les personnes effectuant des travaux de démolition, de charpente, de plomberie, de carrelage et de finition sont des employés, des sous-traitants à long terme ou des employés ponctuels. La continuité affecte le suivi de la garantie."
       },
       "q5": {
-        "title": "Qu'est-ce que la garantie de fabrication et que couvre-t-elle ?",
+        "title": "Quelle garantie offrez-vous et que couvre-t-elle ?",
         "description": "La norme de l’industrie est de 1 an. Les entrepreneurs de qualité offrent 2 à 3 ans et couvrent explicitement les fissures des carreaux, les défauts de coulis, les fuites dans les bacs de douche, l'alignement des tiroirs de vanité et la finition de la peinture. Obtenez les conditions de garantie par écrit avant de signer."
       },
       "q6": {
@@ -190,7 +190,7 @@
     },
     "cta": {
       "heading": "Obtenez votre devis gratuit pour la rénovation de votre salle de bain",
-      "subtitle": "Faites-nous part de votre projet et recevez un devis détaillé sous 48 heures, sans engagement."
+      "subtitle": "Faites-nous part de votre projet et recevez un devis détaillé sous 2 à 7 jours ouvrables selon la taille du projet, sans engagement."
     },
     "faq": {
       "q1": "Combien coûte une rénovation de salle de bain à Vancouver?",

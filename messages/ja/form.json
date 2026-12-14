@@ -30,7 +30,7 @@
     "success": "ありがとう！メッセージは正常に送信されました。",
     "successTitle": "メッセージを送信しました!",
     "error": "何か問題が発生しました。もう一度試してください。",
-    "responsePromise": "24時間以内に詳細なお見積りを返信させていただきます。"
+    "responsePromise": "24時間以内にご返信いたします。"
   },
   "_translation_meta": {
     "source": "translate.googleapis.com (free, no API key)",

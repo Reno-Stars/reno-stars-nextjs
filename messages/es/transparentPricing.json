@@ -20,11 +20,11 @@
         },
         "included": {
           "title": "Mano de obra, materiales, gestión y limpieza",
-          "body": "Los presupuestos cubren mano de obra, materiales, gestión del proyecto y limpieza. Los permisos se incluyen cuando corresponden a su proyecto."
+          "body": "Los presupuestos cubren mano de obra, materiales, gestión del proyecto y limpieza. Que los permisos y las tasas municipales de permisos estén incluidos depende del proyecto y se indica en su presupuesto y contrato."
         },
         "exclusions": {
           "title": "Las exclusiones se escriben, no se esconden",
-          "body": "Un presupuesto puede excluir las tasas de permisos e inspecciones municipales, y los costes de condiciones ocultas que aparecen al abrir las paredes: daños estructurales o instalaciones eléctricas y de fontanería obsoletas. Cuando es el caso, se indica en el presupuesto."
+          "body": "Que los permisos y las tasas municipales de permisos estén incluidos depende del proyecto y se indica en su presupuesto y contrato. Un presupuesto puede excluir los costes de condiciones ocultas que aparecen al abrir las paredes: daños estructurales o instalaciones eléctricas y de fontanería obsoletas. Cuando es el caso, se indica en el presupuesto."
         }
       }
     },
@@ -38,7 +38,7 @@
         "s4": "En el segundo hito de obra",
         "s5": "Tras la inspección final"
       },
-      "note": "El calendario de cinco etapas siguiente es el que usamos con más frecuencia. Las etapas aplicables a su proyecto y el hito que activa cada pago figuran en su contrato, de modo que sabe qué libera cada pago antes de firmar.",
+      "note": "El calendario de cinco etapas siguiente es el que usamos con más frecuencia. Las etapas aplicables a su proyecto y el hito que activa cada pago figuran en su contrato, de modo que sabe qué libera cada pago antes de firmar. El calendario puede variar según el tamaño del proyecto.",
       "methods": "Aceptamos transferencia Interac, cheque certificado y tarjeta de crédito.",
       "percentages": {
         "s1": "10",
@@ -58,7 +58,7 @@
         },
         "s2": {
           "title": "Presupuesto escrito y desglosado",
-          "body": "Recibirá el presupuesto por escrito, normalmente en un plazo de 2 a 3 días laborables desde la visita. Salvo que indiquemos otra cosa por escrito, es válido durante 30 días."
+          "body": "Recibirá el presupuesto por escrito, normalmente en un plazo de 2 a 7 días laborables desde la visita, según el tamaño del proyecto. Salvo que indiquemos otra cosa por escrito, es válido durante 30 días."
         },
         "s3": {
           "title": "Léalo línea por línea",
@@ -73,7 +73,7 @@
       "q1": "¿La consulta y el presupuesto son gratuitos?",
       "a1": "Sí. Las consultas a domicilio y los presupuestos de reforma por escrito son gratuitos, y no se exige ningún depósito para recibir un presupuesto.",
       "q2": "¿Qué incluye el precio y qué no?",
-      "a2": "Los presupuestos cubren mano de obra, materiales, gestión del proyecto y limpieza, con los permisos incluidos cuando corresponden. Un presupuesto puede excluir las tasas de permisos e inspecciones municipales y los costes de condiciones ocultas descubiertas durante la obra, como daños estructurales o instalaciones eléctricas y de fontanería obsoletas. Todo lo excluido queda escrito en el propio presupuesto.",
+      "a2": "Los presupuestos cubren mano de obra, materiales, gestión del proyecto y limpieza. Que los permisos y las tasas municipales de permisos estén incluidos depende del proyecto y se indica en su presupuesto y contrato. Un presupuesto puede excluir los costes de condiciones ocultas descubiertas durante la obra, como daños estructurales o instalaciones eléctricas y de fontanería obsoletas. Todo lo excluido queda escrito en el propio presupuesto.",
       "q3": "¿Cuánto tiempo es válido un presupuesto?",
       "a3": "Salvo que indiquemos otra cosa por escrito, un presupuesto es válido durante 30 días desde su fecha de emisión. El precio definitivo se establece al firmar el contrato del proyecto.",
       "q4": "¿Qué ocurre si el alcance cambia a mitad de obra?",

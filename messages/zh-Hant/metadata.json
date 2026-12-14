@@ -3,8 +3,8 @@
     "home": {
       "title": "溫哥華裝潢公司 | 聚星裝修 Reno Stars",
       "titleRated": "{rating}分溫哥華裝潢公司 | 聚星裝修 Reno Stars",
-      "description": "聚星裝修（Reno Stars）— 溫哥華廚房、浴室、地下室及全屋裝潢。{years}+ 年經驗，$500萬 CGL 保險，3年保固。24小時內免費報價。",
-      "descriptionRated": "Google {reviewCount} 則評價 {rating}/5 分。聚星裝修 — 溫哥華廚房、浴室、地下室及全屋裝潢，$500萬 CGL 保險，3年保固。24小時內免費報價。"
+      "description": "聚星裝修（Reno Stars）— 溫哥華廚房、浴室、地下室及全屋裝潢。{years}+ 年經驗，$500萬 CGL 保險，3年保固。免費報價。",
+      "descriptionRated": "Google {reviewCount} 則評價 {rating}/5 分。聚星裝修 — 溫哥華廚房、浴室、地下室及全屋裝潢，$500萬 CGL 保險，3年保固。免費報價。"
     },
     "services": {
       "title": "溫哥華裝修服務 — 保額 500 萬加元 |Reno Stars",
@@ -47,8 +47,8 @@
       "description": "Reno Stars為{area}提供專業{service}服務——{years}+年經驗、500萬加元CGL保險、有效WCB保險、最長3年保固。今天免費報價。"
     },
     "areas": {
-      "title": "您附近的裝潢 | 17 個大溫哥華地區 |Reno Stars",
-      "description": "Reno Stars 為大溫哥華地區和弗雷澤河谷的 17 個社區提供服務。尋找您所在城市的裝修服務並獲得免費報價。"
+      "title": "您附近的裝潢 | 15 個大溫哥華地區 |Reno Stars",
+      "description": "Reno Stars 為大溫哥華地區和弗雷澤河谷的 15 個社區提供服務。尋找您所在城市的裝修服務並獲得免費報價。"
     },
     "area": {
       "title": "{area} 裝修承包商 | 聚星裝修 Reno Stars",
@@ -124,11 +124,11 @@
     },
     "features": {
       "title": "$500萬保險・3年保固 | 聚星裝修 Reno Stars",
-      "description": "Reno Stars 的與眾不同之處在於：500 萬加元的 CGL 保險、WCB 保險、3 年工藝保固、雙語團隊、五星級 Google 評論。溫哥華。"
+      "description": "Reno Stars 的與眾不同之處在於：500 萬加元的 CGL 保險、WCB 保險、水電工程最長 3 年保固、雙語團隊、五星級 Google 評論。溫哥華。"
     },
     "nearMe": {
       "title": "附近的家居裝修 | 大溫哥華 | Reno Stars",
-      "description": "您附近的頂級裝修公司，位於溫哥華、列治文、本拿比、薩裡 + 14 個大溫哥華地區城市。 Google 5星好評，20+ 年，保額 500 萬加元。"
+      "description": "您附近的頂級裝修公司，位於溫哥華、列治文、本拿比、薩裡等 15 個大溫哥華地區城市。 Google 5星好評，20+ 年，保額 500 萬加元。"
     },
     "localBusinessDescription": "大溫哥華地區的專業家居裝修服務。廚房、衛浴、全屋裝修。已獲得許可，擁有高達 500 萬加元的 CGL 保險、有效的 WCB 保險以及長達 3 年的保固。",
     "careers": {

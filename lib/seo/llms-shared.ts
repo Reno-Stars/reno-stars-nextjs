@@ -19,6 +19,20 @@ export const CONTACT_FALLBACKS = {
   email: 'info@reno-stars.com',
 } as const;
 
+/**
+ * Cities Reno Stars serves that have no /areas/<slug>/ page (and so no
+ * service_areas row). The served-city count and list in both llms routes are
+ * the area rows PLUS these — 15 in total as of 2026-12-12, matching
+ * contact.serviceAreasList. Do not add an area page just to grow this list.
+ */
+export const SERVED_CITIES_WITHOUT_AREA_PAGE: readonly string[] = ['Pitt Meadows'];
+
+/** Area-page city names plus any served city without a page (no duplicates). */
+export function servedCityNames(areaNames: readonly string[]): string[] {
+  const extra = SERVED_CITIES_WITHOUT_AREA_PAGE.filter((c) => !areaNames.includes(c));
+  return [...areaNames, ...extra];
+}
+
 export function legalName(): string {
   return `${SITE_NAME} Construction Inc.`;
 }
@@ -54,7 +68,7 @@ export function buildCompanyFactLines(
     `- Languages Served: ${SCHEMA_AVAILABLE_LANGUAGES.join(', ')} (customer service) — site content translated into ${locales.length} languages`,
     `- Insurance: Up to ${COMPANY_STATS.liabilityCoverage} CGL (Commercial General Liability)`,
     `- Coverage: WCB (WorkSafeBC) on every job`,
-    `- Warranty: Up to ${COMPANY_STATS.warrantyYears} years workmanship warranty`,
+    `- Warranty: Up to ${COMPANY_STATS.warrantyYears} years on residential plumbing and electrical work (term set by each project contract)`,
     `- Experience: ${years}+ years in residential and commercial renovation`,
     `- Projects Completed: ${COMPANY_STATS.projectsCompleted}`,
     `- Google Rating: ${buildRatingLine(googleRating)}`,
