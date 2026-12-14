@@ -41,6 +41,12 @@ import { CARD, GOLD_ON_DARK, NAVY, TEXT, TEXT_MID, neu } from '@/lib/theme';
  * dismissal itself in a layout effect, which runs in the same commit, before
  * the browser paints — no flash on ja → en → ja.
  *
+ * After dismissal, focus moves to #main-content (CAP-64 r2) so keyboard and
+ * screen-reader users are not left on a removed button. The tabindex is added
+ * only for that moment (and removed on blur), never rendered, so EN pages and
+ * the TEST A HTML are unchanged; its outline is suppressed by the same
+ * locale-only style tag, and preventScroll keeps the viewport still.
+ *
  * `locale` is a prop rather than useLocale() because tests/setup.ts
  * hard-mocks useLocale() to 'en'.
  */
@@ -54,7 +60,9 @@ export const LANG_NOTICE_PREPAINT_SCRIPT =
   `try{var t=+localStorage.getItem('${LANG_NOTICE_STORAGE_KEY}');` +
   `if(t&&Date.now()-t<${DISMISS_MS})document.documentElement.setAttribute('data-ln-dismissed','')}catch(e){}`;
 
-export const LANG_NOTICE_HIDE_CSS = `html[data-ln-dismissed] #${LANG_NOTICE_BAR_ID}{display:none}`;
+export const LANG_NOTICE_HIDE_CSS =
+  `html[data-ln-dismissed] #${LANG_NOTICE_BAR_ID}{display:none}` +
+  `#main-content[data-ln-focus]:focus{outline:none}`;
 
 const DISMISSED_ATTR = 'data-ln-dismissed';
 
@@ -66,6 +74,25 @@ export function isLangNoticeDismissed(now: number = Date.now()): boolean {
   } catch {
     return false;
   }
+}
+
+/** Moves focus to <main> without scrolling; the temporary tabindex goes away on blur. */
+export function focusMainContent(): void {
+  const main = document.getElementById('main-content');
+  if (!main) return;
+  if (!main.hasAttribute('tabindex')) {
+    main.setAttribute('tabindex', '-1');
+    main.setAttribute('data-ln-focus', '');
+    main.addEventListener(
+      'blur',
+      () => {
+        main.removeAttribute('tabindex');
+        main.removeAttribute('data-ln-focus');
+      },
+      { once: true },
+    );
+  }
+  main.focus({ preventScroll: true });
 }
 
 /** The team's languages, each in its own name — identical on every locale. */
@@ -101,6 +128,7 @@ function NoticeBar() {
       // Storage unavailable (private mode): still hide it for this page view.
     }
     document.documentElement.setAttribute(DISMISSED_ATTR, '');
+    focusMainContent();
   }, []);
 
   return (

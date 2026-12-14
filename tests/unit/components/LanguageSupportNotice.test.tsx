@@ -73,7 +73,9 @@ describe('LanguageSupportNotice (CAP-64)', () => {
   });
 
   it('hide rule targets the bar once <html data-ln-dismissed> is set', () => {
-    expect(LANG_NOTICE_HIDE_CSS).toBe('html[data-ln-dismissed] #rs-lang-notice{display:none}');
+    expect(LANG_NOTICE_HIDE_CSS).toBe(
+      'html[data-ln-dismissed] #rs-lang-notice{display:none}#main-content[data-ln-focus]:focus{outline:none}',
+    );
   });
 
   it('pre-paint script remembers dismissal for 30 days under the versioned key', () => {
@@ -174,5 +176,39 @@ describe('bar behaviour in the browser (CAP-64 r2)', () => {
   it('no stored dismissal: mounting leaves the bar showing', () => {
     render(<LanguageSupportNotice locale="ja" variant="bar" />);
     expect(html().hasAttribute('data-ln-dismissed')).toBe(false);
+  });
+
+  it('dismiss: stores the time, hides the bar, moves focus to #main-content without scrolling', () => {
+    const main = document.createElement('main');
+    main.id = 'main-content';
+    document.body.appendChild(main);
+    const focusSpy = vi.spyOn(main, 'focus');
+    const { getByRole } = render(<LanguageSupportNotice locale="ja" variant="bar" />);
+
+    fireEvent.click(getByRole('button', { name: 'langNotice.close' }));
+
+    expect(isLangNoticeDismissed()).toBe(true);
+    expect(html().hasAttribute('data-ln-dismissed')).toBe(true);
+    expect(document.activeElement).toBe(main);
+    expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+    expect(main.getAttribute('tabindex')).toBe('-1');
+    // The outline rule keys on this marker, so no focus ring is painted on <main>.
+    expect(main.hasAttribute('data-ln-focus')).toBe(true);
+
+    // The temporary tabindex is gone once focus moves on.
+    main.blur();
+    expect(main.hasAttribute('tabindex')).toBe(false);
+    expect(main.hasAttribute('data-ln-focus')).toBe(false);
+  });
+
+  it('dismiss without a #main-content does not throw', () => {
+    const { getByRole } = render(<LanguageSupportNotice locale="ko" variant="bar" />);
+    expect(() => fireEvent.click(getByRole('button', { name: 'langNotice.close' }))).not.toThrow();
+    expect(html().hasAttribute('data-ln-dismissed')).toBe(true);
+  });
+
+  it('the layout never renders a tabindex on <main> (EN / TEST A HTML unchanged)', () => {
+    const layout = readFileSync(join(ROOT, 'app/[locale]/layout.tsx'), 'utf8');
+    expect(layout).toContain('<main id="main-content">');
   });
 });
