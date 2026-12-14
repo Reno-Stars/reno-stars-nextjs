@@ -8,7 +8,7 @@ import { locales, hasNativeSupport } from '@/i18n/config';
 // and useLocale() to 'en', so the rendered text is the message KEY and the
 // locale is passed as a prop. Copy content is asserted against the message
 // files directly below.
-const { default: LanguageSupportNotice, LANG_NOTICE_PREPAINT_SCRIPT, LANG_NOTICE_STORAGE_KEY } =
+const { default: LanguageSupportNotice, LANG_NOTICE_HIDE_CSS, LANG_NOTICE_PREPAINT_SCRIPT, LANG_NOTICE_STORAGE_KEY } =
   await import('@/components/LanguageSupportNotice');
 
 const ROOT = join(__dirname, '../../..');
@@ -37,8 +37,6 @@ describe('LanguageSupportNotice (CAP-64)', () => {
     expect(html).toContain('role="region"');
     expect(html).toContain('langNotice.text');
     expect(html).toContain('aria-label="langNotice.close"');
-    // Hidden by CSS once <html data-ln-dismissed> is set — no flash, no shift.
-    expect(html).toContain('html[data-ln-dismissed] #rs-lang-notice{display:none}');
     // Not role=alert: it must not interrupt screen readers on every page.
     expect(html).not.toContain('role="alert"');
   });
@@ -65,6 +63,10 @@ describe('LanguageSupportNotice (CAP-64)', () => {
       <LanguageSupportNotice locale="ko" variant="card" className="test-extra-marker" />,
     );
     expect(html).toContain('test-extra-marker');
+  });
+
+  it('hide rule targets the bar once <html data-ln-dismissed> is set', () => {
+    expect(LANG_NOTICE_HIDE_CSS).toBe('html[data-ln-dismissed] #rs-lang-notice{display:none}');
   });
 
   it('pre-paint script remembers dismissal for 30 days under the versioned key', () => {
@@ -105,9 +107,9 @@ describe('placement', () => {
   const layout = readFileSync(join(ROOT, 'app/[locale]/layout.tsx'), 'utf8');
   const contactPage = readFileSync(join(ROOT, 'components/pages/ContactPage.tsx'), 'utf8');
 
-  it('layout mounts the bar (and its pre-paint script) only behind !hasNativeSupport', () => {
+  it('layout mounts hide rule + pre-paint script + bar, in that order, only behind !hasNativeSupport', () => {
     expect(layout).toMatch(
-      /\{!hasNativeSupport\(loc\) && \(\s*<>\s*<script dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_PREPAINT_SCRIPT \}\} \/>\s*<LanguageSupportNotice locale=\{loc\} variant="bar" \/>/,
+      /\{!hasNativeSupport\(loc\) && \(\s*<>\s*<style dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_HIDE_CSS \}\} \/>\s*<script dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_PREPAINT_SCRIPT \}\} \/>\s*<LanguageSupportNotice locale=\{loc\} variant="bar" \/>/,
     );
     // Before the Navbar, so it sits at the very top of the page.
     expect(layout.indexOf('variant="bar"')).toBeLessThan(layout.indexOf('<Navbar '));

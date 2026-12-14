@@ -14,7 +14,7 @@ import GoogleAdsConversion from '@/components/GoogleAdsConversion';
 import Navbar from '@/components/Navbar';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
-import LanguageSupportNotice, { LANG_NOTICE_PREPAINT_SCRIPT } from '@/components/LanguageSupportNotice';
+import LanguageSupportNotice, { LANG_NOTICE_HIDE_CSS, LANG_NOTICE_PREPAINT_SCRIPT } from '@/components/LanguageSupportNotice';
 // Nav-scoped reads (tag `nav:globals`, ≤24h TTL): the footer/nav shows globals on
 // EVERY page, so reading the per-content tags (company/services/service-areas/
 // social-links) here meant any global edit regenerated all ~13k pages. These
@@ -184,10 +184,11 @@ export default async function LocaleLayout({
           <ScrollToTop />
           {/* CAP-64: translated-page language bar, ONLY on the 11 locales without
               native support — en/zh/zh-Hant (and so the TEST A pages) render
-              nothing here at all. The inline script runs before the bar is
-              parsed, so a visitor who dismissed it (30 days) never sees it flash. */}
+              nothing here at all. The hide rule and the inline script both come
+              before the bar, so a visitor who dismissed it (30 days) never sees it flash. */}
           {!hasNativeSupport(loc) && (
             <>
+              <style dangerouslySetInnerHTML={{ __html: LANG_NOTICE_HIDE_CSS }} />
               <script dangerouslySetInnerHTML={{ __html: LANG_NOTICE_PREPAINT_SCRIPT }} />
               <LanguageSupportNotice locale={loc} variant="bar" />
             </>

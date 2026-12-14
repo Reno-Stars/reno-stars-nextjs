@@ -25,10 +25,12 @@ import { CARD, GOLD_ON_DARK, NAVY, TEXT, TEXT_MID, neu } from '@/lib/theme';
  * keys, not the reverse.
  *
  * Bar dismissal: localStorage[LANG_NOTICE_STORAGE_KEY] = time of dismissal,
- * honoured for 30 days. The pre-paint script (LANG_NOTICE_PREPAINT_SCRIPT,
- * rendered by the locale layout immediately before the bar) sets
- * `data-ln-dismissed` on <html>, and the bar's own <style> hides it — so a
- * returning visitor who closed it never sees it flash, and nothing shifts.
+ * honoured for 30 days. The locale layout renders, immediately BEFORE the bar,
+ * the hide rule (LANG_NOTICE_HIDE_CSS) and the pre-paint script
+ * (LANG_NOTICE_PREPAINT_SCRIPT) that sets `data-ln-dismissed` on <html>. Both
+ * precede the bar in the stream, so no chunk boundary can let the bar paint
+ * before the rule applies: a returning visitor who closed it never sees it
+ * flash, and nothing shifts.
  *
  * `locale` is a prop rather than useLocale() because tests/setup.ts
  * hard-mocks useLocale() to 'en'.
@@ -43,7 +45,7 @@ export const LANG_NOTICE_PREPAINT_SCRIPT =
   `try{var t=+localStorage.getItem('${LANG_NOTICE_STORAGE_KEY}');` +
   `if(t&&Date.now()-t<${DISMISS_MS})document.documentElement.setAttribute('data-ln-dismissed','')}catch(e){}`;
 
-const HIDE_WHEN_DISMISSED_CSS = `html[data-ln-dismissed] #${LANG_NOTICE_BAR_ID}{display:none}`;
+export const LANG_NOTICE_HIDE_CSS = `html[data-ln-dismissed] #${LANG_NOTICE_BAR_ID}{display:none}`;
 
 /** The team's languages, each in its own name — identical on every locale. */
 const TEAM_LANGUAGES = [
@@ -82,7 +84,6 @@ function NoticeBar() {
       aria-label={t('langNotice.title')}
       style={{ backgroundColor: NAVY, borderBottom: `2px solid ${GOLD_ON_DARK}` }}
     >
-      <style>{HIDE_WHEN_DISMISSED_CSS}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
         <Languages size={16} aria-hidden="true" className="shrink-0" style={{ color: GOLD_ON_DARK }} />
         <p className="flex-1 min-w-0 text-xs leading-snug py-2" style={{ color: '#fff' }}>
