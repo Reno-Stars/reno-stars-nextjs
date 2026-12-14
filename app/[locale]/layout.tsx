@@ -181,13 +181,17 @@ export default async function LocaleLayout({
           >
             {locale === 'zh' ? '跳到主要内容' : locale === 'zh-Hant' ? '跳到主要內容' : 'Skip to main content'}
           </a>
-          <ScrollToTop />
           {/* CAP-64: translated-page language bar, ONLY on the 11 locales without
-              native support — en/zh/zh-Hant (and so the TEST A pages) render
-              nothing here at all. The hide rule and the inline script both come
-              before the bar, so a visitor who dismissed it (30 days) never sees it flash. */}
-          {!hasNativeSupport(loc) && (
+              native support. On en/zh/zh-Hant this slot is exactly the old ScrollToTop
+              child — NOT `cond && …`, whose `false` would still be
+              serialized into every page's RSC payload and change the 14 TEST A
+              pages. The hide rule and the inline script both come before the bar,
+              so a visitor who dismissed it (30 days) never sees it flash. */}
+          {hasNativeSupport(loc) ? (
+            <ScrollToTop />
+          ) : (
             <>
+              <ScrollToTop />
               <style dangerouslySetInnerHTML={{ __html: LANG_NOTICE_HIDE_CSS }} />
               <script dangerouslySetInnerHTML={{ __html: LANG_NOTICE_PREPAINT_SCRIPT }} />
               <LanguageSupportNotice locale={loc} variant="bar" />

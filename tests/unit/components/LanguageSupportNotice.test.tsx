@@ -107,10 +107,14 @@ describe('placement', () => {
   const layout = readFileSync(join(ROOT, 'app/[locale]/layout.tsx'), 'utf8');
   const contactPage = readFileSync(join(ROOT, 'components/pages/ContactPage.tsx'), 'utf8');
 
-  it('layout mounts hide rule + pre-paint script + bar, in that order, only behind !hasNativeSupport', () => {
+  it('layout mounts hide rule + pre-paint script + bar, in that order, only on non-native locales', () => {
     expect(layout).toMatch(
-      /\{!hasNativeSupport\(loc\) && \(\s*<>\s*<style dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_HIDE_CSS \}\} \/>\s*<script dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_PREPAINT_SCRIPT \}\} \/>\s*<LanguageSupportNotice locale=\{loc\} variant="bar" \/>/,
+      /\{hasNativeSupport\(loc\) \? \(\s*<ScrollToTop \/>\s*\) : \(\s*<>\s*<ScrollToTop \/>\s*<style dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_HIDE_CSS \}\} \/>\s*<script dangerouslySetInnerHTML=\{\{ __html: LANG_NOTICE_PREPAINT_SCRIPT \}\} \/>\s*<LanguageSupportNotice locale=\{loc\} variant="bar" \/>/,
     );
+    // Never `cond && <…>`: its `false` is serialized into the RSC payload of
+    // EVERY page (incl. the 14 TEST A pages) even when nothing renders.
+    expect(layout).not.toMatch(/!hasNativeSupport\(loc\) &&/);
+    expect(layout.match(/<ScrollToTop \/>/g)).toHaveLength(2);
     // Before the Navbar, so it sits at the very top of the page.
     expect(layout.indexOf('variant="bar"')).toBeLessThan(layout.indexOf('<Navbar '));
   });
