@@ -1,14 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { render, fireEvent, cleanup } from '@testing-library/react';
 import { locales, hasNativeSupport } from '@/i18n/config';
 
 // tests/setup.ts mocks useTranslations to the identity function (key => key)
 // and useLocale() to 'en', so the rendered text is the message KEY and the
 // locale is passed as a prop. Copy content is asserted against the message
 // files directly below.
-const { default: LanguageSupportNotice, LANG_NOTICE_HIDE_CSS, LANG_NOTICE_PREPAINT_SCRIPT, LANG_NOTICE_STORAGE_KEY } =
+const {
+  default: LanguageSupportNotice,
+  LANG_NOTICE_HIDE_CSS,
+  LANG_NOTICE_PREPAINT_SCRIPT,
+  LANG_NOTICE_STORAGE_KEY,
+  isLangNoticeDismissed,
+} =
   await import('@/components/LanguageSupportNotice');
 
 const ROOT = join(__dirname, '../../..');
@@ -121,5 +128,51 @@ describe('placement', () => {
 
   it('contact page shows the card variant', () => {
     expect(contactPage).toContain('<LanguageSupportNotice locale={locale} variant="card" />');
+  });
+});
+
+const DAY = 24 * 60 * 60 * 1000;
+const html = () => document.documentElement;
+
+describe('bar behaviour in the browser (CAP-64 r2)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    html().removeAttribute('data-ln-dismissed');
+    document.body.innerHTML = '';
+  });
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it('isLangNoticeDismissed: same 30-day rule as the pre-paint script', () => {
+    const now = Date.now();
+    expect(isLangNoticeDismissed(now)).toBe(false);
+    localStorage.setItem(LANG_NOTICE_STORAGE_KEY, String(now - 29 * DAY));
+    expect(isLangNoticeDismissed(now)).toBe(true);
+    localStorage.setItem(LANG_NOTICE_STORAGE_KEY, String(now - 31 * DAY));
+    expect(isLangNoticeDismissed(now)).toBe(false);
+    localStorage.setItem(LANG_NOTICE_STORAGE_KEY, 'garbage');
+    expect(isLangNoticeDismissed(now)).toBe(false);
+  });
+
+  it('isLangNoticeDismissed: storage that throws (private mode) means not dismissed', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('denied');
+    });
+    expect(isLangNoticeDismissed()).toBe(false);
+  });
+
+  it('client-side locale switch: a mounted bar re-hides itself when dismissal is stored', () => {
+    // What a ja → en → ja client navigation leaves behind: <html> attributes were
+    // reset by React and the inline script never re-ran, but storage remembers.
+    localStorage.setItem(LANG_NOTICE_STORAGE_KEY, String(Date.now() - DAY));
+    render(<LanguageSupportNotice locale="ja" variant="bar" />);
+    expect(html().hasAttribute('data-ln-dismissed')).toBe(true);
+  });
+
+  it('no stored dismissal: mounting leaves the bar showing', () => {
+    render(<LanguageSupportNotice locale="ja" variant="bar" />);
+    expect(html().hasAttribute('data-ln-dismissed')).toBe(false);
   });
 });

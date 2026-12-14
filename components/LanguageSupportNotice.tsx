@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useLayoutEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Languages, X } from 'lucide-react';
 import { hasNativeSupport, type Locale } from '@/i18n/config';
@@ -32,6 +32,15 @@ import { CARD, GOLD_ON_DARK, NAVY, TEXT, TEXT_MID, neu } from '@/lib/theme';
  * before the rule applies: a returning visitor who closed it never sees it
  * flash, and nothing shifts.
  *
+ * Client-side locale switches (CAP-64 r2): the language menu is next-intl's
+ * <Link locale=…> → next/link, a client RSC navigation, not a document load.
+ * <html> is rendered by app/[locale]/layout.tsx, so a locale change re-creates
+ * that layout and React 19 resets the <html> singleton's attributes, dropping
+ * `data-ln-dismissed`; the inline pre-paint script does not run again either
+ * (scripts inserted by React never execute). So the bar re-reads the stored
+ * dismissal itself in a layout effect, which runs in the same commit, before
+ * the browser paints — no flash on ja → en → ja.
+ *
  * `locale` is a prop rather than useLocale() because tests/setup.ts
  * hard-mocks useLocale() to 'en'.
  */
@@ -46,6 +55,18 @@ export const LANG_NOTICE_PREPAINT_SCRIPT =
   `if(t&&Date.now()-t<${DISMISS_MS})document.documentElement.setAttribute('data-ln-dismissed','')}catch(e){}`;
 
 export const LANG_NOTICE_HIDE_CSS = `html[data-ln-dismissed] #${LANG_NOTICE_BAR_ID}{display:none}`;
+
+const DISMISSED_ATTR = 'data-ln-dismissed';
+
+/** Same rule as the pre-paint script, for client-side navigations. */
+export function isLangNoticeDismissed(now: number = Date.now()): boolean {
+  try {
+    const t = Number(localStorage.getItem(LANG_NOTICE_STORAGE_KEY));
+    return Boolean(t) && now - t < DISMISS_MS;
+  } catch {
+    return false;
+  }
+}
 
 /** The team's languages, each in its own name — identical on every locale. */
 const TEAM_LANGUAGES = [
@@ -68,13 +89,18 @@ export default function LanguageSupportNotice({ locale, variant, className = '' 
 function NoticeBar() {
   const t = useTranslations('common');
 
+  // Client-side locale switch: see the header comment. Runs before paint.
+  useLayoutEffect(() => {
+    if (isLangNoticeDismissed()) document.documentElement.setAttribute(DISMISSED_ATTR, '');
+  }, []);
+
   const dismiss = useCallback(() => {
     try {
       localStorage.setItem(LANG_NOTICE_STORAGE_KEY, String(Date.now()));
     } catch {
       // Storage unavailable (private mode): still hide it for this page view.
     }
-    document.documentElement.setAttribute('data-ln-dismissed', '');
+    document.documentElement.setAttribute(DISMISSED_ATTR, '');
   }, []);
 
   return (
