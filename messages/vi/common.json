@@ -5,6 +5,11 @@
     "notFound": "Không tìm thấy trang",
     "notFoundDescription": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
     "backToHome": "Quay Về Trang Chủ",
-    "tryAgain": "Thử Lại"
+    "tryAgain": "Thử Lại",
+    "langNotice": {
+      "title": "Ngôn ngữ chúng tôi sử dụng",
+      "text": "Trang này được dịch tự động để giúp bạn tìm hiểu các dự án của chúng tôi. Đội ngũ của chúng tôi có thể trao đổi bằng tiếng Anh, tiếng Quan Thoại (tiếng Phổ thông) và tiếng Quảng Đông.",
+      "close": "Đóng"
+    }
   }
 }

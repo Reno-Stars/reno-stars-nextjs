@@ -5,6 +5,11 @@
     "notFound": "Página no encontrada",
     "notFoundDescription": "La página que busca no existe o ha sido movida.",
     "backToHome": "Volver al inicio",
-    "tryAgain": "Reintentar"
+    "tryAgain": "Reintentar",
+    "langNotice": {
+      "title": "Idiomas en los que le atendemos",
+      "text": "Esta página se ha traducido automáticamente para ayudarle a conocer nuestros proyectos. Nuestro equipo le atiende en inglés, mandarín y cantonés.",
+      "close": "Cerrar"
+    }
   }
 }

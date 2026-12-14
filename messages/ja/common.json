@@ -5,7 +5,12 @@
     "notFound": "ページが見つかりません",
     "notFoundDescription": "お探しのページは存在しないか、移動されました。",
     "backToHome": "ホームに戻る",
-    "tryAgain": "もう一度やり直してください"
+    "tryAgain": "もう一度やり直してください",
+    "langNotice": {
+      "title": "対応可能な言語",
+      "text": "このページは、施工事例をご覧いただきやすいよう自動翻訳しています。スタッフは英語・中国語（普通話）・広東語で対応いたします。",
+      "close": "閉じる"
+    }
   },
   "_translation_meta": {
     "source": "translate.googleapis.com (free, no API key)",

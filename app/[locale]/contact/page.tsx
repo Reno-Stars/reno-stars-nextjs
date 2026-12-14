@@ -4,7 +4,6 @@ import { ogLocaleMap, type Locale } from '@/i18n/config';
 import ContactPage from '@/components/pages/ContactPage';
 import { formatOpeningHours } from '@/lib/opening-hours';
 import { BreadcrumbSchema, ContactPageSchema, FAQSchema } from '@/components/structured-data';
-import { localeSelfName, nativeSupportLanguageList } from '@/lib/i18n/language-names';
 import { getBaseUrl, buildAlternates, buildOgImageUrl, SITE_NAME, pickLocale, buildAlternateLocales} from '@/lib/utils';
 import { getCompanyFromDb, getServiceAreasFromDb, getPropertyTypesFromDb } from '@/lib/db/queries';
 import { getGoogleReviews } from '@/lib/google-reviews';
@@ -71,14 +70,6 @@ export default async function Page({ params }: PageProps) {
     name: locale === 'zh' ? p.name.zh : p.name.en,
   }));
 
-  // Resolved here (Server Component → Node's full ICU), never in the client
-  // LanguageSupportNotice — browser Intl.DisplayNames/ListFormat coverage
-  // varies by build and silently mis-resolves for locales like `pa`.
-  const languageSupport = {
-    language: localeSelfName(locale as Locale),
-    supported: nativeSupportLanguageList(locale as Locale),
-  };
-
   // Contact-specific FAQ — these mirror, verbatim, the visible Q&A section
   // rendered by ContactPage (same faqQ*/faqA* keys), which is Google's
   // requirement for FAQPage markup. Note FAQ rich results were restricted to
@@ -104,7 +95,6 @@ export default async function Page({ params }: PageProps) {
         cityOptions={cityOptions}
         propertyTypeOptions={propertyTypeOptions}
         googleRating={googleReviews.rating}
-        languageSupport={languageSupport}
       />
     </ClientMessages>
   );

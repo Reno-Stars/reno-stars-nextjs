@@ -5,7 +5,12 @@
     "notFound": "페이지를 찾을 수 없습니다",
     "notFoundDescription": "찾으시는 페이지가 존재하지 않거나 이동되었습니다.",
     "backToHome": "홈으로 돌아가기",
-    "tryAgain": "다시 시도"
+    "tryAgain": "다시 시도",
+    "langNotice": {
+      "title": "상담 가능 언어",
+      "text": "이 페이지는 저희 프로젝트를 쉽게 살펴보실 수 있도록 자동 번역되었습니다. 저희 팀은 영어, 중국어(만다린), 광둥어로 상담해 드립니다.",
+      "close": "닫기"
+    }
   },
   "_translation_meta": {
     "source": "translate.googleapis.com (free, no API key)",

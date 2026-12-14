@@ -1,69 +1,140 @@
 'use client';
 
+import { useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import { Languages } from 'lucide-react';
+import { Languages, X } from 'lucide-react';
 import { hasNativeSupport, type Locale } from '@/i18n/config';
-import { CARD, TEXT_MID, neu } from '@/lib/theme';
+import { CARD, GOLD_ON_DARK, NAVY, TEXT, TEXT_MID, neu } from '@/lib/theme';
+
+/**
+ * Tells a visitor on one of the 11 machine-translated locales that the page is
+ * an automatic translation, there to help them learn about our projects, and
+ * which languages the team actually speaks. Renders nothing for en / zh /
+ * zh-Hant (hasNativeSupport) — so the EN pages, including the 14 TEST A pages,
+ * never see an element, a string or a client reference from it.
+ *
+ * Two placements only (CAP-64, Ryan 2026-12-08):
+ *   variant="bar"  — a thin dismissible navy strip above the Navbar, every page.
+ *   variant="card" — the "Languages we speak" card on /contact, replacing the
+ *                    old negative-toned grey notice.
+ *
+ * Copy lives in the shell namespace `common.langNotice`, hand-written per
+ * locale, and ONLY in the 11 locales that show it: adding it to en/zh/zh-Hant
+ * would put unused strings into every EN page's client payload (and change the
+ * TEST A pages). message-parity only requires non-EN locales to carry EN's
+ * keys, not the reverse.
+ *
+ * Bar dismissal: localStorage[LANG_NOTICE_STORAGE_KEY] = time of dismissal,
+ * honoured for 30 days. The pre-paint script (LANG_NOTICE_PREPAINT_SCRIPT,
+ * rendered by the locale layout immediately before the bar) sets
+ * `data-ln-dismissed` on <html>, and the bar's own <style> hides it — so a
+ * returning visitor who closed it never sees it flash, and nothing shifts.
+ *
+ * `locale` is a prop rather than useLocale() because tests/setup.ts
+ * hard-mocks useLocale() to 'en'.
+ */
+
+export const LANG_NOTICE_STORAGE_KEY = 'rs_lang_notice_v1';
+const DISMISS_MS = 30 * 24 * 60 * 60 * 1000;
+export const LANG_NOTICE_BAR_ID = 'rs-lang-notice';
+
+/** Inline, synchronous, runs before the bar is parsed. Kept tiny and try/catch'd (Safari private mode). */
+export const LANG_NOTICE_PREPAINT_SCRIPT =
+  `try{var t=+localStorage.getItem('${LANG_NOTICE_STORAGE_KEY}');` +
+  `if(t&&Date.now()-t<${DISMISS_MS})document.documentElement.setAttribute('data-ln-dismissed','')}catch(e){}`;
+
+const HIDE_WHEN_DISMISSED_CSS = `html[data-ln-dismissed] #${LANG_NOTICE_BAR_ID}{display:none}`;
+
+/** The team's languages, each in its own name — identical on every locale. */
+const TEAM_LANGUAGES = [
+  { label: 'English', lang: 'en' },
+  { label: '普通话', lang: 'zh-Hans' },
+  { label: '粵語', lang: 'yue-Hant' },
+] as const;
 
 interface LanguageSupportNoticeProps {
   locale: Locale;
-  /**
-   * Server-resolved language names — computed by the two ICU-formatting
-   * helpers in lib/i18n/language-names.ts, in the Server Component (Node's
-   * full ICU), never here. Browser Intl.DisplayNames/Intl.ListFormat coverage
-   * is inconsistent across engines/OS builds and silently mis-resolves for
-   * some locales (verified for `pa`: the display-name helper returned the raw
-   * string 'en' instead of a formatted name, and the list-format helper
-   * resolved to 'en-US'). This component must not import from
-   * @/lib/i18n/language-names — see the regression test.
-   */
-  language: string;
-  supported: string;
+  variant: 'bar' | 'card';
   className?: string;
 }
 
-/**
- * Tells a visitor, in their own language, that nobody on the team speaks it —
- * and which languages the team does cover. Renders nothing for en/zh/zh-Hant.
- *
- * Honesty before the form, not after: every locale is fully translated and
- * indexed, which reads as a promise of service in that language. This is the
- * correction, placed where the visitor is about to act on that assumption.
- *
- * `locale` is a prop rather than useLocale() to match WeChatContactCard next to
- * it, and because tests/setup.ts hard-mocks useLocale() to 'en'.
- *
- * Neutral TEXT_MID, not GOLD: gold is this design system's promotional accent
- * and this is not a promotion.
- */
-export default function LanguageSupportNotice({
-  locale,
-  language,
-  supported,
-  className = '',
-}: LanguageSupportNoticeProps) {
-  const t = useTranslations('contact');
-
+export default function LanguageSupportNotice({ locale, variant, className = '' }: LanguageSupportNoticeProps) {
   if (hasNativeSupport(locale)) return null;
+  return variant === 'bar' ? <NoticeBar /> : <NoticeCard className={className} />;
+}
+
+function NoticeBar() {
+  const t = useTranslations('common');
+
+  const dismiss = useCallback(() => {
+    try {
+      localStorage.setItem(LANG_NOTICE_STORAGE_KEY, String(Date.now()));
+    } catch {
+      // Storage unavailable (private mode): still hide it for this page view.
+    }
+    document.documentElement.setAttribute('data-ln-dismissed', '');
+  }, []);
 
   return (
     <div
-      className={`rounded-xl p-5 mb-6 flex items-start gap-3 ${className}`}
+      id={LANG_NOTICE_BAR_ID}
+      role="region"
+      aria-label={t('langNotice.title')}
+      style={{ backgroundColor: NAVY, borderBottom: `2px solid ${GOLD_ON_DARK}` }}
+    >
+      <style>{HIDE_WHEN_DISMISSED_CSS}</style>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+        <Languages size={16} aria-hidden="true" className="shrink-0" style={{ color: GOLD_ON_DARK }} />
+        <p className="flex-1 min-w-0 text-xs leading-snug py-2" style={{ color: '#fff' }}>
+          {t('langNotice.text')}
+        </p>
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label={t('langNotice.close')}
+          className="shrink-0 inline-flex items-center justify-center cursor-pointer hover:opacity-80"
+          style={{ width: 44, height: 44, marginInlineEnd: -12, color: '#fff', background: 'transparent', border: 0 }}
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function NoticeCard({ className }: { className: string }) {
+  const t = useTranslations('common');
+
+  return (
+    <section
+      aria-labelledby="lang-notice-title"
+      className={`rounded-xl p-5 mb-6 ${className}`}
       style={{
         boxShadow: neu(4),
         backgroundColor: CARD,
         // Logical property, not borderLeft — fa and ar render RTL.
-        borderInlineStart: `4px solid ${TEXT_MID}`,
+        borderInlineStart: `4px solid ${NAVY}`,
       }}
     >
-      <Languages
-        size={20}
-        aria-hidden="true"
-        style={{ color: TEXT_MID, flexShrink: 0, marginTop: '0.15rem' }}
-      />
+      <h3 id="lang-notice-title" className="flex items-center gap-2 text-lg font-bold mb-3" style={{ color: TEXT }}>
+        <Languages size={20} aria-hidden="true" className="shrink-0" />
+        {t('langNotice.title')}
+      </h3>
       <p className="text-sm leading-relaxed" style={{ color: TEXT_MID }}>
-        {t('languageSupportNotice', { language, supported })}
+        {t('langNotice.text')}
       </p>
-    </div>
+      <ul className="flex flex-wrap gap-2 mt-3">
+        {TEAM_LANGUAGES.map(({ label, lang }) => (
+          <li
+            key={lang}
+            lang={lang}
+            className="rounded-full px-3 py-1 text-sm font-semibold"
+            style={{ backgroundColor: NAVY, color: '#fff' }}
+          >
+            {label}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
