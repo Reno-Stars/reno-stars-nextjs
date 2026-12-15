@@ -2,6 +2,8 @@
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-5-blog-years.sql --dry-run   # rolls back; prints every hit with context (NOTICE lines)
 --   pnpm db:query -f scripts/migrations/2026-12-08-fact-fixes-5-blog-years.sql
 -- Rollback: scripts/migrations/2026-12-08-fact-fixes-5-blog-years-rollback.sql
+-- v4 (2026-12-08, DI-78): G7 zh (#26, richmond-whole-house-renovation-cost-2026) also matches the
+-- spaced form "自 2017 年" that production holds ("自 ?" / " ?年").
 --
 -- Blog rows NOT in the local snapshot — founding-year sentences G2-G7 (-> 2021).
 --
@@ -80,8 +82,8 @@ BEGIN
 ]{0,30}自)2020(年)', '\12021\2', '((?:聚星装修|聚星裝修|Reno Stars)[^。
 ]{0,30}自)2021(年)', '\12020\2', NULL::int, 2),
     (26, 'G7', 'richmond-whole-house-renovation-cost-2026', '*', 'r', '((?:聚星装修|聚星裝修|Reno Stars)[^。
-]{0,30}自)2017(年)', '\12021\2', '((?:聚星装修|聚星裝修|Reno Stars)[^。
-]{0,30}自)2021(年)', '\12017\2', NULL::int, 1)
+]{0,30}自 ?)2017( ?年)', '\12021\2', '((?:聚星装修|聚星裝修|Reno Stars)[^。
+]{0,30}自 ?)2021( ?年)', '\12017\2', NULL::int, 1)
   ) AS v(i, tag, slug, fld, kind, a, b, c, d, expect, maxper) ORDER BY i
   LOOP
     IF (SELECT count(*) FROM blog_posts WHERE slug = e.slug) <> 1 THEN

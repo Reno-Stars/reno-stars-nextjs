@@ -18,6 +18,13 @@ import { Client } from 'pg';
  * Covers the parts whose rows exist in that snapshot (1, 2, 6, 6b). Parts 3-5
  * target posts published after 2026-08-12 and were exercised on synthetic rows
  * built from the request's sentences (see the PR description).
+ *
+ * v4 (2026-12-08, DI-78): parts 6 / 6b now match the HTML footnote production
+ * stores (<a href="/en/about/">About Reno Stars</a> — … 2019). The 2026-08-12
+ * snapshot holds the older markdown form, so against THAT copy parts 6 / 6b now
+ * abort "old text not found" by design. Point this test at a copy restored from
+ * a current production export (pr421_db/prod_export_2026-12-08 shape) instead;
+ * the offline chained precheck in the PR description is the v4 evidence.
  */
 const URL = process.env.FACT_FIX_PG_URL;
 const MIG = join(process.cwd(), 'scripts', 'migrations');
