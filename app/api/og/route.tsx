@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 // Brand palette SSOT — same NAVY/GOLD/SURFACE the site UI uses.
 import { NAVY, GOLD, SURFACE } from '@/lib/theme';
+import { OG_FALLBACK_PNG_BASE64 } from '@/lib/og/og-fallback-png';
 
 export const runtime = 'edge';
 
@@ -25,21 +26,75 @@ function loadFonts(): Promise<[ArrayBuffer, ArrayBuffer]> {
   return p;
 }
 
+const OG_SIZE = { width: 1200, height: 630 } as const;
+
+// Immutable for a good render; the static fallback is cached for a day only,
+// so once the renderer works again the real image replaces the placeholder
+// instead of the placeholder being pinned for a year.
+const CACHE_OK = {
+  'Cache-Control': 'public, immutable, no-transform, max-age=31536000, s-maxage=31536000',
+  'CDN-Cache-Control': 'public, max-age=31536000',
+};
+const CACHE_FALLBACK = {
+  'Cache-Control': 'public, no-transform, max-age=86400, s-maxage=86400',
+  'CDN-Cache-Control': 'public, max-age=86400',
+};
+
+/**
+ * next/og renders INSIDE the response stream, after the 200 headers are sent,
+ * so a render error cannot be caught around `new ImageResponse()` — the stream
+ * aborts and Cloudflare answers 502. Seen live 2026-12-17: every ar/fa page's
+ * og:image 502s. Cause (reproduced locally with the same @vercel/og build):
+ * for glyphs Inter lacks, @vercel/og fetches a Google Fonts subset of Noto
+ * Sans Arabic for the text's characters; when the subset carries a GSUB lookup
+ * satori cannot parse, it throws "lookupType: 5 - substFormat: 3 is not yet
+ * supported". Alef–lam pairs (ال / لا) always hit it, other Arabic-script
+ * strings depend on the subset. Buffering the PNG makes the error catchable.
+ */
+async function renderPng(...args: ConstructorParameters<typeof ImageResponse>): Promise<ArrayBuffer> {
+  return new ImageResponse(...args).arrayBuffer();
+}
+
+function pngResponse(png: BodyInit, cache: Record<string, string>): Response {
+  return new Response(png, { status: 200, headers: { 'Content-Type': 'image/png', ...cache } });
+}
+
+// Decoded once per process. `atob` exists in the edge runtime and in Node, and
+// the bytes are part of the bundle — no file read, no font, no render.
+const OG_FALLBACK_PNG = Uint8Array.from(atob(OG_FALLBACK_PNG_BASE64), (c) => c.charCodeAt(0));
+
+/**
+ * The fallback is a PRE-MADE PNG, never another ImageResponse: from ~19:00 PT
+ * 2026-12-17 every uncached render failed (English too), so a fallback drawn
+ * by the same renderer would have failed with it. Nothing on this path can
+ * throw except the log call, which is guarded so the image still goes out.
+ */
+function staticFallback(stage: 'fonts' | 'render' | 'unexpected', err: unknown, title?: string): Response {
+  try {
+    console.error('[api/og] serving static fallback', { stage, title, error: String(err) });
+  } catch {
+    // logging must never cost the response
+  }
+  return pngResponse(OG_FALLBACK_PNG.slice(), CACHE_FALLBACK);
+}
+
 export async function GET(request: NextRequest) {
+  try {
+    return await renderOg(request);
+  } catch (err) {
+    // Anything renderOg did not anticipate still ends in an image, not a 5xx.
+    return staticFallback('unexpected', err);
+  }
+}
+
+async function renderOg(request: NextRequest): Promise<Response> {
   let boldFont: ArrayBuffer;
   let regularFont: ArrayBuffer;
   try {
     [boldFont, regularFont] = await loadFonts();
-  } catch {
-    // Font CDN unavailable — return a minimal OG image without custom fonts
-    return new ImageResponse(
-      (
-        <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: NAVY, color: 'white', fontSize: 48 }}>
-          Reno Stars
-        </div>
-      ),
-      { width: 1200, height: 630 },
-    );
+  } catch (err) {
+    // Font CDN unavailable — no render is attempted at all.
+    return staticFallback('fonts', err);
   }
 
   const { searchParams } = request.nextUrl;
@@ -47,8 +102,7 @@ export async function GET(request: NextRequest) {
   const title = (searchParams.get('title') || 'Reno Stars').slice(0, 100);
   const subtitle = (searchParams.get('subtitle') || '').slice(0, 150);
 
-  return new ImageResponse(
-    (
+  const element = (
       <div
         style={{
           width: '100%',
@@ -176,21 +230,21 @@ export async function GET(request: NextRequest) {
           </span>
         </div>
       </div>
-    ),
-    {
-      width: 1200,
-      height: 630,
+  );
+
+  try {
+    const png = await renderPng(element, {
+      ...OG_SIZE,
       fonts: [
         { name: 'Inter', data: boldFont, style: 'normal', weight: 700 },
         { name: 'Inter', data: regularFont, style: 'normal', weight: 400 },
       ],
-      // Maximum aggressive edge caching — OG images for a given (title, subtitle)
-      // tuple never change, so we can serve them from CDN forever after the
-      // first generation. Explicit headers beat Next.js defaults for clarity.
-      headers: {
-        'Cache-Control': 'public, immutable, no-transform, max-age=31536000, s-maxage=31536000',
-        'CDN-Cache-Control': 'public, max-age=31536000',
-      },
-    }
-  );
+    });
+    // Maximum aggressive edge caching — OG images for a given (title, subtitle)
+    // tuple never change, so they are served from CDN forever after the first
+    // generation.
+    return pngResponse(png, CACHE_OK);
+  } catch (err) {
+    return staticFallback('render', err, title);
+  }
 }
