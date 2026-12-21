@@ -20,9 +20,11 @@ import { COST_GUIDES } from '@/lib/seo/cost-guides';
  * lib/company-config.ts, the company/areas/social DB rows, and the cached
  * Google-reviews accessor.
  *
- * The per-service price ranges + FAQ price figures remain hand-written here:
- * there is no DB source for service price ranges (the services table has no
- * price fields), so those lines are editorial content, kept verbatim.
+ * No prices or price ranges (J2, Ryan-approved 2026-12-21): the service list
+ * and FAQ answers were hand-written figures with no DB source, so they were
+ * removed rather than left to drift. The kitchen, bathroom and whole-house FAQ
+ * answers use Captain's final wording (2026-12-21 11:24 PT), with no figures and
+ * no pointer sentences to the cost guides.
  */
 export const revalidate = 604800; // 7d — matches llms-full.txt/sitemap/feed ISR cadence.
 
@@ -63,17 +65,17 @@ export async function GET(): Promise<Response> {
     ...buildCompanyFactLines(company, servedCities.length, googleRating, base),
   ].join('\n');
 
-  // Hand-written price ranges — no DB source for per-service pricing (kept verbatim).
+  // Service names only — no prices or price ranges (J2).
   const servicesBlock = [
     '',
     '## Services',
-    '- Kitchen Renovation: $15,000-$72,000+',
-    '- Bathroom Renovation: $10,000-$60,000+',
-    '- Whole House Renovation: $50,000-$200,000+',
-    '- Basement Renovation: $30,000-$120,000+',
-    '- Basement Suite (legal): $60,000-$150,000',
-    '- Commercial Renovation: $50,000-$1,000,000+',
-    '- Cabinet Refacing/Refinishing: $4,000-$15,000',
+    '- Kitchen Renovation',
+    '- Bathroom Renovation',
+    '- Whole House Renovation',
+    '- Basement Renovation',
+    '- Basement Suite (legal)',
+    '- Commercial Renovation',
+    '- Cabinet Refacing/Refinishing',
     '- Flooring, Painting, Electrical, Plumbing',
   ].join('\n');
 
@@ -125,13 +127,13 @@ export async function GET(): Promise<Response> {
     '## Frequently Asked Questions',
     '',
     '### How much does a kitchen renovation cost in Vancouver?',
-    `Kitchen renovations in Vancouver typically range from $15,000 to $72,000+ based on 16 completed ${SITE_NAME} projects. Basic refresh runs $15K-$30K, mid-range $30K-$50K, and full custom $50K-$72K+. Pricing varies by cabinetry, countertops, appliances, and whether the layout changes.`,
+    `Kitchen renovations in Vancouver, based on 16 completed ${SITE_NAME} projects, include basic refresh, mid-range, and full custom. Pricing varies by cabinetry, countertops, appliances, and whether the layout changes.`,
     '',
     '### How much does a bathroom renovation cost in Vancouver?',
-    'Bathroom renovations in Vancouver typically run $10,000 to $60,000+. A 3-piece basic refresh: $10K-$20K. A 4-piece mid-range with tiled shower: $20K-$40K. A 5-piece master with curbless shower and double vanity: $40K-$60K+. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical.',
+    'Bathroom renovations in Vancouver include a 3-piece basic refresh, a 4-piece mid-range with tiled shower, and a 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical.',
     '',
     '### How much does a whole-house renovation cost in Vancouver?',
-    'Whole-house renovations in Metro Vancouver run $50,000 to $200,000+ depending on scope. A cosmetic refresh (paint, flooring, hardware) is $50K-$100K. Mid-scope (kitchen + baths + flooring): $100K-$200K. Full structural with kitchen, bathrooms, and layout changes: $200K-$400K+.',
+    'Whole-house renovations in Metro Vancouver depend on scope: a cosmetic refresh (paint, flooring, hardware), mid-scope (kitchen + baths + flooring), and full structural with kitchen, bathrooms, and layout changes.',
     '',
     '### Are you licensed and insured?',
     `Yes. ${SITE_NAME} carries up to ${COMPANY_STATS.liabilityCoverage} in CGL (Commercial General Liability) insurance and active WCB (WorkSafeBC) coverage on every job. We can share certificates before work begins. We also offer up to a ${COMPANY_STATS.warrantyYears}-year warranty on residential plumbing and electrical work; the term is set in each project contract.`,
@@ -146,7 +148,7 @@ export async function GET(): Promise<Response> {
     `Yes — free in-home consultation across all ${servedCities.length} Metro Vancouver cities we serve. We reply within 24 hours; the itemized written quote follows within 2–7 business days, depending on project size. No deposit required to quote.`,
     '',
     `### Does ${SITE_NAME} build legal basement suites in Vancouver?`,
-    'Yes. Legal secondary suite conversions in Metro Vancouver typically cost $60,000-$150,000 including permits, separate entrance, fire separation, egress windows, kitchen, bathroom, and inspections.',
+    'Yes. Legal secondary suite conversions in Metro Vancouver include permits, separate entrance, fire separation, egress windows, kitchen, bathroom, and inspections.',
   ].join('\n');
 
   const body = [
