@@ -22,7 +22,8 @@ import { COST_GUIDES } from '@/lib/seo/cost-guides';
  *
  * No prices or price ranges (J2, Ryan-approved 2026-12-21): the service list
  * and FAQ answers were hand-written figures with no DB source, so they were
- * removed rather than left to drift. Cost questions point to the cost guides.
+ * removed rather than left to drift. Only the figures were cut; the FAQ wording
+ * is otherwise the original.
  */
 export const revalidate = 604800; // 7d — matches llms-full.txt/sitemap/feed ISR cadence.
 
@@ -125,13 +126,13 @@ export async function GET(): Promise<Response> {
     '## Frequently Asked Questions',
     '',
     '### How much does a kitchen renovation cost in Vancouver?',
-    `Pricing varies by cabinetry, countertops, appliances, and whether the layout changes. See the Kitchen Renovation Cost guide: ${en}/guides/kitchen-renovation-cost-vancouver/`,
+    'Basic refresh, mid-range, and full custom. Pricing varies by cabinetry, countertops, appliances, and whether the layout changes.',
     '',
     '### How much does a bathroom renovation cost in Vancouver?',
-    `Pricing depends on size and scope, from a 3-piece basic refresh to a 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical. See the Bathroom Renovation Cost guide: ${en}/guides/bathroom-renovation-cost-vancouver/`,
+    'A 3-piece basic refresh. A 4-piece mid-range with tiled shower. A 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical.',
     '',
     '### How much does a whole-house renovation cost in Vancouver?',
-    `Pricing depends on scope, from a cosmetic refresh (paint, flooring, hardware) to full structural work with kitchen, bathrooms, and layout changes. See the Whole House Renovation Cost guide: ${en}/guides/whole-house-renovation-cost-vancouver/`,
+    'A cosmetic refresh (paint, flooring, hardware). Mid-scope (kitchen + baths + flooring). Full structural with kitchen, bathrooms, and layout changes.',
     '',
     '### Are you licensed and insured?',
     `Yes. ${SITE_NAME} carries up to ${COMPANY_STATS.liabilityCoverage} in CGL (Commercial General Liability) insurance and active WCB (WorkSafeBC) coverage on every job. We can share certificates before work begins. We also offer up to a ${COMPANY_STATS.warrantyYears}-year warranty on residential plumbing and electrical work; the term is set in each project contract.`,

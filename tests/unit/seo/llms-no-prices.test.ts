@@ -40,4 +40,12 @@ describe('/llms.txt without prices (J2)', () => {
     expect(body).toContain('- Kitchen Renovation\n');
     expect(body).toContain('/en/guides/kitchen-renovation-cost-vancouver/');
   });
+
+  it('cuts only the figures: FAQ answers keep their original wording, no added guide pointers', async () => {
+    const body = await renderLlms();
+    expect(body).not.toContain('See the ');
+    expect(body).toContain('A 3-piece basic refresh. A 4-piece mid-range with tiled shower. A 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing');
+    expect(body).toContain('Basic refresh, mid-range, and full custom. Pricing varies by cabinetry');
+    expect(body).toContain('A cosmetic refresh (paint, flooring, hardware). Mid-scope (kitchen + baths + flooring). Full structural with kitchen, bathrooms, and layout changes.');
+  });
 });
