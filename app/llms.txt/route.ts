@@ -22,8 +22,9 @@ import { COST_GUIDES } from '@/lib/seo/cost-guides';
  *
  * No prices or price ranges (J2, Ryan-approved 2026-12-21): the service list
  * and FAQ answers were hand-written figures with no DB source, so they were
- * removed rather than left to drift. Only the figures were cut; the FAQ wording
- * is otherwise the original.
+ * removed rather than left to drift. The kitchen, bathroom and whole-house FAQ
+ * answers use Captain's final wording (2026-12-21 11:24 PT), with no figures and
+ * no pointer sentences to the cost guides.
  */
 export const revalidate = 604800; // 7d — matches llms-full.txt/sitemap/feed ISR cadence.
 
@@ -126,13 +127,13 @@ export async function GET(): Promise<Response> {
     '## Frequently Asked Questions',
     '',
     '### How much does a kitchen renovation cost in Vancouver?',
-    'Basic refresh, mid-range, and full custom. Pricing varies by cabinetry, countertops, appliances, and whether the layout changes.',
+    `Kitchen renovations in Vancouver, based on 16 completed ${SITE_NAME} projects, include basic refresh, mid-range, and full custom. Pricing varies by cabinetry, countertops, appliances, and whether the layout changes.`,
     '',
     '### How much does a bathroom renovation cost in Vancouver?',
-    'A 3-piece basic refresh. A 4-piece mid-range with tiled shower. A 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical.',
+    'Bathroom renovations in Vancouver include a 3-piece basic refresh, a 4-piece mid-range with tiled shower, and a 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical.',
     '',
     '### How much does a whole-house renovation cost in Vancouver?',
-    'A cosmetic refresh (paint, flooring, hardware). Mid-scope (kitchen + baths + flooring). Full structural with kitchen, bathrooms, and layout changes.',
+    'Whole-house renovations in Metro Vancouver depend on scope: a cosmetic refresh (paint, flooring, hardware), mid-scope (kitchen + baths + flooring), and full structural with kitchen, bathrooms, and layout changes.',
     '',
     '### Are you licensed and insured?',
     `Yes. ${SITE_NAME} carries up to ${COMPANY_STATS.liabilityCoverage} in CGL (Commercial General Liability) insurance and active WCB (WorkSafeBC) coverage on every job. We can share certificates before work begins. We also offer up to a ${COMPANY_STATS.warrantyYears}-year warranty on residential plumbing and electrical work; the term is set in each project contract.`,

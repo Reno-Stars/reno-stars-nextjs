@@ -41,11 +41,12 @@ describe('/llms.txt without prices (J2)', () => {
     expect(body).toContain('/en/guides/kitchen-renovation-cost-vancouver/');
   });
 
-  it('cuts only the figures: FAQ answers keep their original wording, no added guide pointers', async () => {
+  it("uses Captain's final FAQ wording (2026-12-21 11:24), no added guide pointers", async () => {
     const body = await renderLlms();
     expect(body).not.toContain('See the ');
-    expect(body).toContain('A 3-piece basic refresh. A 4-piece mid-range with tiled shower. A 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing');
-    expect(body).toContain('Basic refresh, mid-range, and full custom. Pricing varies by cabinetry');
-    expect(body).toContain('A cosmetic refresh (paint, flooring, hardware). Mid-scope (kitchen + baths + flooring). Full structural with kitchen, bathrooms, and layout changes.');
+    expect(body).toContain('Kitchen renovations in Vancouver, based on 16 completed Reno Stars projects, include basic refresh, mid-range, and full custom. Pricing varies by cabinetry, countertops, appliances, and whether the layout changes.');
+    expect(body).toContain('Bathroom renovations in Vancouver include a 3-piece basic refresh, a 4-piece mid-range with tiled shower, and a 5-piece master with curbless shower and double vanity. Includes Schluter waterproofing, vanity, fixtures, tile, and electrical.');
+    expect(body).toContain('Whole-house renovations in Metro Vancouver depend on scope: a cosmetic refresh (paint, flooring, hardware), mid-scope (kitchen + baths + flooring), and full structural with kitchen, bathrooms, and layout changes.');
+    expect(body).toContain('Yes. Legal secondary suite conversions in Metro Vancouver include permits, separate entrance, fire separation, egress windows, kitchen, bathroom, and inspections.');
   });
 });
